@@ -460,9 +460,7 @@
       border-radius: 3px;
     }
 
-    /* ===================================================================
-       CLINICIAN DASHBOARD & PATIENT DOSSIER STYLES
-       =================================================================== */
+    /* Section Titles */
     .section-title {
       font-size: 1.15rem;
       font-weight: 800;
@@ -596,6 +594,27 @@
     .timeline-desc {
       font-size: 0.875rem;
       color: #e2e8f0;
+    }
+
+    /* Reports List Items in Dossier */
+    .report-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-card);
+      transition: all 0.2s;
+    }
+    .report-card-row:hover {
+      background: rgba(56, 189, 248, 0.05);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .report-card-row.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.08));
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
     }
 
     /* Modal Styles */
@@ -971,7 +990,7 @@
                 <th>MRN</th>
                 <th>Age / Sex</th>
                 <th>Primary Clinical Indication</th>
-                <th>Last Report</th>
+                <th>Reports Uploaded</th>
                 <th>Current Status</th>
                 <th style="text-align: right;">Action</th>
               </tr>
@@ -998,12 +1017,12 @@
         </button>
         <div style="display: flex; gap: 0.75rem;">
           <button class="btn btn-primary" onclick="triggerPatientVcfUpload()">
-            📤 Upload VCF for this Patient
+            📤 Upload New VCF Report for this Patient
           </button>
         </div>
       </div>
 
-      <!-- Patient Header & Synopsis Banner -->
+      <!-- Patient Header & Demographics Banner -->
       <div class="card" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(99, 102, 241, 0.05)); border-color: rgba(56, 189, 248, 0.3);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
           <div>
@@ -1016,161 +1035,208 @@
             </div>
           </div>
           <div style="text-align: right;">
-            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Active Record Status</div>
-            <div id="dossierRecordStatus" style="font-size: 0.95rem; font-weight: 800; color: #38bdf8; margin-top: 0.2rem;">Sequencing Report Active</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Total Reports On File</div>
+            <div id="dossierTotalReportsCount" style="font-size: 1.1rem; font-weight: 800; color: #38bdf8; margin-top: 0.2rem;">1 Sequencing Report</div>
           </div>
         </div>
 
-        <!-- Current Report Synopsis Grid -->
-        <div class="synopsis-grid">
-          <div class="synopsis-card">
-            <div class="synopsis-card-label">Primary Indication</div>
-            <div class="synopsis-card-val" id="dossierIndication" style="font-size: 1rem; color: #38bdf8;">Hereditary Breast & Ovarian Cancer</div>
-          </div>
-          <div class="synopsis-card">
-            <div class="synopsis-card-label">Report Date</div>
-            <div class="synopsis-card-val" id="dossierReportDate" style="font-size: 1.1rem;">2026-08-22</div>
-          </div>
-          <div class="synopsis-card">
-            <div class="synopsis-card-label">Critical Findings</div>
-            <div class="synopsis-card-val" id="dossierCriticalFindings" style="color: #f87171;">1 Pathogenic / 1 VUS</div>
-          </div>
-          <div class="synopsis-card">
-            <div class="synopsis-card-label">Key Suspect Genes</div>
-            <div class="synopsis-card-val" id="dossierKeyGenes" style="color: #fbbf24; font-size: 1.05rem;">PPARG, BRCA1</div>
-          </div>
+        <div style="font-size: 0.9rem; color: #cbd5e1;">
+          <strong>Primary Indication:</strong> <span id="dossierIndication">Hereditary Breast & Ovarian Cancer</span>
         </div>
       </div>
 
-      <!-- Section 1: Patient History & Clinical Timeline -->
+      <!-- ===============================================================
+           SECTION: ALL UPLOADED REPORTS FOR THIS PATIENT (SEPARATE LIST)
+           =============================================================== -->
       <div class="card">
-        <div class="section-title" style="margin-bottom: 1.25rem;">
-          <div class="section-title-icon">📋</div>
-          <div>Patient Clinical History & Record Timeline</div>
-        </div>
-        <div class="timeline" id="dossierTimelineContainer">
-          <!-- Timeline entries injected via JS -->
-        </div>
-      </div>
-
-      <!-- Section 2: Clinical Evidence Summary (ACMG Detailed) -->
-      <div class="card">
-        <div class="section-title" style="margin-bottom: 1.25rem;">
-          <div class="section-title-icon">🔬</div>
-          <div>CLINICAL EVIDENCE SUMMARY</div>
-        </div>
-        
-        <div class="clinical-block">
-          <div style="font-size: 0.9rem; line-height: 1.6; color: #f1f5f9;" id="dossierEvidenceSummaryText">
-            Variant c.34C>G (p.Pro12Ala) identified in PPARG. ClinVar reflects conflicting interpretations of pathogenicity.
-          </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
-            <div class="synopsis-card">
-              <div class="synopsis-card-label">Variant / Locus</div>
-              <div class="coord-tag" id="dossierCesLocus">chr3:12,351,626 C>G (PPARG)</div>
-            </div>
-            <div class="synopsis-card">
-              <div class="synopsis-card-label">HGVS Nomenclature</div>
-              <div class="coord-tag" id="dossierCesHgvs">c.34C>G | p.Pro12Ala</div>
-            </div>
-            <div class="synopsis-card">
-              <div class="synopsis-card-label">ClinVar Consensus</div>
-              <div id="dossierCesClinVar" style="font-size: 0.85rem; font-weight: 700; color: #fbbf24;">Conflicting (ID: 1752849)</div>
-            </div>
-            <div class="synopsis-card">
-              <div class="synopsis-card-label">gnomAD Pop AF</div>
-              <div id="dossierCesGnomad" style="font-size: 0.85rem; font-weight: 700; color: #38bdf8;">11.5483% (10,627 hom)</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 3: Evidence Criteria (Structured ACMG Criteria Breakdown) -->
-      <div class="card">
-        <div class="section-title" style="margin-bottom: 1.25rem;">
-          <div class="section-title-icon">⚖️</div>
-          <div>EVIDENCE CRITERIA</div>
-        </div>
-
-        <div class="evidence-tag-list" id="dossierEvidenceCriteriaList">
-          <div class="evidence-criterion-pill" style="border-color: rgba(56, 189, 248, 0.3);">
-            <span class="evidence-code">PP3 (Computational)</span>
-            <span style="color: #cbd5e1;">Multiple in-silico predictors (REVEL/CADD) indicate moderate structural impact.</span>
-          </div>
-          <div class="evidence-criterion-pill" style="border-color: rgba(251, 191, 36, 0.3);">
-            <span class="evidence-code" style="color: #fbbf24;">DISCORDANCE (ClinVar)</span>
-            <span style="color: #cbd5e1;">Multiple contradictory submissions recorded in ClinVar (Likely Pathogenic vs VUS).</span>
-          </div>
-          <div class="evidence-criterion-pill" style="border-color: rgba(16, 185, 129, 0.3);">
-            <span class="evidence-code" style="color: #34d399;">BS1 (Population Frequency)</span>
-            <span style="color: #cbd5e1;">Allele frequency in gnomAD exceeds disease-specific threshold for high-penetrance causation.</span>
-          </div>
-          <div class="evidence-criterion-pill" style="border-color: rgba(129, 140, 248, 0.3);">
-            <span class="evidence-code" style="color: #818cf8;">PM2 (Sub-cohorts)</span>
-            <span style="color: #cbd5e1;">Sub-population frequency variance evaluated across ethnic cohorts.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 4: Clinical Action & Guidance -->
-      <div class="card">
-        <div class="section-title" style="margin-bottom: 1.25rem;">
-          <div class="section-title-icon">🛡️</div>
-          <div>CLINICAL ACTION & RECOMMENDED MANAGEMENT</div>
-        </div>
-
-        <div class="action-box" id="dossierClinicalActionBox">
-          <div class="action-item">
-            <span class="action-icon">▶</span>
-            <div>
-              <strong style="color: #fff;">Multidisciplinary Clinical Review:</strong> Moderate-priority VUS in <em>PPARG</em> (c.34C>G). Do not use as sole standalone basis for invasive clinical interventions.
-            </div>
-          </div>
-          <div class="action-item">
-            <span class="action-icon">▶</span>
-            <div>
-              <strong style="color: #fff;">Surveillance Protocol:</strong> Maintain standard high-risk screening based on documented family pedigree and clinical indication.
-            </div>
-          </div>
-          <div class="action-item">
-            <span class="action-icon">▶</span>
-            <div>
-              <strong style="color: #fff;">Cascade Testing & Registry:</strong> Recommend periodic 12-month re-evaluation against emerging ClinVar updates and functional literature.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 5: Full Variant Report Table for this Patient -->
-      <div class="card" id="patientVariantTableCard">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
           <div class="section-title">
-            <div class="section-title-icon">🧬</div>
-            <div>Sequencing Variants Analyzed (<span id="dossierVariantCount">0</span>)</div>
+            <div class="section-title-icon">📁</div>
+            <div>Patient Sequencing Reports History (<span id="dossierReportsBadge">1</span>)</div>
           </div>
-          <button class="btn btn-demo" onclick="exportPatientCSV()">📥 Export Patient Variants CSV</button>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Click <strong>View Report</strong> to inspect any historical run</div>
         </div>
 
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Variant (Locus)</th>
-                <th>Gene</th>
-                <th>Consequence</th>
-                <th>gnomAD AF</th>
-                <th>ClinVar</th>
-                <th>Triage Status</th>
-                <th>Score</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="dossierVariantTableBody">
-              <!-- Variants injected via JS -->
-            </tbody>
-          </table>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="dossierReportsListContainer">
+          <!-- Report items injected via JS -->
         </div>
+      </div>
+
+      <!-- Active Report Details Container -->
+      <div id="activeReportDetailsSection" style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- Active Report Synopsis Header Bar -->
+        <div class="card" style="border-color: rgba(56, 189, 248, 0.4); background: rgba(14, 165, 233, 0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.2rem;">🔬</span>
+              <div>
+                <div style="font-weight: 800; font-size: 1.15rem; color: #fff;" id="activeReportTitle">
+                  Report: eleanor_vance_wgs_v1.vcf
+                </div>
+                <div style="font-size: 0.8rem; color: #38bdf8; font-family: 'JetBrains Mono'; margin-top: 0.15rem;" id="activeReportUploadedTime">
+                  Uploaded: Aug 22, 2026 • 09:41 AM
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <span id="activeReportBadge" class="badge badge-vus">High Priority VUS</span>
+              <button class="btn btn-demo btn-sm" onclick="exportActiveReportCSV()">📥 Export Report CSV</button>
+            </div>
+          </div>
+
+          <!-- Synopsis Grid -->
+          <div class="synopsis-grid">
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Variants Analyzed</div>
+              <div class="synopsis-card-val" id="activeReportVariantCount" style="color: #fff;">2</div>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Critical Findings</div>
+              <div class="synopsis-card-val" id="dossierCriticalFindings" style="color: #f87171;">1 VUS (Conflicting)</div>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Top Suspect Genes</div>
+              <div class="synopsis-card-val" id="dossierKeyGenes" style="color: #fbbf24; font-size: 1.05rem;">PPARG</div>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Report ID</div>
+              <div class="synopsis-card-val" id="activeReportId" style="font-size: 0.95rem; font-family: 'JetBrains Mono'; color: #94a3b8;">REP-849201-1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Patient History & Clinical Timeline -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1.25rem;">
+            <div class="section-title-icon">📋</div>
+            <div>Patient Clinical History & Record Timeline</div>
+          </div>
+          <div class="timeline" id="dossierTimelineContainer">
+            <!-- Timeline entries injected via JS -->
+          </div>
+        </div>
+
+        <!-- Section 2: Clinical Evidence Summary (ACMG Detailed) -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1.25rem;">
+            <div class="section-title-icon">🔬</div>
+            <div>CLINICAL EVIDENCE SUMMARY</div>
+          </div>
+          
+          <div class="clinical-block">
+            <div style="font-size: 0.9rem; line-height: 1.6; color: #f1f5f9;" id="dossierEvidenceSummaryText">
+              Variant c.34C>G (p.Pro12Ala) identified in PPARG. ClinVar reflects conflicting interpretations of pathogenicity.
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+              <div class="synopsis-card">
+                <div class="synopsis-card-label">Variant / Locus</div>
+                <div class="coord-tag" id="dossierCesLocus">chr3:12,351,626 C>G (PPARG)</div>
+              </div>
+              <div class="synopsis-card">
+                <div class="synopsis-card-label">HGVS Nomenclature</div>
+                <div class="coord-tag" id="dossierCesHgvs">c.34C>G | p.Pro12Ala</div>
+              </div>
+              <div class="synopsis-card">
+                <div class="synopsis-card-label">ClinVar Consensus</div>
+                <div id="dossierCesClinVar" style="font-size: 0.85rem; font-weight: 700; color: #fbbf24;">Conflicting (ID: 1752849)</div>
+              </div>
+              <div class="synopsis-card">
+                <div class="synopsis-card-label">gnomAD Pop AF</div>
+                <div id="dossierCesGnomad" style="font-size: 0.85rem; font-weight: 700; color: #38bdf8;">11.5483% (10,627 hom)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Evidence Criteria (Structured ACMG Criteria Breakdown) -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1.25rem;">
+            <div class="section-title-icon">⚖️</div>
+            <div>EVIDENCE CRITERIA</div>
+          </div>
+
+          <div class="evidence-tag-list" id="dossierEvidenceCriteriaList">
+            <div class="evidence-criterion-pill" style="border-color: rgba(56, 189, 248, 0.3);">
+              <span class="evidence-code">PP3 (Computational)</span>
+              <span style="color: #cbd5e1;">Multiple in-silico predictors (REVEL/CADD) indicate moderate structural impact.</span>
+            </div>
+            <div class="evidence-criterion-pill" style="border-color: rgba(251, 191, 36, 0.3);">
+              <span class="evidence-code" style="color: #fbbf24;">DISCORDANCE (ClinVar)</span>
+              <span style="color: #cbd5e1;">Multiple contradictory submissions recorded in ClinVar (Likely Pathogenic vs VUS).</span>
+            </div>
+            <div class="evidence-criterion-pill" style="border-color: rgba(16, 185, 129, 0.3);">
+              <span class="evidence-code" style="color: #34d399;">BS1 (Population Frequency)</span>
+              <span style="color: #cbd5e1;">Allele frequency in gnomAD exceeds disease-specific threshold for high-penetrance causation.</span>
+            </div>
+            <div class="evidence-criterion-pill" style="border-color: rgba(129, 140, 248, 0.3);">
+              <span class="evidence-code" style="color: #818cf8;">PM2 (Sub-cohorts)</span>
+              <span style="color: #cbd5e1;">Sub-population frequency variance evaluated across ethnic cohorts.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Clinical Action & Guidance -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1.25rem;">
+            <div class="section-title-icon">🛡️</div>
+            <div>CLINICAL ACTION & RECOMMENDED MANAGEMENT</div>
+          </div>
+
+          <div class="action-box" id="dossierClinicalActionBox">
+            <div class="action-item">
+              <span class="action-icon">▶</span>
+              <div>
+                <strong style="color: #fff;">Multidisciplinary Clinical Review:</strong> Moderate-priority VUS in <em>PPARG</em> (c.34C>G). Do not use as sole standalone basis for invasive clinical interventions.
+              </div>
+            </div>
+            <div class="action-item">
+              <span class="action-icon">▶</span>
+              <div>
+                <strong style="color: #fff;">Surveillance Protocol:</strong> Maintain standard high-risk screening based on documented family pedigree and clinical indication.
+              </div>
+            </div>
+            <div class="action-item">
+              <span class="action-icon">▶</span>
+              <div>
+                <strong style="color: #fff;">Cascade Testing & Registry:</strong> Recommend periodic 12-month re-evaluation against emerging ClinVar updates and functional literature.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Full Variant Report Table for this Report -->
+        <div class="card" id="patientVariantTableCard">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+            <div class="section-title">
+              <div class="section-title-icon">🧬</div>
+              <div>Sequencing Variants in this Report (<span id="dossierVariantCount">0</span>)</div>
+            </div>
+            <button class="btn btn-demo" onclick="exportActiveReportCSV()">📥 Export Active Report CSV</button>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Variant (Locus)</th>
+                  <th>Gene</th>
+                  <th>Consequence</th>
+                  <th>gnomAD AF</th>
+                  <th>ClinVar</th>
+                  <th>Triage Status</th>
+                  <th>Score</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dossierVariantTableBody">
+                <!-- Variants injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
 
     </div>
@@ -1364,7 +1430,7 @@
           <input type="file" id="modalFileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handleModalReportUpload(this.files[0])">
           <div class="dropzone-icon">🧬</div>
           <div style="font-weight: 700; font-size: 1rem;">Select VCF File for Patient</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline and permanently saves to patient profile</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline and permanently saves report with date & time</div>
           <button class="btn btn-primary" style="margin-top: 0.5rem;">Browse VCF</button>
         </div>
       </div>
@@ -1379,47 +1445,72 @@
     let currentModalVariant = null;
     let currentModalTab = 'clinician';
     let activePatientId = 1;
+    let activeReportIndex = 0;
     let isClinicianAuthenticated = localStorage.getItem('clinicianAuth') === 'true';
     let currentPatientFilter = 'all';
 
-    // Default Demo Variants for preloaded Eleanor Vance
-    const defaultEleanorVariants = [
+    // Sample Reports for Eleanor Vance
+    const defaultEleanorReports = [
       {
-        variant_coord: "chr3:12,351,626",
-        chromosome: "chr3",
-        position: 12351626,
-        ref: "C",
-        alt: "G",
-        gene: "PPARG",
-        consequence: "missense_variant",
-        consequence_impact: "MODERATE",
-        gnomad_af: 0.115483,
-        clinvar_status: "Conflicting classifications of pathogenicity",
-        triage_status: "VUS (Conflicting)",
-        priority_score: 4.0,
-        clinician_summary: "Variant chr3:12,351,626 C>G in PPARG. Conflicting classifications in ClinVar (ID: 1752849). Population AF is 11.5483% in gnomAD. Moderately damaging in-silico predictions. Periodic re-evaluation recommended.",
-        patient_summary: "A genetic spelling change was found in the PPARG gene. Different labs have differing opinions on this variant. It does not mean you have a disease. Your doctor will keep this on record."
-      },
-      {
-        variant_coord: "chr1:69,511",
-        chromosome: "chr1",
-        position: 69511,
-        ref: "A",
-        alt: "G",
-        gene: "OR4F5",
-        consequence: "synonymous_variant",
-        consequence_impact: "LOW",
-        gnomad_af: 0.961566,
-        clinvar_status: "Benign",
-        triage_status: "Benign",
-        priority_score: 0.0,
-        clinician_summary: "Confirmed common benign polymorphism with 96.1566% population frequency in gnomAD.",
-        patient_summary: "This is a completely harmless natural genetic variation found in almost all individuals."
+        id: "REP-849201-1",
+        filename: "eleanor_vance_wgs_v1.vcf",
+        uploadTimestamp: "Aug 22, 2026 • 09:41 AM",
+        totalVariants: 2,
+        criticalFindings: "1 VUS (Conflicting)",
+        keyGenes: "PPARG",
+        statusBadge: "High Priority VUS",
+        badgeClass: "badge-vus",
+        evidenceSummary: "Variant c.34C>G (p.Pro12Ala) identified in PPARG. ClinVar reflects conflicting interpretations of pathogenicity. Absent from healthy homozygote high-penetrance cohorts at low AF.",
+        ces: {
+          locus: "chr3:12,351,626 C>G (PPARG)",
+          hgvs: "c.34C>G | p.Pro12Ala",
+          clinvar: "Conflicting (ID: 1752849)",
+          gnomad: "11.5483% (10,627 hom)"
+        },
+        actions: [
+          "Multidisciplinary Review: Moderate-priority VUS in PPARG (c.34C>G). Do not use as standalone basis for surgical decisions.",
+          "Surveillance Protocol: Maintain high-risk breast MRI & mammogram surveillance on 6-month alternating schedule.",
+          "Registry Re-evaluation: Flag for automatic 12-month re-curation against emerging ClinVar submissions."
+        ],
+        results: [
+          {
+            variant_coord: "chr3:12,351,626",
+            chromosome: "chr3",
+            position: 12351626,
+            ref: "C",
+            alt: "G",
+            gene: "PPARG",
+            consequence: "missense_variant",
+            consequence_impact: "MODERATE",
+            gnomad_af: 0.115483,
+            clinvar_status: "Conflicting classifications of pathogenicity",
+            triage_status: "VUS (Conflicting)",
+            priority_score: 4.0,
+            clinician_summary: "Variant chr3:12,351,626 C>G in PPARG. Conflicting classifications in ClinVar (ID: 1752849). Population AF is 11.5483% in gnomAD. Moderately damaging in-silico predictions. Periodic re-evaluation recommended.",
+            patient_summary: "A genetic spelling change was found in the PPARG gene. Different labs have differing opinions on this variant. It does not mean you have a disease. Your doctor will keep this on record."
+          },
+          {
+            variant_coord: "chr1:69,511",
+            chromosome: "chr1",
+            position: 69511,
+            ref: "A",
+            alt: "G",
+            gene: "OR4F5",
+            consequence: "synonymous_variant",
+            consequence_impact: "LOW",
+            gnomad_af: 0.961566,
+            clinvar_status: "Benign",
+            triage_status: "Benign",
+            priority_score: 0.0,
+            clinician_summary: "Confirmed common benign polymorphism with 96.1566% population frequency in gnomAD.",
+            patient_summary: "This is a completely harmless natural genetic variation found in almost all individuals."
+          }
+        ]
       }
     ];
 
     // Initial Patient Dataset
-    let patients = JSON.parse(localStorage.getItem('variantinsight_patients') || 'null');
+    let patients = JSON.parse(localStorage.getItem('variantinsight_patients_v2') || 'null');
     if (!patients || !patients.length) {
       patients = [
         {
@@ -1429,29 +1520,12 @@
           age: 48,
           sex: "Female",
           indication: "Hereditary Breast & Ovarian Cancer",
-          reportDate: "2026-08-22",
-          statusBadge: "High Priority VUS",
-          badgeClass: "badge-vus",
-          criticalFindings: "1 VUS (Conflicting)",
-          keyGenes: "PPARG",
           md: "Dr. A. Sharma",
-          results: defaultEleanorVariants,
+          reports: defaultEleanorReports,
           timeline: [
-            { date: "2026-08-22", desc: "Whole-Exome Sequencing report completed (VariantInsight v0.1.0)" },
-            { date: "2026-07-15", desc: "Referral for genetic evaluation after abnormal screening mammogram" },
-            { date: "2026-06-02", desc: "Family pedigree documented: Mother diagnosed with breast cancer at age 50" }
-          ],
-          evidenceSummary: "Variant c.34C>G (p.Pro12Ala) identified in PPARG. ClinVar reflects conflicting interpretations of pathogenicity. Absent from healthy homozygote high-penetrance cohorts at low AF.",
-          ces: {
-            locus: "chr3:12,351,626 C>G (PPARG)",
-            hgvs: "c.34C>G | p.Pro12Ala",
-            clinvar: "Conflicting (ID: 1752849)",
-            gnomad: "11.5483% (10,627 hom)"
-          },
-          actions: [
-            "Multidisciplinary Review: Moderate-priority VUS in PPARG (c.34C>G). Do not use as standalone basis for surgical decisions.",
-            "Surveillance Protocol: Maintain high-risk breast MRI & mammogram surveillance on 6-month alternating schedule.",
-            "Registry Re-evaluation: Flag for automatic 12-month re-curation against emerging ClinVar submissions."
+            { date: "2026-08-22 09:41 AM", desc: "Whole-Exome Sequencing report uploaded: eleanor_vance_wgs_v1.vcf (2 variants evaluated)" },
+            { date: "2026-07-15 02:30 PM", desc: "Referral for genetic evaluation after abnormal screening mammogram" },
+            { date: "2026-06-02 11:00 AM", desc: "Family pedigree documented: Mother diagnosed with breast cancer at age 50" }
           ]
         },
         {
@@ -1461,29 +1535,53 @@
           age: 36,
           sex: "Male",
           indication: "Hypertrophic Cardiomyopathy Evaluation",
-          reportDate: "2026-08-20",
-          statusBadge: "Pathogenic Resolved",
-          badgeClass: "badge-pathogenic",
-          criticalFindings: "1 Resolved Pathogenic",
-          keyGenes: "HBB",
           md: "Dr. K. Patel",
-          results: [],
-          timeline: [
-            { date: "2026-08-20", desc: "Cardiovascular gene panel triage completed" },
-            { date: "2026-05-18", desc: "Echocardiogram revealed left ventricular wall thickness of 18mm" },
-            { date: "2026-04-10", desc: "Presented with exertional dyspnea during endurance training" }
+          reports: [
+            {
+              id: "REP-602931-1",
+              filename: "marcus_sterling_cardiomyopathy_panel.vcf",
+              uploadTimestamp: "Aug 20, 2026 • 11:15 AM",
+              totalVariants: 1,
+              criticalFindings: "1 Resolved Pathogenic",
+              keyGenes: "HBB",
+              statusBadge: "Pathogenic Resolved",
+              badgeClass: "badge-pathogenic",
+              evidenceSummary: "Variant chr11:5,227,002 T>A (HBB rs334) matched consensus Pathogenic status across multiple clinical submissions.",
+              ces: {
+                locus: "chr11:5,227,002 T>A (HBB)",
+                hgvs: "c.20A>T | p.Glu7Val",
+                clinvar: "Pathogenic (Multiple Submitters)",
+                gnomad: "0.1601% (Rare)"
+              },
+              actions: [
+                "Cardiology Consultation: Schedule electrophysiology evaluation and Holter monitoring.",
+                "Cascade Testing: Offer targeted variant testing to all first-degree relatives.",
+                "Activity Guidance: Advise moderation in high-intensity competitive athletics."
+              ],
+              results: [
+                {
+                  variant_coord: "chr11:5,227,002",
+                  chromosome: "chr11",
+                  position: 5227002,
+                  ref: "T",
+                  alt: "A",
+                  gene: "HBB",
+                  consequence: "missense_variant",
+                  consequence_impact: "MODERATE",
+                  gnomad_af: 0.001601,
+                  clinvar_status: "Pathogenic",
+                  triage_status: "Pathogenic",
+                  priority_score: 0.0,
+                  clinician_summary: "Confirmed Pathogenic mutation in HBB associated with hemoglobinopathy.",
+                  patient_summary: "This test confirmed a known genetic change in the HBB gene. Your clinical team will discuss tailored management."
+                }
+              ]
+            }
           ],
-          evidenceSummary: "Variant chr11:5,227,002 T>A (HBB rs334) matched consensus Pathogenic status across multiple clinical submissions.",
-          ces: {
-            locus: "chr11:5,227,002 T>A (HBB)",
-            hgvs: "c.20A>T | p.Glu7Val",
-            clinvar: "Pathogenic (Multiple Submitters)",
-            gnomad: "0.1601% (Rare)"
-          },
-          actions: [
-            "Cardiology Consultation: Schedule electrophysiology evaluation and Holter monitoring.",
-            "Cascade Testing: Offer targeted variant testing to all first-degree relatives.",
-            "Activity Guidance: Advise moderation in high-intensity competitive athletics."
+          timeline: [
+            { date: "2026-08-20 11:15 AM", desc: "Cardiovascular gene panel triage completed: marcus_sterling_cardiomyopathy_panel.vcf" },
+            { date: "2026-05-18 03:00 PM", desc: "Echocardiogram revealed left ventricular wall thickness of 18mm" },
+            { date: "2026-04-10 09:30 AM", desc: "Presented with exertional dyspnea during endurance training" }
           ]
         },
         {
@@ -1493,27 +1591,51 @@
           age: 52,
           sex: "Female",
           indication: "Lynch Syndrome / Early Colon Polyposis",
-          reportDate: "2026-08-18",
-          statusBadge: "Benign / Polymorphic",
-          badgeClass: "badge-benign",
-          criticalFindings: "No Damaging Mutations",
-          keyGenes: "MTHFR, LDLR",
           md: "Dr. R. Chen",
-          results: [],
-          timeline: [
-            { date: "2026-08-18", desc: "Lynch mismatch repair sequencing negative for high-penetrance pathogenic variants" },
-            { date: "2026-07-01", desc: "Colonoscopy identified two benign tubular adenomas" }
+          reports: [
+            {
+              id: "REP-771804-1",
+              filename: "sarah_jenkins_lynch_panel.vcf",
+              uploadTimestamp: "Aug 18, 2026 • 02:45 PM",
+              totalVariants: 2,
+              criticalFindings: "No Damaging Mutations",
+              keyGenes: "MTHFR, LDLR",
+              statusBadge: "Benign / Polymorphic",
+              badgeClass: "badge-benign",
+              evidenceSummary: "Observed variations in MTHFR (rs1801133) and LDLR (rs688) are confirmed high-frequency benign population polymorphisms.",
+              ces: {
+                locus: "chr1:11,796,321 G>A (MTHFR)",
+                hgvs: "c.665C>T | p.Ala222Val",
+                clinvar: "Benign / Likely Benign",
+                gnomad: "32.2692% (Common)"
+              },
+              actions: [
+                "Standard Screening: Routine colonoscopy recommended every 3-5 years based on polyps.",
+                "Reassurance: Reassure patient that no hereditary cancer syndromes were identified on current panel."
+              ],
+              results: [
+                {
+                  variant_coord: "chr1:11,796,321",
+                  chromosome: "chr1",
+                  position: 11796321,
+                  ref: "G",
+                  alt: "A",
+                  gene: "MTHFR",
+                  consequence: "missense_variant",
+                  consequence_impact: "MODERATE",
+                  gnomad_af: 0.322692,
+                  clinvar_status: "Benign/Likely benign",
+                  triage_status: "Benign",
+                  priority_score: 0.0,
+                  clinician_summary: "Common benign polymorphism in MTHFR.",
+                  patient_summary: "This is a very common harmless variation."
+                }
+              ]
+            }
           ],
-          evidenceSummary: "Observed variations in MTHFR (rs1801133) and LDLR (rs688) are confirmed high-frequency benign population polymorphisms.",
-          ces: {
-            locus: "chr1:11,796,321 G>A (MTHFR)",
-            hgvs: "c.665C>T | p.Ala222Val",
-            clinvar: "Benign / Likely Benign",
-            gnomad: "32.2692% (Common)"
-          },
-          actions: [
-            "Standard Screening: Routine colonoscopy recommended every 3-5 years based on polyps.",
-            "Reassurance: Reassure patient that no hereditary cancer syndromes were identified on current panel."
+          timeline: [
+            { date: "2026-08-18 02:45 PM", desc: "Lynch mismatch repair sequencing negative for high-penetrance pathogenic variants" },
+            { date: "2026-07-01 10:00 AM", desc: "Colonoscopy identified two benign tubular adenomas" }
           ]
         },
         {
@@ -1523,28 +1645,52 @@
           age: 29,
           sex: "Male",
           indication: "Cardiomyopathy & Arrhythmia Panel",
-          reportDate: "2026-08-15",
-          statusBadge: "VUS Flagged",
-          badgeClass: "badge-vus",
-          criticalFindings: "1 VUS Candidate",
-          keyGenes: "SCN5A",
           md: "Dr. A. Sharma",
-          results: [],
-          timeline: [
-            { date: "2026-08-15", desc: "Comprehensive arrhythmia panel annotated via VariantInsight" },
-            { date: "2026-07-22", desc: "Episode of unexplained syncope during exertion" }
+          reports: [
+            {
+              id: "REP-551029-1",
+              filename: "david_chen_arrhythmia_v1.vcf",
+              uploadTimestamp: "Aug 15, 2026 • 04:20 PM",
+              totalVariants: 1,
+              criticalFindings: "1 VUS Candidate",
+              keyGenes: "SCN5A",
+              statusBadge: "VUS Flagged",
+              badgeClass: "badge-vus",
+              evidenceSummary: "Novel missense variant identified in SCN5A. Absent in healthy gnomAD cohorts (<0.001%). In-silico predictors concordant for deleterious effect.",
+              ces: {
+                locus: "chr3:38,592,567 G>A (SCN5A)",
+                hgvs: "c.5639C>T | p.Pro1880Leu",
+                clinvar: "Uncertain Significance",
+                gnomad: "Unknown / Extremely rare"
+              },
+              actions: [
+                "Clinical Correlation: Correlate ECG PR and QRS intervals with SCN5A sodium channelopathy.",
+                "Medication Review: Avoid sodium channel blocking drugs on the CredibleMeds caution list.",
+                "Follow-up: 6-month repeat ECG and symptom review."
+              ],
+              results: [
+                {
+                  variant_coord: "chr3:38,592,567",
+                  chromosome: "chr3",
+                  position: 38592567,
+                  ref: "G",
+                  alt: "A",
+                  gene: "SCN5A",
+                  consequence: "missense_variant",
+                  consequence_impact: "MODERATE",
+                  gnomad_af: null,
+                  clinvar_status: "Uncertain significance",
+                  triage_status: "VUS",
+                  priority_score: 7.0,
+                  clinician_summary: "Novel unobserved missense in SCN5A.",
+                  patient_summary: "An uncertain variation in the SCN5A gene was found."
+                }
+              ]
+            }
           ],
-          evidenceSummary: "Novel missense variant identified in SCN5A. Absent in healthy gnomAD cohorts (<0.001%). In-silico predictors concordant for deleterious effect.",
-          ces: {
-            locus: "chr3:38,592,567 G>A (SCN5A)",
-            hgvs: "c.5639C>T | p.Pro1880Leu",
-            clinvar: "Uncertain Significance",
-            gnomad: "Unknown / Extremely rare"
-          },
-          actions: [
-            "Clinical Correlation: Correlate ECG PR and QRS intervals with SCN5A sodium channelopathy.",
-            "Medication Review: Avoid sodium channel blocking drugs on the CredibleMeds caution list.",
-            "Follow-up: 6-month repeat ECG and symptom review."
+          timeline: [
+            { date: "2026-08-15 04:20 PM", desc: "Comprehensive arrhythmia panel annotated via VariantInsight: david_chen_arrhythmia_v1.vcf" },
+            { date: "2026-07-22 01:15 PM", desc: "Episode of unexplained syncope during exertion" }
           ]
         }
       ];
@@ -1552,7 +1698,7 @@
     }
 
     function savePatientsToStorage() {
-      localStorage.setItem('variantinsight_patients', JSON.stringify(patients));
+      localStorage.setItem('variantinsight_patients_v2', JSON.stringify(patients));
     }
 
     // Initial Auth State
@@ -1614,6 +1760,13 @@
       switchView('triage');
     }
 
+    // Helper: get patient latest status badge
+    function getPatientStatus(p) {
+      const rep = (p.reports && p.reports.length) ? p.reports[0] : null;
+      if (!rep) return { badge: "Pending VCF", badgeClass: "badge-likely" };
+      return { badge: rep.statusBadge || "Report Available", badgeClass: rep.badgeClass || "badge-vus" };
+    }
+
     // ===================================================================
     // CLINICIAN DIRECTORY TABLE & SEARCH
     // ===================================================================
@@ -1623,9 +1776,9 @@
 
       // Update Counts
       const total = patients.length;
-      const vusCount = patients.filter(p => p.statusBadge.toLowerCase().includes('vus')).length;
-      const pathCount = patients.filter(p => p.statusBadge.toLowerCase().includes('pathogenic')).length;
-      const benignCount = patients.filter(p => p.statusBadge.toLowerCase().includes('benign')).length;
+      const vusCount = patients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('vus')).length;
+      const pathCount = patients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('pathogenic')).length;
+      const benignCount = patients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('benign')).length;
 
       document.getElementById('clinicianTotalPatients').innerText = total;
       document.getElementById('clinicianTotalVus').innerText = vusCount;
@@ -1637,8 +1790,9 @@
       const filtered = patients.filter(p => {
         const matchQ = p.name.toLowerCase().includes(q) || p.mrn.toLowerCase().includes(q) || p.indication.toLowerCase().includes(q);
         if (!matchQ) return false;
+        const statusObj = getPatientStatus(p);
         if (currentPatientFilter === 'all') return true;
-        return p.statusBadge.toLowerCase().includes(currentPatientFilter.toLowerCase());
+        return statusObj.badge.toLowerCase().includes(currentPatientFilter.toLowerCase());
       });
 
       if (!filtered.length) {
@@ -1647,6 +1801,10 @@
       }
 
       filtered.forEach((p, idx) => {
+        const st = getPatientStatus(p);
+        const reportCount = (p.reports && p.reports.length) ? p.reports.length : 0;
+        const lastUploadText = reportCount ? p.reports[0].uploadTimestamp : 'No Reports Uploaded';
+
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td style="color:#64748b; font-weight:700;">${idx + 1}</td>
@@ -1657,8 +1815,11 @@
           <td><span class="coord-tag">${p.mrn}</span></td>
           <td style="color:#cbd5e1;">${p.age} yrs / ${p.sex}</td>
           <td style="color:#e2e8f0;">${p.indication}</td>
-          <td style="font-family:'JetBrains Mono'; font-size:0.8rem; color:#94a3b8;">${p.reportDate}</td>
-          <td><span class="badge ${p.badgeClass}">${p.statusBadge}</span></td>
+          <td>
+            <div style="font-weight:600; color:#38bdf8; font-size:0.85rem;">${reportCount} Report(s)</div>
+            <div style="font-family:'JetBrains Mono'; font-size:0.725rem; color:#94a3b8; margin-top:0.15rem;">${lastUploadText}</div>
+          </td>
+          <td><span class="badge ${st.badgeClass}">${st.badge}</span></td>
           <td style="text-align: right;">
             <div style="display:inline-flex; gap:0.5rem;">
               <button class="btn btn-primary btn-sm" onclick="viewPatientDossier(${p.id})">
@@ -1686,10 +1847,11 @@
     }
 
     // ===================================================================
-    // INDIVIDUAL PATIENT DOSSIER VIEW
+    // INDIVIDUAL PATIENT DOSSIER VIEW (SEPARATE REPORTS & TIMELINE)
     // ===================================================================
-    function viewPatientDossier(id) {
+    function viewPatientDossier(id, targetReportIndex = 0) {
       activePatientId = id;
+      activeReportIndex = targetReportIndex;
       const p = patients.find(x => x.id === id);
       if (!p) return;
 
@@ -1698,17 +1860,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Demographics
+      const st = getPatientStatus(p);
+      const reports = p.reports || [];
+      const activeRep = reports[activeReportIndex] || null;
+
       document.getElementById('dossierPatientName').innerText = p.name;
-      document.getElementById('dossierPatientBadge').innerText = p.statusBadge;
-      document.getElementById('dossierPatientBadge').className = `badge ${p.badgeClass}`;
+      document.getElementById('dossierPatientBadge').innerText = st.badge;
+      document.getElementById('dossierPatientBadge').className = `badge ${st.badgeClass}`;
       document.getElementById('dossierPatientMeta').innerText = `${p.mrn} • ${p.sex}, ${p.age} yrs • Ordering MD: ${p.md}`;
       document.getElementById('dossierIndication').innerText = p.indication;
-      document.getElementById('dossierReportDate').innerText = p.reportDate;
-      document.getElementById('dossierCriticalFindings').innerText = p.criticalFindings || 'No Findings Recorded';
-      document.getElementById('dossierKeyGenes').innerText = p.keyGenes || 'None';
-      document.getElementById('dossierRecordStatus').innerText = p.results && p.results.length ? `${p.results.length} Variants Triaged` : 'Pending Sequencing Data';
+      document.getElementById('dossierTotalReportsCount').innerText = `${reports.length} Sequencing Report(s)`;
+      document.getElementById('dossierReportsBadge').innerText = reports.length;
 
-      // Timeline
+      // Render Reports History List
+      renderReportsList(p, reports);
+
+      // Render Timeline
       const tl = document.getElementById('dossierTimelineContainer');
       tl.innerHTML = '';
       (p.timeline || []).forEach(t => {
@@ -1718,25 +1885,99 @@
         tl.appendChild(item);
       });
 
+      // Render Active Report Sections
+      renderActiveReportView(activeRep);
+    }
+
+    function renderReportsList(patient, reports) {
+      const container = document.getElementById('dossierReportsListContainer');
+      container.innerHTML = '';
+
+      if (!reports.length) {
+        container.innerHTML = `
+          <div style="padding: 1.5rem; text-align: center; color: #94a3b8; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px dashed var(--border-card);">
+            No sequencing reports uploaded yet for this patient. Click <strong>Upload New VCF Report for this Patient</strong> to add one.
+          </div>
+        `;
+        return;
+      }
+
+      reports.forEach((rep, idx) => {
+        const isCurrent = idx === activeReportIndex;
+        const row = document.createElement('div');
+        row.className = `report-card-row ${isCurrent ? 'active' : ''}`;
+        row.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="font-size: 1.5rem;">📄</div>
+            <div>
+              <div style="font-weight: 700; color: #fff; font-size: 0.95rem;">
+                ${rep.filename}
+                ${isCurrent ? '<span style="font-size:0.75rem; color:#38bdf8; margin-left:0.5rem;">● Active Viewed Report</span>' : ''}
+              </div>
+              <div style="display: flex; gap: 0.75rem; font-size: 0.8rem; color: #94a3b8; margin-top: 0.25rem; font-family: 'JetBrains Mono';">
+                <span>🕒 ${rep.uploadTimestamp}</span>
+                <span>•</span>
+                <span>${rep.totalVariants} Variants Triaged</span>
+                <span>•</span>
+                <span>ID: ${rep.id}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="badge ${rep.badgeClass || 'badge-vus'}">${rep.statusBadge || 'Triaged'}</span>
+            <button class="btn ${isCurrent ? 'btn-primary' : 'btn-demo'} btn-sm" onclick="selectActiveReport(${idx})">
+              ${isCurrent ? '✓ Viewing' : '👁️ View This Report'}
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function selectActiveReport(idx) {
+      activeReportIndex = idx;
+      const p = patients.find(x => x.id === activePatientId);
+      if (!p) return;
+      renderReportsList(p, p.reports || []);
+      renderActiveReportView(p.reports[idx]);
+    }
+
+    function renderActiveReportView(rep) {
+      const section = document.getElementById('activeReportDetailsSection');
+      if (!rep) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = 'flex';
+
+      document.getElementById('activeReportTitle').innerText = `Report: ${rep.filename}`;
+      document.getElementById('activeReportUploadedTime').innerText = `Uploaded: ${rep.uploadTimestamp}`;
+      document.getElementById('activeReportBadge').innerText = rep.statusBadge || 'Triaged';
+      document.getElementById('activeReportBadge').className = `badge ${rep.badgeClass || 'badge-vus'}`;
+      document.getElementById('activeReportVariantCount').innerText = rep.totalVariants || (rep.results ? rep.results.length : 0);
+      document.getElementById('dossierCriticalFindings').innerText = rep.criticalFindings || 'None';
+      document.getElementById('dossierKeyGenes').innerText = rep.keyGenes || 'None';
+      document.getElementById('activeReportId').innerText = rep.id || 'N/A';
+
       // Clinical Evidence Summary
-      document.getElementById('dossierEvidenceSummaryText').innerText = p.evidenceSummary || 'Upload a patient VCF to generate the structured clinical evidence summary.';
-      document.getElementById('dossierCesLocus').innerText = p.ces?.locus || 'N/A';
-      document.getElementById('dossierCesHgvs').innerText = p.ces?.hgvs || 'N/A';
-      document.getElementById('dossierCesClinVar').innerText = p.ces?.clinvar || 'N/A';
-      document.getElementById('dossierCesGnomad').innerText = p.ces?.gnomad || 'N/A';
+      document.getElementById('dossierEvidenceSummaryText').innerText = rep.evidenceSummary || 'Clinical evidence summary generated from sequencing variants.';
+      document.getElementById('dossierCesLocus').innerText = rep.ces?.locus || 'N/A';
+      document.getElementById('dossierCesHgvs').innerText = rep.ces?.hgvs || 'N/A';
+      document.getElementById('dossierCesClinVar').innerText = rep.ces?.clinvar || 'N/A';
+      document.getElementById('dossierCesGnomad').innerText = rep.ces?.gnomad || 'N/A';
 
       // Actions
       const actBox = document.getElementById('dossierClinicalActionBox');
       actBox.innerHTML = '';
-      (p.actions || []).forEach(act => {
+      (rep.actions || []).forEach(act => {
         const row = document.createElement('div');
         row.className = 'action-item';
         row.innerHTML = `<span class="action-icon">▶</span><div>${act}</div>`;
         actBox.appendChild(row);
       });
 
-      // Render Patient's Specific Variants Table
-      renderDossierVariantTable(p.results || []);
+      // Render Patient's Specific Variants Table for this report
+      renderDossierVariantTable(rep.results || []);
     }
 
     function backToPatientDirectory() {
@@ -1753,7 +1994,7 @@
       tbody.innerHTML = '';
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 2.5rem; color: #94a3b8;">No variants attached to this patient yet. Click <strong>Upload VCF for this Patient</strong> above to run triage.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 2.5rem; color: #94a3b8;">No variants recorded in this report.</td></tr>`;
         return;
       }
 
@@ -1791,8 +2032,11 @@
 
     function openModalForVariant(idx) {
       const p = patients.find(x => x.id === activePatientId);
-      if (!p || !p.results || !p.results[idx]) return;
-      currentModalVariant = p.results[idx];
+      if (!p || !p.reports || !p.reports[activeReportIndex]) return;
+      const rep = p.reports[activeReportIndex];
+      if (!rep.results || !rep.results[idx]) return;
+
+      currentModalVariant = rep.results[idx];
 
       document.getElementById('modalTitle').innerText = `${currentModalVariant.gene || 'Unknown'} — ${currentModalVariant.variant_coord || ''}`;
       document.getElementById('modalSubtitle').innerText = `${currentModalVariant.consequence || ''} | Triage: ${currentModalVariant.triage_status} (Score: ${currentModalVariant.priority_score}/10)`;
@@ -1801,16 +2045,21 @@
       document.getElementById('modal').classList.add('open');
     }
 
-    // Export Patient CSV
-    function exportPatientCSV() {
+    // Export Active Report CSV
+    function exportActiveReportCSV() {
       const p = patients.find(x => x.id === activePatientId);
-      if (!p || !p.results || !p.results.length) {
-        alert('No variants to export for this patient.');
+      if (!p || !p.reports || !p.reports[activeReportIndex]) {
+        alert('No active report selected.');
         return;
       }
-      const headers = Object.keys(p.results[0]);
+      const rep = p.reports[activeReportIndex];
+      if (!rep.results || !rep.results.length) {
+        alert('No variants in this report to export.');
+        return;
+      }
+      const headers = Object.keys(rep.results[0]);
       const csvRows = [headers.join(',')];
-      p.results.forEach(r => {
+      rep.results.forEach(r => {
         const vals = headers.map(h => {
           const val = (r[h] === null || r[h] === undefined) ? '' : String(r[h]).replace(/"/g, '""');
           return `"${val}"`;
@@ -1822,12 +2071,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${p.name.replace(/\s+/g, '_')}_${p.mrn}_variants_${Date.now()}.csv`;
+      a.download = `${p.name.replace(/\s+/g, '_')}_${rep.id}_${Date.now()}.csv`;
       a.click();
     }
 
     // ===================================================================
-    // PATIENT REGISTRATION & VCF UPLOAD FOR PATIENT
+    // PATIENT REGISTRATION & MULTI-REPORT VCF UPLOAD FOR PATIENT
     // ===================================================================
     function openAddPatientModal() {
       document.getElementById('addPatientModal').classList.add('open');
@@ -1846,6 +2095,8 @@
       const notes = document.getElementById('newPatientNotes').value.trim();
 
       const newId = Date.now();
+      const nowFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
       const newPatient = {
         id: newId,
         name: name,
@@ -1853,27 +2104,11 @@
         age: age,
         sex: sex,
         indication: indication,
-        reportDate: new Date().toISOString().split('T')[0],
-        statusBadge: "Pending VCF",
-        badgeClass: "badge-likely",
-        criticalFindings: "Awaiting Sequencing Data",
-        keyGenes: "Pending Analysis",
         md: "Dr. A. Sharma",
-        results: [],
+        reports: [],
         timeline: [
-          { date: new Date().toISOString().split('T')[0], desc: `Registered patient in VariantInsight directory. Indication: ${indication}` },
-          { date: new Date().toISOString().split('T')[0], desc: `Clinical Notes: ${notes || 'No specific family history noted.'}` }
-        ],
-        evidenceSummary: `Patient record created. Upload a .vcf or .vcf.gz sequencing file to execute automated triage and populate ACMG evidence summaries.`,
-        ces: {
-          locus: "Awaiting VCF Upload",
-          hgvs: "Pending Analysis",
-          clinvar: "Pending",
-          gnomad: "Pending"
-        },
-        actions: [
-          "Upload patient whole-exome or targeted gene panel VCF file to initiate variant triage.",
-          "Confirm patient clinical consent for hereditary genetic testing."
+          { date: nowFormatted, desc: `Registered patient in VariantInsight directory. Indication: ${indication}` },
+          { date: nowFormatted, desc: `Clinical Notes: ${notes || 'No specific family history noted.'}` }
         ]
       };
 
@@ -1915,7 +2150,7 @@
       const targetPatient = patients.find(p => p.id === selectedId) || patients[0];
 
       const drop = document.getElementById('patientModalDropzone');
-      drop.innerHTML = `<div class="spinner" style="margin-bottom:0.5rem;"></div><div style="font-weight:700; color:#fff;">Analyzing ${file.name} for ${targetPatient.name}...</div>`;
+      drop.innerHTML = `<div class="spinner" style="margin-bottom:0.5rem;"></div><div style="font-weight:700; color:#fff;">Analyzing & saving ${file.name} for ${targetPatient.name}...</div>`;
 
       const formData = new FormData();
       formData.append('file', file);
@@ -1926,60 +2161,69 @@
         const data = await resp.json();
         const triagedVariants = data.results || [];
 
-        // Save directly to the patient object
-        targetPatient.results = triagedVariants;
-        targetPatient.reportDate = new Date().toISOString().split('T')[0];
+        const nowFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const reportId = `REP-${targetPatient.mrn.replace('MRN-', '')}-${Date.now().toString().slice(-4)}`;
 
-        // Determine triage summary metrics for this patient
+        // Determine triage status for this specific report
         const pathCount = triagedVariants.filter(r => (r.triage_status || '').toLowerCase().includes('pathogenic')).length;
         const vusCount = triagedVariants.filter(r => (r.triage_status || '').toLowerCase().includes('vus')).length;
 
+        let statusBadge = "Benign / Resolved";
+        let badgeClass = "badge-benign";
+        let criticalFindings = "No Damaging Mutations";
+
         if (pathCount > 0) {
-          targetPatient.statusBadge = "Pathogenic Resolved";
-          targetPatient.badgeClass = "badge-pathogenic";
-          targetPatient.criticalFindings = `${pathCount} Pathogenic Mutation(s)`;
+          statusBadge = "Pathogenic Resolved";
+          badgeClass = "badge-pathogenic";
+          criticalFindings = `${pathCount} Pathogenic Mutation(s)`;
         } else if (vusCount > 0) {
-          targetPatient.statusBadge = "High Priority VUS";
-          targetPatient.badgeClass = "badge-vus";
-          targetPatient.criticalFindings = `${vusCount} VUS Flagged`;
-        } else {
-          targetPatient.statusBadge = "Benign / Resolved";
-          targetPatient.badgeClass = "badge-benign";
-          targetPatient.criticalFindings = "No Damaging Mutations";
+          statusBadge = "High Priority VUS";
+          badgeClass = "badge-vus";
+          criticalFindings = `${vusCount} VUS Flagged`;
         }
 
-        // Top Genes
         const topGenes = [...new Set(triagedVariants.slice(0, 3).map(r => r.gene).filter(Boolean))].join(', ');
-        targetPatient.keyGenes = topGenes || "Analyzed";
-
-        // Top variant for CES card
         const topVar = triagedVariants[0];
-        if (topVar) {
-          targetPatient.ces = {
+
+        // Create New Independent Report Entry
+        const newReport = {
+          id: reportId,
+          filename: file.name,
+          uploadTimestamp: nowFormatted,
+          totalVariants: triagedVariants.length,
+          statusBadge: statusBadge,
+          badgeClass: badgeClass,
+          criticalFindings: criticalFindings,
+          keyGenes: topGenes || "Analyzed",
+          evidenceSummary: topVar ? (topVar.clinician_summary || `Triaged ${triagedVariants.length} variants in ${file.name}. Top candidate: ${topVar.gene} (${topVar.triage_status}).`) : "No variants triaged.",
+          ces: topVar ? {
             locus: `${topVar.variant_coord || `${topVar.chromosome}:${topVar.position}`} (${topVar.gene || '—'})`,
             hgvs: topVar.consequence || 'Protein altering',
             clinvar: topVar.clinvar_status || 'None',
             gnomad: topVar.gnomad_af !== null && topVar.gnomad_af !== undefined ? `${(parseFloat(topVar.gnomad_af)*100).toFixed(4)}%` : 'Unknown / Extremely rare'
-          };
-          targetPatient.evidenceSummary = topVar.clinician_summary || `Triaged ${triagedVariants.length} genomic variants. Top candidate: ${topVar.gene} (${topVar.triage_status}).`;
-          targetPatient.actions = [
-            `Multidisciplinary Review: Prioritize clinical evaluation for top candidate gene (${topVar.gene || 'Locus'}).`,
+          } : { locus: "N/A", hgvs: "N/A", clinvar: "N/A", gnomad: "N/A" },
+          actions: [
+            `Multidisciplinary Review: Prioritize clinical evaluation for top candidate (${topVar?.gene || 'Sequencing Panel'}).`,
             "Document concordance between molecular sequencing and primary clinical phenotype.",
             "Establish patient follow-up and cascade testing recommendations as indicated."
-          ];
-        }
+          ],
+          results: triagedVariants
+        };
 
-        // Add to history timeline
+        if (!targetPatient.reports) targetPatient.reports = [];
+        targetPatient.reports.unshift(newReport);
+
+        // Add to history timeline with date & time
         targetPatient.timeline.unshift({
-          date: targetPatient.reportDate,
-          desc: `Sequencing report uploaded: ${file.name} (${triagedVariants.length} variants triaged & saved)`
+          date: nowFormatted,
+          desc: `Sequencing report uploaded: ${file.name} (Report ID: ${reportId}, ${triagedVariants.length} variants triaged & saved)`
         });
 
         // Save persistently to LocalStorage
         savePatientsToStorage();
 
         closeUploadReportModal();
-        viewPatientDossier(targetPatient.id);
+        viewPatientDossier(targetPatient.id, 0);
 
       } catch (err) {
         alert('Error triaging and saving patient report: ' + err.message);
@@ -1988,7 +2232,7 @@
           <input type="file" id="modalFileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handleModalReportUpload(this.files[0])">
           <div class="dropzone-icon">🧬</div>
           <div style="font-weight: 700; font-size: 1rem;">Select VCF File for Patient</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline and permanently saves to patient profile</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline and permanently saves report with date & time</div>
           <button class="btn btn-primary" style="margin-top: 0.5rem;">Browse VCF</button>
         `;
       }
@@ -2143,6 +2387,7 @@
             <button class="btn btn-demo btn-sm" onclick="openModal(${rawResults.indexOf(r)})">View Details</button>
           </td>
         `;
+        tr.onclick = () => openModal(rawResults.indexOf(r));
         tbody.appendChild(tr);
       });
     }
