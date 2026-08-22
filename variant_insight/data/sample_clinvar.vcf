@@ -1,0 +1,14 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##INFO=<ID=CLNSIG,Number=.,Type=String,Description="Clinical significance">
+##INFO=<ID=CLNREVSTAT,Number=.,Type=String,Description="ClinVar review status">
+##INFO=<ID=CLNDN,Number=.,Type=String,Description="ClinVar disease names">
+##INFO=<ID=CLNVI,Number=.,Type=String,Description="ClinVar variant sources">
+##INFO=<ID=CLNSIGCONF,Number=.,Type=String,Description="Conflicting interpretations">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr17	43045705	12345	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome
+chr11	5227002	15678	T	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=practice_guideline;CLNDN=Sickle_cell_disease
+chr12	25245350	18901	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Noonan_syndrome
+chr2	47702200	34567	G	A	.	PASS	CLNSIG=Benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Lynch_syndrome_1
+chr7	117559590	56789	C	T	.	PASS	CLNSIG=Conflicting_interpretations_of_pathogenicity;CLNREVSTAT=criteria_provided,_conflicting_interpretations;CLNDN=Cystic_fibrosis;CLNSIGCONF=Pathogenic(2),Uncertain_significance(2),Likely_benign(1)
+chr1	169519049	67890	C	T	.	PASS	CLNSIG=Benign/Likely_benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Thrombophilia_due_to_activated_protein_C_resistance

@@ -1,0 +1,255 @@
+chromosome,position,ref,alt,variant_coord,gene,consequence,impact,amino_acid_change,gnomad_af,clinvar_status,clinvar_review,clinvar_disease,triage_status,priority_score,evidence_count,evidence_summary,clinician_summary,patient_summary
+chr13,32315474,G,A,"chr13:32,315,474 G>A",BRCA2,stop_gained,HIGH,p.Ala938Ter,0.000000,None,,,VUS,10.0,4,Rarity: gnomAD frequency 0.0000% (strictly below 0.1% threshold; satisfies ACMG PM2 rare/novel variant criterion).; Impact: High-impact predicted Loss-of-Function (stop_gained) in gene BRCA2. Severe functional consequence meets ACMG PVS1 candidate criteria.; Protein change: p.Ala938Ter (cDNA: c.2808_2811delACAA).; Clinical status: No definitive ClinVar resolution (unclassified novel/rare variant requiring clinician review).,"================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr13:32,315,474 G>A (Gene: BRCA2)
+HGVS:            cDNA: c.2808_2811delACAA | Protein: p.Ala938Ter
+Consequence:     stop_gained (Predicted Impact: HIGH)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  None (No submissions)
+Triage Status:   VUS
+Priority Score:  10.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • Rarity: gnomAD frequency 0.0000% (strictly below 0.1% threshold; satisfies ACMG PM2 rare/novel variant criterion).
+  • Impact: High-impact predicted Loss-of-Function (stop_gained) in gene BRCA2. Severe functional consequence meets ACMG PVS1 candidate criteria.
+  • Protein change: p.Ala938Ter (cDNA: c.2808_2811delACAA).
+  • Clinical status: No definitive ClinVar resolution (unclassified novel/rare variant requiring clinician review).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  High-priority actionable VUS. Urgent manual curation, literature review, parental/segregation analysis, and multi-disciplinary molecular tumor/genetics board discussion recommended.
+================================================================================","What this test found:
+A genetic variation was noted in the BRCA2 gene (Chromosome 13, position 32,315,474).
+
+What this means (Variant of Uncertain Significance):
+This is classified as a ""Variant of Uncertain Significance"" (VUS). Think of DNA like a book with millions of words. Everyone has natural spelling differences in their DNA. Right now, medical science does not yet have enough information to know whether this specific spelling variation is harmless or if it affects how the gene works.
+This change is rare in the general population, which means scientists have only seen it in a small number of people.
+
+Important reassurance:
+Finding an uncertain variant is very common on genetic tests. It does NOT mean you have a disease or will definitely get sick.
+
+Recommended Next Steps:
+Doctors generally do not recommend changing your medical treatments based solely on an uncertain finding. Your healthcare provider will keep this on record and check for future scientific updates as medical knowledge expands."
+chr19,11105436,G,A,"chr19:11,105,436 G>A",LDLR,stop_gained,HIGH,p.Trp140Ter,0.000000,None,,,VUS,10.0,4,Rarity: gnomAD frequency 0.0000% (strictly below 0.1% threshold; satisfies ACMG PM2 rare/novel variant criterion).; Impact: High-impact predicted Loss-of-Function (stop_gained) in gene LDLR. Severe functional consequence meets ACMG PVS1 candidate criteria.; Protein change: p.Trp140Ter (cDNA: c.418G>A).; Clinical status: No definitive ClinVar resolution (unclassified novel/rare variant requiring clinician review).,"================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr19:11,105,436 G>A (Gene: LDLR)
+HGVS:            cDNA: c.418G>A | Protein: p.Trp140Ter
+Consequence:     stop_gained (Predicted Impact: HIGH)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  None (No submissions)
+Triage Status:   VUS
+Priority Score:  10.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • Rarity: gnomAD frequency 0.0000% (strictly below 0.1% threshold; satisfies ACMG PM2 rare/novel variant criterion).
+  • Impact: High-impact predicted Loss-of-Function (stop_gained) in gene LDLR. Severe functional consequence meets ACMG PVS1 candidate criteria.
+  • Protein change: p.Trp140Ter (cDNA: c.418G>A).
+  • Clinical status: No definitive ClinVar resolution (unclassified novel/rare variant requiring clinician review).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  High-priority actionable VUS. Urgent manual curation, literature review, parental/segregation analysis, and multi-disciplinary molecular tumor/genetics board discussion recommended.
+================================================================================","What this test found:
+A genetic variation was noted in the LDLR gene (Chromosome 19, position 11,105,436).
+
+What this means (Variant of Uncertain Significance):
+This is classified as a ""Variant of Uncertain Significance"" (VUS). Think of DNA like a book with millions of words. Everyone has natural spelling differences in their DNA. Right now, medical science does not yet have enough information to know whether this specific spelling variation is harmless or if it affects how the gene works.
+This change is rare in the general population, which means scientists have only seen it in a small number of people.
+
+Important reassurance:
+Finding an uncertain variant is very common on genetic tests. It does NOT mean you have a disease or will definitely get sick.
+
+Recommended Next Steps:
+Doctors generally do not recommend changing your medical treatments based solely on an uncertain finding. Your healthcare provider will keep this on record and check for future scientific updates as medical knowledge expands."
+chr7,117559590,C,T,"chr7:117,559,590 C>T",CFTR,missense_variant,MODERATE,p.Phe508del,0.000000,Conflicting interpretations of pathogenicity,"criteria provided, conflicting interpretations",Cystic fibrosis,VUS (Conflicting),8.0,3,"ClinVar Discordance: Multiple conflicting submissions recorded (Pathogenic(2),Uncertain significance(2),Likely benign(1)). Requires clinical multidisciplinary team review.; Impact: missense_variant in CFTR (Impact tier: MODERATE, Amino acid change: p.Phe508del); Rarity: gnomAD population allele frequency is 0.0000%","================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr7:117,559,590 C>T (Gene: CFTR)
+HGVS:            cDNA: c.1521_1523delCTT | Protein: p.Phe508del
+Consequence:     missense_variant (Predicted Impact: MODERATE)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  Conflicting interpretations of pathogenicity [Review: criteria provided, conflicting interpretations] | Condition: Cystic fibrosis
+Triage Status:   VUS (Conflicting)
+Priority Score:  8.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • ClinVar Discordance: Multiple conflicting submissions recorded (Pathogenic(2),Uncertain significance(2),Likely benign(1)). Requires clinical multidisciplinary team review.
+  • Impact: missense_variant in CFTR (Impact tier: MODERATE, Amino acid change: p.Phe508del)
+  • Rarity: gnomAD population allele frequency is 0.0000%
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  High-priority actionable VUS. Urgent manual curation, literature review, parental/segregation analysis, and multi-disciplinary molecular tumor/genetics board discussion recommended.
+================================================================================","What this test found:
+A genetic variation was noted in the CFTR gene (Chromosome 7, position 117,559,590).
+
+What this means (Variant of Uncertain Significance):
+This is classified as a ""Variant of Uncertain Significance"" (VUS). Think of DNA like a book with millions of words. Everyone has natural spelling differences in their DNA. Right now, medical science does not yet have enough information to know whether this specific spelling variation is harmless or if it affects how the gene works.
+This change is rare in the general population, which means scientists have only seen it in a small number of people.
+
+Note on medical consensus: Different scientific laboratories currently have differing opinions on this variant. Some view it as potentially significant, while others view it as uncertain. Your doctor will weigh all the evidence.
+
+Important reassurance:
+Finding an uncertain variant is very common on genetic tests. It does NOT mean you have a disease or will definitely get sick.
+
+Recommended Next Steps:
+Doctors generally do not recommend changing your medical treatments based solely on an uncertain finding. Your healthcare provider will keep this on record and check for future scientific updates as medical knowledge expands."
+chr14,23425000,C,T,"chr14:23,425,000 C>T",MYH7,missense_variant,MODERATE,p.Arg719Trp,0.000000,None,,,VUS,7.0,4,Rarity: gnomAD frequency 0.0000% (below 0.1% threshold; satisfies ACMG PM2 rare/novel variant criterion).; Impact: Missense/protein-altering consequence (missense_variant) in gene MYH7.; Protein change: p.Arg719Trp (cDNA: c.2155C>T).; Clinical status: Unresolved Variant of Uncertain Significance (VUS) flagged for manual clinical triage.,"================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr14:23,425,000 C>T (Gene: MYH7)
+HGVS:            cDNA: c.2155C>T | Protein: p.Arg719Trp
+Consequence:     missense_variant (Predicted Impact: MODERATE)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  None (No submissions)
+Triage Status:   VUS
+Priority Score:  7.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • Rarity: gnomAD frequency 0.0000% (below 0.1% threshold; satisfies ACMG PM2 rare/novel variant criterion).
+  • Impact: Missense/protein-altering consequence (missense_variant) in gene MYH7.
+  • Protein change: p.Arg719Trp (cDNA: c.2155C>T).
+  • Clinical status: Unresolved Variant of Uncertain Significance (VUS) flagged for manual clinical triage.
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  High-priority actionable VUS. Urgent manual curation, literature review, parental/segregation analysis, and multi-disciplinary molecular tumor/genetics board discussion recommended.
+================================================================================","What this test found:
+A genetic variation was noted in the MYH7 gene (Chromosome 14, position 23,425,000).
+
+What this means (Variant of Uncertain Significance):
+This is classified as a ""Variant of Uncertain Significance"" (VUS). Think of DNA like a book with millions of words. Everyone has natural spelling differences in their DNA. Right now, medical science does not yet have enough information to know whether this specific spelling variation is harmless or if it affects how the gene works.
+This change is rare in the general population, which means scientists have only seen it in a small number of people.
+
+Important reassurance:
+Finding an uncertain variant is very common on genetic tests. It does NOT mean you have a disease or will definitely get sick.
+
+Recommended Next Steps:
+Doctors generally do not recommend changing your medical treatments based solely on an uncertain finding. Your healthcare provider will keep this on record and check for future scientific updates as medical knowledge expands."
+chr1,169519049,C,T,"chr1:169,519,049 C>T",F5,missense_variant,MODERATE,p.Arg506Gln,0.000000,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",Thrombophilia due to activated protein C resistance,Benign,0.0,1,"ClinVar Resolved: Classified as 'Benign/Likely benign' (criteria provided, multiple submitters, no conflicts). Established benign variation (Priority 0: no triage review needed).","================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr1:169,519,049 C>T (Gene: F5)
+HGVS:            cDNA: c.1691G>A | Protein: p.Arg506Gln
+Consequence:     missense_variant (Predicted Impact: MODERATE)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  Benign/Likely benign [Review: criteria provided, multiple submitters, no conflicts] | Condition: Thrombophilia due to activated protein C resistance
+Triage Status:   Benign
+Priority Score:  0.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • ClinVar Resolved: Classified as 'Benign/Likely benign' (criteria provided, multiple submitters, no conflicts). Established benign variation (Priority 0: no triage review needed).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  Clinically resolved or common benign polymorphism. No diagnostic follow-up or intervention required.
+================================================================================","What this test found:
+A common, harmless genetic variation was identified in the F5 gene (Chromosome 1, position 169,519,049).
+
+What this means:
+This variation is a standard, natural difference found across many healthy people around the world. Extensive scientific research has established that it does not cause disease or impair health.
+
+Recommended Next Steps:
+No medical action, special check-ups, or lifestyle adjustments are needed for this finding."
+chr11,5227002,T,A,"chr11:5,227,002 T>A",HBB,missense_variant,MODERATE,p.Glu7Val,0.012719,Pathogenic,practice guideline,Sickle cell disease,Pathogenic,0.0,1,ClinVar Resolved: Classified as 'Pathogenic' (practice guideline) associated with Sickle cell disease. Clinically resolved in public consensus (Priority 0: no triage review needed).,"================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr11:5,227,002 T>A (Gene: HBB)
+HGVS:            cDNA: c.20A>T | Protein: p.Glu7Val
+Consequence:     missense_variant (Predicted Impact: MODERATE)
+gnomAD Pop AF:   0.012719 (1.2719%), Homozygotes: 9
+ClinVar Record:  Pathogenic [Review: practice guideline] | Condition: Sickle cell disease
+Triage Status:   Pathogenic
+Priority Score:  0.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • ClinVar Resolved: Classified as 'Pathogenic' (practice guideline) associated with Sickle cell disease. Clinically resolved in public consensus (Priority 0: no triage review needed).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  Established pathogenic alteration. Correlate with patient phenotypic presentation, review family history, and initiate guideline-directed surveillance or management.
+================================================================================","What this test found:
+A meaningful genetic variation was identified in the HBB gene (Chromosome 11, position 5,227,002).
+
+What this means:
+Medical databases and scientific research have confirmed that this specific genetic change is linked with Sickle cell disease. Genes provide essential instructions for how the body grows and functions; this variation alters those instructions in a way that can impact your health.
+
+What you should know:
+Finding a confirmed genetic variant provides clear answers and helps your healthcare team make proactive decisions tailored to you.
+
+Recommended Next Steps:
+We recommend discussing this result with a genetic counselor or your physician. They can help you understand what this means for your personal health and discuss screening or prevention strategies."
+chr12,25245350,C,T,"chr12:25,245,350 C>T",KRAS,missense_variant,MODERATE,p.Gly12Asp,0.000013,Pathogenic,"criteria provided, multiple submitters, no conflicts",Noonan syndrome,Pathogenic,0.0,1,"ClinVar Resolved: Classified as 'Pathogenic' (criteria provided, multiple submitters, no conflicts) associated with Noonan syndrome. Clinically resolved in public consensus (Priority 0: no triage review needed).","================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr12:25,245,350 C>T (Gene: KRAS)
+HGVS:            cDNA: c.35G>A | Protein: p.Gly12Asp
+Consequence:     missense_variant (Predicted Impact: MODERATE)
+gnomAD Pop AF:   0.000013 (0.0013%), Homozygotes: 0
+ClinVar Record:  Pathogenic [Review: criteria provided, multiple submitters, no conflicts] | Condition: Noonan syndrome
+Triage Status:   Pathogenic
+Priority Score:  0.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • ClinVar Resolved: Classified as 'Pathogenic' (criteria provided, multiple submitters, no conflicts) associated with Noonan syndrome. Clinically resolved in public consensus (Priority 0: no triage review needed).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  Established pathogenic alteration. Correlate with patient phenotypic presentation, review family history, and initiate guideline-directed surveillance or management.
+================================================================================","What this test found:
+A meaningful genetic variation was identified in the KRAS gene (Chromosome 12, position 25,245,350).
+
+What this means:
+Medical databases and scientific research have confirmed that this specific genetic change is linked with Noonan syndrome. Genes provide essential instructions for how the body grows and functions; this variation alters those instructions in a way that can impact your health.
+
+What you should know:
+Finding a confirmed genetic variant provides clear answers and helps your healthcare team make proactive decisions tailored to you.
+
+Recommended Next Steps:
+We recommend discussing this result with a genetic counselor or your physician. They can help you understand what this means for your personal health and discuss screening or prevention strategies."
+chr17,43045705,G,A,"chr17:43,045,705 G>A",BRCA1,missense_variant,MODERATE,p.Cys61Gly,0.000000,Pathogenic,"criteria provided, multiple submitters, no conflicts",Hereditary breast and ovarian cancer syndrome,Pathogenic,0.0,1,"ClinVar Resolved: Classified as 'Pathogenic' (criteria provided, multiple submitters, no conflicts) associated with Hereditary breast and ovarian cancer syndrome. Clinically resolved in public consensus (Priority 0: no triage review needed).","================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr17:43,045,705 G>A (Gene: BRCA1)
+HGVS:            cDNA: c.181T>C | Protein: p.Cys61Gly
+Consequence:     missense_variant (Predicted Impact: MODERATE)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  Pathogenic [Review: criteria provided, multiple submitters, no conflicts] | Condition: Hereditary breast and ovarian cancer syndrome
+Triage Status:   Pathogenic
+Priority Score:  0.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • ClinVar Resolved: Classified as 'Pathogenic' (criteria provided, multiple submitters, no conflicts) associated with Hereditary breast and ovarian cancer syndrome. Clinically resolved in public consensus (Priority 0: no triage review needed).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  Established pathogenic alteration. Correlate with patient phenotypic presentation, review family history, and initiate guideline-directed surveillance or management.
+================================================================================","What this test found:
+A meaningful genetic variation was identified in the BRCA1 gene (Chromosome 17, position 43,045,705).
+
+What this means:
+Medical databases and scientific research have confirmed that this specific genetic change is linked with Hereditary breast and ovarian cancer syndrome. Genes provide essential instructions for how the body grows and functions; this variation alters those instructions in a way that can impact your health.
+
+What you should know:
+Finding a confirmed genetic variant provides clear answers and helps your healthcare team make proactive decisions tailored to you.
+
+Recommended Next Steps:
+We recommend discussing this result with a genetic counselor or your physician. They can help you understand what this means for your personal health and discuss screening or prevention strategies."
+chr2,47702200,G,A,"chr2:47,702,200 G>A",MSH2,synonymous_variant,LOW,p.Leu170Leu,0.000000,Benign,"criteria provided, multiple submitters, no conflicts",Lynch syndrome 1,Benign,0.0,1,"ClinVar Resolved: Classified as 'Benign' (criteria provided, multiple submitters, no conflicts). Established benign variation (Priority 0: no triage review needed).","================================================================================
+CLINICAL EVIDENCE SUMMARY
+--------------------------------------------------------------------------------
+Variant:         chr2:47,702,200 G>A (Gene: MSH2)
+HGVS:            cDNA: c.510G>A | Protein: p.Leu170Leu
+Consequence:     synonymous_variant (Predicted Impact: LOW)
+gnomAD Pop AF:   0.000000 (0.0000%)
+ClinVar Record:  Benign [Review: criteria provided, multiple submitters, no conflicts] | Condition: Lynch syndrome 1
+Triage Status:   Benign
+Priority Score:  0.00 / 10.00
+--------------------------------------------------------------------------------
+EVIDENCE CRITERIA:
+  • ClinVar Resolved: Classified as 'Benign' (criteria provided, multiple submitters, no conflicts). Established benign variation (Priority 0: no triage review needed).
+--------------------------------------------------------------------------------
+CLINICAL ACTION:
+  Clinically resolved or common benign polymorphism. No diagnostic follow-up or intervention required.
+================================================================================","What this test found:
+A common, harmless genetic variation was identified in the MSH2 gene (Chromosome 2, position 47,702,200).
+
+What this means:
+This variation is a standard, natural difference found across many healthy people around the world. Extensive scientific research has established that it does not cause disease or impair health.
+
+Recommended Next Steps:
+No medical action, special check-ups, or lifestyle adjustments are needed for this finding."
