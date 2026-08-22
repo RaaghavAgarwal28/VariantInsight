@@ -4,12 +4,14 @@ import tempfile
 from typing import List, Optional
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from variant_insight.pipeline import run_pipeline
 
 app = FastAPI(
-    title="VariantInsight API",
-    description="Backend API wrapper for VariantInsight genomic triage pipeline",
+    title="VariantInsight API & Web Dashboard",
+    description="Backend API wrapper & web dashboard for VariantInsight genomic triage pipeline",
     version="0.1.0"
 )
 
@@ -21,6 +23,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
+if os.path.exists(STATIC_DIR):
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+@app.get("/")
+def serve_index():
+    index_path = os.path.join(STATIC_DIR, "index.html")
+    if os.path.exists(index_path):
+        return FileResponse(index_path)
+    return {"message": "VariantInsight API is running. Visit /docs for API documentation."}
+
 
 # Detect ClinVar database paths
 DEFAULT_CLINVAR_DB = os.path.abspath(

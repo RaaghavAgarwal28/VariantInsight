@@ -114,3 +114,46 @@ def test_index_clinvar_vcf():
             os.remove(vcf_path)
         if os.path.exists(db_path):
             os.remove(db_path)
+
+
+def test_clinvar_rsid_matching_and_mismatches(caplog):
+    with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
+        db_path = f.name
+
+    try:
+        db = ClinVarDB(db_path)
+        db.insert_record(
+            chrom="17",
+            pos=43045705,
+            ref="G",
+            alt="A",
+            clnsig="Pathogenic",
+            rsid="rs28897743",
+            clndn="Breast Cancer",
+        )
+        db.commit()
+
+        # 1. Match by rsID directly
+        rec_by_rs = db.lookup("chr17", 43045705, "G", "A", rsid="rs28897743")
+        assert rec_by_rs is not None
+        assert rec_by_rs.is_pathogenic is True
+
+        # 2. Match by rsID even if pos is slightly off
+        rec_rs_diff_pos = db.lookup("chr17", 99999999, "G", "A", rsid="rs28897743")
+        assert rec_rs_diff_pos is not None
+        assert rec_rs_diff_pos.is_pathogenic is True
+
+        # 3. Allele mismatch logging
+        rec_allele_mismatch = db.lookup("chr17", 43045705, "G", "C", rsid=".")
+        assert rec_allele_mismatch is None
+
+        # 4. Position mismatch / not found logging — use a clearly fake/invalid rsID
+        #    (rs000000000000 is not a real ClinVar entry and won't be found by NCBI)
+        rec_not_found = db.lookup("chr1", 12345, "A", "T", rsid="rs000000000000")
+        assert rec_not_found is None
+
+        db.close()
+    finally:
+        if os.path.exists(db_path):
+            os.remove(db_path)
+

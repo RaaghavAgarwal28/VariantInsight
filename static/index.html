@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VariantInsight 🧬 — Genomic Triage & Dual-Tier Explanation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060814;
+      --bg-surface: #0e1224;
+      --bg-card: rgba(18, 24, 44, 0.7);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-focus: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent: #818cf8;
+      --vus-badge: #0284c7;
+      --vus-bg: rgba(2, 132, 199, 0.15);
+      --path-badge: #ef4444;
+      --path-bg: rgba(239, 68, 68, 0.15);
+      --benign-badge: #10b981;
+      --benign-bg: rgba(16, 185, 129, 0.15);
+      --conf-badge: #f59e0b;
+      --conf-bg: rgba(245, 158, 11, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.04) 0%, transparent 50%);
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border-card);
+      backdrop-filter: blur(16px);
+      background: rgba(6, 8, 20, 0.7);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+    .brand span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.825rem;
+      color: #34d399;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* Layout Container */
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Hero / Upload Bento */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.03em;
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .badge-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tech-badge {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-card);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.775rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.01);
+    }
+    .dropzone.dragover, .dropzone:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.03);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+    .dropzone-icon {
+      font-size: 2.25rem;
+      color: var(--primary);
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(2, 132, 199, 0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #1d4ed8);
+      box-shadow: 0 0 24px rgba(2, 132, 199, 0.5);
+    }
+    .btn-demo {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+    }
+    .btn-demo:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Stats Overview */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .stats-row { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      font-feature-settings: "tnum";
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+    }
+    .search-box {
+      position: relative;
+      min-width: 280px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.25rem;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-sub);
+    }
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.45rem 0.85rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Results Table */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    thead {
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--border-card);
+    }
+    th {
+      padding: 1rem 1.25rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    td {
+      padding: 1rem 1.25rem;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .gene-tag {
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .coord-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.775rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge-vus { background: var(--vus-bg); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-pathogenic { background: var(--path-bg); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+    .badge-benign { background: var(--benign-bg); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-conflicting { background: var(--conf-bg); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-likely { background: rgba(255, 255, 255, 0.06); color: #94a3b8; border: 1px solid var(--border-card); }
+
+    .score-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .score-bar {
+      width: 48px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #ef4444);
+      border-radius: 3px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0e1224;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      animation: modalSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.15); }
+    .modal-tabs {
+      display: flex;
+      padding: 0.75rem 1.75rem 0;
+      border-bottom: 1px solid var(--border-card);
+      gap: 1.5rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 0;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+    .tab-btn.active { color: var(--primary); }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+    .modal-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.925rem;
+      line-height: 1.65;
+    }
+    .report-block {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.825rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .patient-block {
+      background: rgba(56, 189, 248, 0.03);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 12px;
+      padding: 1.5rem;
+      color: #f1f5f9;
+      line-height: 1.7;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🧬</div>
+      <div>Variant<span>Insight</span></div>
+    </div>
+    <div class="header-pills">
+      <div class="status-pill" id="backendStatus">
+        <span class="status-dot"></span>
+        FastAPI Live (Port 8000)
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Upload Section -->
+    <div class="hero-grid">
+      <div class="card">
+        <h1 class="hero-title">Genomic Variant Triage & Dual-Tier Explanation</h1>
+        <p class="hero-desc">
+          Automated rule-based triage filters out resolved and harmless polymorphisms, concentrating human review on high-priority unresolved VUS, and generating paired clinician & patient summaries.
+        </p>
+        <div class="badge-bar">
+          <span class="tech-badge">ACMG / AMP Rules</span>
+          <span class="tech-badge">ClinVar SQLite</span>
+          <span class="tech-badge">gnomAD v4 GraphQL</span>
+          <span class="tech-badge">Ensembl VEP</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handleFileUpload(this.files[0])">
+          <div class="dropzone-icon">📁</div>
+          <div style="font-weight: 700; font-size: 1rem;">Upload Patient VCF File</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Drop .vcf or .vcf.gz here to triage</div>
+          <div class="btn-group" onclick="event.stopPropagation()">
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+            <button class="btn btn-demo" id="demoBtn" onclick="runDemo()">⚡ Load Demo Dataset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow" style="display: none;">
+      <div class="stat-card">
+        <span class="stat-label">Total Variants</span>
+        <span class="stat-val" id="statTotal">0</span>
+      </div>
+      <div class="stat-card" style="border-color: rgba(56, 189, 248, 0.25);">
+        <span class="stat-label" style="color: #38bdf8;">High-Priority VUS</span>
+        <span class="stat-val" style="color: #38bdf8;" id="statVus">0</span>
+      </div>
+      <div class="stat-card" style="border-color: rgba(239, 68, 68, 0.25);">
+        <span class="stat-label" style="color: #f87171;">Resolved Pathogenic</span>
+        <span class="stat-val" style="color: #f87171;" id="statPath">0</span>
+      </div>
+      <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.25);">
+        <span class="stat-label" style="color: #34d399;">Benign / Polymorphic</span>
+        <span class="stat-val" style="color: #34d399;" id="statBenign">0</span>
+      </div>
+    </div>
+
+    <!-- Toolbar & Results -->
+    <div id="resultsSection" style="display: none; flex-direction: column; gap: 1rem;">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search Gene, Locus, Consequence..." oninput="filterResults()">
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+          <button class="filter-btn" onclick="setFilter('VUS', this)">VUS</button>
+          <button class="filter-btn" onclick="setFilter('Pathogenic', this)">Pathogenic</button>
+          <button class="filter-btn" onclick="setFilter('Benign', this)">Benign</button>
+          <button class="filter-btn" onclick="setFilter('Likely Benign', this)">Polymorphisms</button>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-demo" onclick="exportCSV()">📥 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Variant (Locus)</th>
+              <th>Gene</th>
+              <th>Consequence</th>
+              <th>gnomAD AF</th>
+              <th>ClinVar</th>
+              <th>Triage Status</th>
+              <th>Priority Score</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody">
+            <!-- Rows injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="emptyPrompt" class="empty-state">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🧬</div>
+      <div style="font-size: 1.15rem; font-weight: 700; color: #fff;">No Variants Loaded Yet</div>
+      <div style="font-size: 0.9rem; margin-top: 0.5rem;">Upload a patient VCF above or click <strong>Load Demo Dataset</strong> to test the pipeline.</div>
+    </div>
+  </main>
+
+  <!-- Explanation Modal -->
+  <div class="modal-backdrop" id="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <div style="font-size: 1.2rem; font-weight: 800;" id="modalTitle">Variant Details</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;" id="modalSubtitle">Locus & HGVS Change</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tabClinician" onclick="setModalTab('clinician')">🩺 Clinician Summary (Technical)</button>
+        <button class="tab-btn" id="tabPatient" onclick="setModalTab('patient')">👤 Patient Summary (Plain Language)</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rawResults = [];
+    let currentFilter = 'all';
+    let currentModalVariant = null;
+    let currentModalTab = 'clinician';
+
+    // Drag & Drop
+    const dropzone = document.getElementById('dropzone');
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFileUpload(e.dataTransfer.files[0]);
+    });
+
+    async function runDemo() {
+      const btn = document.getElementById('demoBtn');
+      btn.innerHTML = '<span class="spinner" style="width:16px;height:16px;border-width:2px;"></span> Running...';
+      try {
+        const resp = await fetch('/api/demo');
+        if (!resp.ok) throw new Error('Demo request failed');
+        const data = await resp.json();
+        rawResults = data.results || [];
+        renderAll();
+      } catch (err) {
+        alert('Error loading demo: ' + err.message);
+      } finally {
+        btn.innerHTML = '⚡ Load Demo Dataset';
+      }
+    }
+
+    async function handleFileUpload(file) {
+      if (!file) return;
+      const formData = new FormData();
+      formData.append('file', file);
+
+      dropzone.innerHTML = `<div class="spinner" style="margin-bottom: 1rem;"></div><div style="font-weight:700;">Analyzing ${file.name}...</div><div style="font-size:0.85rem; color:#94a3b8; margin-top:0.35rem;">Running ClinVar, gnomAD, and ACMG Triage Rules</div>`;
+
+      try {
+        const resp = await fetch('/api/triage', { method: 'POST', body: formData });
+        if (!resp.ok) throw new Error(await resp.text());
+        const data = await resp.json();
+        rawResults = data.results || [];
+        renderAll();
+      } catch (err) {
+        alert('Triage error: ' + err.message);
+      } finally {
+        dropzone.innerHTML = `
+          <input type="file" id="fileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handleFileUpload(this.files[0])">
+          <div class="dropzone-icon">📁</div>
+          <div style="font-weight: 700; font-size: 1rem;">Upload Patient VCF File</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Drop .vcf or .vcf.gz here to triage</div>
+          <div class="btn-group" onclick="event.stopPropagation()">
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+            <button class="btn btn-demo" id="demoBtn" onclick="runDemo()">⚡ Load Demo Dataset</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
+      if (!rawResults.length) return;
+      document.getElementById('emptyPrompt').style.display = 'none';
+      document.getElementById('statsRow').style.display = 'grid';
+      document.getElementById('resultsSection').style.display = 'flex';
+
+      // Stats accurately partitioned from the same rawResults array
+      const isPath = r => (r.triage_status || '').toLowerCase().includes('pathogenic');
+      const isBenign = r => (r.triage_status || '').toLowerCase().includes('benign');
+      const isVus = r => !isPath(r) && !isBenign(r);
+
+      const countVus = rawResults.filter(isVus).length;
+      const countPath = rawResults.filter(isPath).length;
+      const countBenign = rawResults.filter(isBenign).length;
+
+      document.getElementById('statTotal').innerText = rawResults.length;
+      document.getElementById('statVus').innerText = countVus;
+      document.getElementById('statPath').innerText = countPath;
+      document.getElementById('statBenign').innerText = countBenign;
+
+      filterResults();
+    }
+
+    function setFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      filterResults();
+    }
+
+    function filterResults() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const filtered = rawResults.filter(r => {
+        const matchesQuery = 
+          (r.gene || '').toLowerCase().includes(q) ||
+          (r.variant_coord || '').toLowerCase().includes(q) ||
+          (r.consequence || '').toLowerCase().includes(q) ||
+          (r.triage_status || '').toLowerCase().includes(q);
+
+        if (!matchesQuery) return false;
+        if (currentFilter === 'all') return true;
+        return (r.triage_status || '').toLowerCase().includes(currentFilter.toLowerCase());
+      });
+
+      renderTable(filtered);
+    }
+
+    function getBadge(status) {
+      const s = (status || '').toLowerCase();
+      if (s.includes('vus')) return '<span class="badge badge-vus">🔵 VUS</span>';
+      if (s.includes('pathogenic')) return '<span class="badge badge-pathogenic">🔴 Pathogenic</span>';
+      if (s.includes('benign')) return '<span class="badge badge-benign">🟢 Benign</span>';
+      if (s.includes('conflicting')) return '<span class="badge badge-conflicting">🟡 Conflicting</span>';
+      return `<span class="badge badge-likely">⚪ ${status}</span>`;
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('resultsTableBody');
+      tbody.innerHTML = '';
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 2rem; color: #94a3b8;">No matching variants found.</td></tr>`;
+        return;
+      }
+
+      list.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        const score = parseFloat(r.priority_score || 0);
+        const scorePct = Math.min(score * 10, 100);
+        const hasAf = r.gnomad_af !== undefined && r.gnomad_af !== null && r.gnomad_af !== '' && r.gnomad_af !== 'Unknown' && r.gnomad_af !== 'None';
+        const afDisplay = hasAf ? (parseFloat(r.gnomad_af)*100).toFixed(4) + '%' : '<span style="color:#94a3b8; font-size:0.8rem;">Unknown / Extremely rare</span>';
+
+        tr.innerHTML = `
+          <td style="color:#64748b; font-weight:700;">${idx + 1}</td>
+          <td>
+            <div class="coord-tag">${r.variant_coord || `${r.chromosome}:${r.position}`}</div>
+            <div style="font-size:0.75rem; color:#64748b; font-family:'JetBrains Mono'">${r.ref} → ${r.alt}</div>
+          </td>
+          <td><span class="gene-tag">${r.gene || '—'}</span></td>
+          <td><span style="text-transform:capitalize;">${(r.consequence || '—').replace(/_/g, ' ')}</span></td>
+          <td style="font-family:'JetBrains Mono'">${afDisplay}</td>
+          <td>${r.clinvar_status && r.clinvar_status !== 'None' ? getBadge(r.clinvar_status) : '<span style="color:#64748b">None</span>'}</td>
+          <td>${getBadge(r.triage_status)}</td>
+          <td>
+            <div class="score-meter">
+              <span>${score.toFixed(1)}</span>
+              <div class="score-bar"><div class="score-fill" style="width: ${scorePct}%"></div></div>
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-demo" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" onclick="openModal(${rawResults.indexOf(r)})">View Details</button>
+          </td>
+        `;
+        tr.onclick = () => openModal(rawResults.indexOf(r));
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openModal(index) {
+      currentModalVariant = rawResults[index];
+      if (!currentModalVariant) return;
+
+      document.getElementById('modalTitle').innerText = `${currentModalVariant.gene || 'Unknown'} — ${currentModalVariant.variant_coord || ''}`;
+      document.getElementById('modalSubtitle').innerText = `${currentModalVariant.consequence || ''} | Triage: ${currentModalVariant.triage_status} (Score: ${currentModalVariant.priority_score}/10)`;
+
+      renderModalContent();
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    function setModalTab(tab) {
+      currentModalTab = tab;
+      document.getElementById('tabClinician').classList.toggle('active', tab === 'clinician');
+      document.getElementById('tabPatient').classList.toggle('active', tab === 'patient');
+      renderModalContent();
+    }
+
+    function renderModalContent() {
+      if (!currentModalVariant) return;
+      const body = document.getElementById('modalBody');
+
+      if (currentModalTab === 'clinician') {
+        body.innerHTML = `
+          <div class="report-block">${currentModalVariant.clinician_summary || 'No technical summary generated.'}</div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="patient-block">
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.75rem; color: #38bdf8;">Plain-Language Patient Summary</div>
+            <div style="white-space: pre-wrap;">${currentModalVariant.patient_summary || 'No patient explanation generated.'}</div>
+          </div>
+        `;
+      }
+    }
+
+    function exportCSV() {
+      if (!rawResults.length) return;
+      const headers = Object.keys(rawResults[0]);
+      const csvRows = [headers.join(',')];
+      rawResults.forEach(r => {
+        const vals = headers.map(h => {
+          const val = (r[h] === null || r[h] === undefined) ? '' : String(r[h]).replace(/"/g, '""');
+          return `"${val}"`;
+        });
+        csvRows.push(vals.join(','));
+      });
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `variantinsight_triage_${Date.now()}.csv`;
+      a.click();
+    }
+  </script>
+</body>
+</html>

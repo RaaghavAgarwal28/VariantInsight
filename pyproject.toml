@@ -23,6 +23,10 @@ dev = [
 [project.scripts]
 variantinsight = "variant_insight.cli:main"
 
+[tool.setuptools.packages.find]
+include = ["variant_insight*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
