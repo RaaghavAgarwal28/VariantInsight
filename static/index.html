@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VariantInsight 🧬 — Genomic Triage & Clinician Portal</title>
+  <title>VariantInsight 🧬 — Genomic Triage, Clinician & Patient Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -617,6 +617,127 @@
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
     }
 
+    /* Credential Cheat Sheet Box */
+    .credentials-sheet {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .cred-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cred-row:hover {
+      background: rgba(56, 189, 248, 0.15);
+      color: #fff;
+    }
+
+    /* ===================================================================
+       PATIENT DASHBOARD SPECIFIC STYLES
+       =================================================================== */
+    .patient-hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .patient-tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-card);
+      padding: 0.35rem;
+      border-radius: 14px;
+    }
+    .patient-tab-btn {
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .patient-tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .patient-tab-btn.active {
+      color: #000;
+      background: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+    }
+
+    .patient-finding-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all 0.2s;
+    }
+    .patient-finding-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.02);
+    }
+
+    /* Differential Comparison Visuals */
+    .diff-alignment-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .dna-base-match { color: #94a3b8; }
+    .dna-base-diff {
+      color: #38bdf8;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.2);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      border: 1px solid #38bdf8;
+    }
+
+    .patient-faq-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
     /* Modal Styles */
     .modal-backdrop {
       position: fixed;
@@ -730,26 +851,6 @@
       gap: 1rem;
     }
 
-    /* Patient Portal View */
-    .patient-hero {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(99, 102, 241, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 20px;
-      padding: 2.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .patient-faq-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-card);
-      border-radius: 14px;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
     .report-block {
       background: rgba(0, 0, 0, 0.4);
       border: 1px solid var(--border-card);
@@ -790,28 +891,32 @@
 
   <!-- Navbar -->
   <header>
-    <div class="brand" onclick="switchView('triage')">
+    <div class="brand" onclick="navigateToLanding()">
       <div class="brand-icon">🧬</div>
       <div>Variant<span>Insight</span></div>
     </div>
 
     <!-- Top Authentication & Role Navigation -->
     <div class="nav-tabs">
-      <button class="nav-tab-btn active" id="navTriage" onclick="switchView('triage')">
+      <button class="nav-tab-btn active" id="navTriage" onclick="switchRole('triage')">
         ⚡ Triage Engine
       </button>
-      <button class="nav-tab-btn" id="navClinician" onclick="switchView('clinician')">
+      <button class="nav-tab-btn" id="navClinician" onclick="switchRole('clinician')">
         🩺 Clinician Dashboard
       </button>
-      <button class="nav-tab-btn" id="navPatient" onclick="switchView('patient')">
+      <button class="nav-tab-btn" id="navPatient" onclick="switchRole('patient')">
         👤 Patient Portal
       </button>
     </div>
 
     <div class="header-pills">
       <div id="clinicianAuthBadge" style="display: none;" class="user-auth-badge">
-        <span>👨‍⚕️ Dr. A. Sharma (Clinician)</span>
+        <span id="clinicianAuthBadgeName">👨‍⚕️ Dr. A. Sharma (Clinician)</span>
         <button onclick="logoutClinician()" style="background:transparent; border:none; color:#f87171; cursor:pointer; font-size:0.75rem; font-weight:700;">Sign Out</button>
+      </div>
+      <div id="patientAuthBadge" style="display: none;" class="user-auth-badge" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3); color: #34d399;">
+        <span id="patientAuthBadgeName">👤 Eleanor Vance (Patient)</span>
+        <button onclick="logoutPatient()" style="background:transparent; border:none; color:#f87171; cursor:pointer; font-size:0.75rem; font-weight:700;">Sign Out</button>
       </div>
       <div class="status-pill" id="backendStatus">
         <span class="status-dot"></span>
@@ -822,7 +927,7 @@
 
   <main>
     <!-- ===================================================================
-         VIEW 1: TRIAGE WORKSPACE (CORE ENGINE)
+         VIEW 1: TRIAGE WORKSPACE (CORE ENGINE / PUBLIC LANDING)
          =================================================================== -->
     <div id="triageView" class="view-container">
       <!-- Hero / Upload Section -->
@@ -836,7 +941,7 @@
             <span class="tech-badge">ACMG / AMP Rules</span>
             <span class="tech-badge">ClinVar SQLite</span>
             <span class="tech-badge">gnomAD v4 GraphQL</span>
-            <span class="tech-badge">Ensembl VEP</span>
+            <span class="tech-badge">Grok LLM Summaries</span>
           </div>
         </div>
 
@@ -930,9 +1035,14 @@
       <!-- Top Clinician Bar -->
       <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
-          <h1 style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em;">🩺 Clinician Patient Directory</h1>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">
-            Select any patient to view their clinical history, uploaded genomic reports, and ACMG evidence criteria.
+          <div style="font-size: 0.8rem; font-weight: 700; color: #38bdf8; text-transform: uppercase;" id="clinicianHeaderSpecialty">
+            Medical Genetics & Oncology
+          </div>
+          <h1 style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em;" id="clinicianDashboardTitle">
+            🩺 Patient Directory — Dr. Aarav Sharma, MD
+          </h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;" id="clinicianDashboardSubtitle">
+            Authorized Physician Workspace — Manage assigned cohort, upload sequencing VCFs, evaluate ACMG criteria, and sync reports to patients.
           </p>
         </div>
         <div style="display: flex; gap: 0.75rem;">
@@ -948,8 +1058,8 @@
       <!-- Quick Summary Stats Row -->
       <div class="stats-row">
         <div class="stat-card">
-          <span class="stat-label">Registered Patients</span>
-          <span class="stat-val" id="clinicianTotalPatients">4</span>
+          <span class="stat-label">Assigned Patients</span>
+          <span class="stat-val" id="clinicianTotalPatients">3</span>
         </div>
         <div class="stat-card" style="border-color: rgba(56, 189, 248, 0.25);">
           <span class="stat-label" style="color: #38bdf8;">High-Priority VUS Alerts</span>
@@ -960,8 +1070,8 @@
           <span class="stat-val" style="color: #f87171;" id="clinicianTotalPath">1</span>
         </div>
         <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.25);">
-          <span class="stat-label" style="color: #34d399;">Benign / Completed Cases</span>
-          <span class="stat-val" style="color: #34d399;" id="clinicianTotalBenign">1</span>
+          <span class="stat-label" style="color: #34d399;">Benign / Resolved Cases</span>
+          <span class="stat-val" style="color: #34d399;" id="clinicianTotalBenign">0</span>
         </div>
       </div>
 
@@ -1031,7 +1141,7 @@
               <span id="dossierPatientBadge" class="badge badge-vus">High Priority VUS</span>
             </div>
             <div id="dossierPatientMeta" style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.35rem; font-family: 'JetBrains Mono';">
-              MRN-849201 • Female, 48 yrs • Ordering MD: Dr. A. Sharma
+              MRN-849201 • Female, 48 yrs • Ordering MD: Dr. Aarav Sharma
             </div>
           </div>
           <div style="text-align: right;">
@@ -1045,9 +1155,7 @@
         </div>
       </div>
 
-      <!-- ===============================================================
-           SECTION: ALL UPLOADED REPORTS FOR THIS PATIENT (SEPARATE LIST)
-           =============================================================== -->
+      <!-- SECTION: ALL UPLOADED REPORTS FOR THIS PATIENT (SEPARATE LIST) -->
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
           <div class="section-title">
@@ -1242,56 +1350,315 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 3: PATIENT PORTAL (PLAIN LANGUAGE PATIENT FACING VIEW)
+         VIEW 3: PATIENT PORTAL & DASHBOARD (FULL INTERACTIVE PATIENT PORTAL)
          =================================================================== -->
     <div id="patientView" class="view-container" style="display: none;">
+      
+      <!-- Patient Portal Hero / Header Banner -->
       <div class="patient-hero">
-        <div style="font-size: 0.85rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em;">
-          Patient Genetics Portal
-        </div>
-        <h1 style="font-size: 1.85rem; font-weight: 800; color: #fff;">Understanding Your Genetic Test Results</h1>
-        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; max-width: 800px;">
-          This portal provides clear, plain-language explanations of your genomic sequencing results prepared in collaboration with your clinical care team.
-        </p>
-      </div>
-
-      <div class="card">
-        <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: #fff;">
-          🧬 Your Key Genetic Findings Summary
-        </div>
-        <div class="patient-block" id="patientPortalExplanation">
-          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.75rem; color: #38bdf8;">
-            What was found in your DNA test:
+        <div>
+          <div style="font-size: 0.85rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
+            👤 Patient Genetics Portal
           </div>
-          <p style="margin-bottom: 0.75rem;">
-            Your genetic test analyzed key genes related to your medical history. The analysis identified harmless common variations, along with an uncertain spelling difference (VUS) in the <strong>PPARG</strong> gene.
+          <h1 style="font-size: 1.85rem; font-weight: 800; color: #fff;" id="patientWelcomeTitle">
+            Welcome, Eleanor Vance
+          </h1>
+          <p style="color: #cbd5e1; font-size: 0.9rem; margin-top: 0.25rem; font-family: 'JetBrains Mono';" id="patientWelcomeMeta">
+            MRN: MRN-849201 • Indication: Hereditary Breast & Ovarian Cancer • Care Team: Dr. Aarav Sharma
           </p>
-          <p style="margin-bottom: 0.75rem;">
-            <strong>What does an Uncertain Finding mean?</strong><br>
-            Everyone has natural spelling variations in their DNA. Finding an uncertain variant is very common and does <em>not</em> mean you have a disease or will get sick. It simply means scientific researchers are still studying its exact role.
-          </p>
-          <p>
-            <strong>Next Steps:</strong><br>
-            Doctors do not recommend changing your daily lifestyle or treatments based on uncertain variants. Your doctor will keep this test on file and check for future scientific updates.
-          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-demo" onclick="navigateToLanding()">
+            🏠 Landing
+          </button>
+          <button class="btn btn-outline" onclick="logoutPatient()">
+            🚪 Sign Out
+          </button>
         </div>
       </div>
 
-      <div class="card">
-        <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: #fff;">
-          ❓ Frequently Asked Questions
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-          <div class="patient-faq-card">
-            <strong style="color: #38bdf8;">Is an uncertain result bad news?</strong>
-            <p style="font-size: 0.875rem; color: #cbd5e1;">No. Most uncertain spelling differences eventually turn out to be harmless variations as more people are sequenced worldwide.</p>
+      <!-- Patient Navigation Sub-Tabs -->
+      <div class="patient-tab-bar">
+        <button class="patient-tab-btn active" id="ptTabOverview" onclick="setPatientSubTab('overview')">
+          📊 Overview
+        </button>
+        <button class="patient-tab-btn" id="ptTabFindings" onclick="setPatientSubTab('findings')">
+          🧬 My Findings
+        </button>
+        <button class="patient-tab-btn" id="ptTabDetails" onclick="setPatientSubTab('details')">
+          📖 Details & Glossary
+        </button>
+        <button class="patient-tab-btn" id="ptTabReport" onclick="setPatientSubTab('report')">
+          📄 My Report
+        </button>
+        <button class="patient-tab-btn" id="ptTabUpload" onclick="setPatientSubTab('upload')">
+          📤 VCF Upload
+        </button>
+        <button class="patient-tab-btn" id="ptTabDiff" onclick="setPatientSubTab('diff')">
+          🔬 Differential Comparison
+        </button>
+      </div>
+
+      <!-- SUB-VIEW 1: OVERVIEW -->
+      <div id="patientSubOverview" class="view-container" style="gap: 1.5rem;">
+        
+        <!-- Summary Stats Cards -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Genes Analyzed</span>
+            <span class="stat-val" id="ptStatGenes" style="color: #38bdf8;">2</span>
           </div>
-          <div class="patient-faq-card">
-            <strong style="color: #38bdf8;">Should my family members get tested?</strong>
-            <p style="font-size: 0.875rem; color: #cbd5e1;">Testing family members for uncertain variations is generally not recommended unless advised by a certified genetic counselor.</p>
+          <div class="stat-card" style="border-color: rgba(56, 189, 248, 0.25);">
+            <span class="stat-label" style="color: #38bdf8;">Variations Under Study</span>
+            <span class="stat-val" style="color: #38bdf8;" id="ptStatVus">1</span>
+          </div>
+          <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.25);">
+            <span class="stat-label" style="color: #34d399;">Common Harmless Variations</span>
+            <span class="stat-val" style="color: #34d399;" id="ptStatBenign">1</span>
+          </div>
+          <div class="stat-card" style="border-color: rgba(239, 68, 68, 0.25);">
+            <span class="stat-label" style="color: #f87171;">Significant Actionable Findings</span>
+            <span class="stat-val" style="color: #f87171;" id="ptStatPath">0</span>
+          </div>
+        </div>
+
+        <!-- Key Message Card -->
+        <div class="card">
+          <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: #fff;">
+            🌱 Your Genetic Test Summary at a Glance
+          </div>
+          <div class="patient-block" id="ptOverviewSummaryBox">
+            <!-- Dynamic plain language summary -->
+          </div>
+        </div>
+
+        <!-- Next Steps Checklist -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <div class="section-title-icon">✅</div>
+            <div>Recommended Next Steps for You & Your Family</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="ptOverviewChecklist">
+            <!-- Checklist items injected via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SUB-VIEW 2: MY FINDINGS -->
+      <div id="patientSubFindings" class="view-container" style="display: none; gap: 1.5rem;">
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 0.5rem;">
+            <div class="section-title-icon">🧬</div>
+            <div>Detailed Breakdown of Your DNA Findings</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Below is each DNA variation identified in your sequencing report, explained in clear, non-technical words.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;" id="ptFindingsCardsContainer">
+            <!-- Finding cards injected via JS -->
           </div>
         </div>
       </div>
+
+      <!-- SUB-VIEW 3: DETAILS & GLOSSARY -->
+      <div id="patientSubDetails" class="view-container" style="display: none; gap: 1.5rem;">
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <div class="section-title-icon">📖</div>
+            <div>Frequently Asked Questions & Educational Guide</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="patient-faq-card">
+              <strong style="color: #38bdf8; font-size: 1rem;">What is DNA and what is a genetic variant?</strong>
+              <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
+                DNA is the instruction manual inside every cell of your body. A genetic variant (or variation) is simply a spot where your DNA spelling differs slightly from other people. Everyone has millions of natural spelling variations that make us unique!
+              </p>
+            </div>
+            <div class="patient-faq-card">
+              <strong style="color: #38bdf8; font-size: 1rem;">Why is a finding labeled as "Uncertain" (VUS)?</strong>
+              <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
+                A Variant of Uncertain Significance (VUS) means that science does not yet have enough data to definitively say whether it is completely harmless or disease-related. As more people around the world are sequenced, the vast majority of VUS findings turn out to be harmless normal variations.
+              </p>
+            </div>
+            <div class="patient-faq-card">
+              <strong style="color: #38bdf8; font-size: 1rem;">Should I change my daily lifestyle or medications?</strong>
+              <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
+                No. Medical guidelines strongly advise against altering medical treatments or performing surgery based on uncertain variants alone. Your physician will use your family history and personal symptoms to guide care.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <div class="section-title-icon">📚</div>
+            <div>Genetic Terms Glossary</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            <div class="synopsis-card">
+              <div class="synopsis-card-label" style="color: #38bdf8;">Gene</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A specific section of DNA that gives instructions for building proteins in your body.</p>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label" style="color: #34d399;">Benign Variant</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A harmless, normal DNA spelling difference that does not cause health problems.</p>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label" style="color: #38bdf8;">VUS</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">Variant of Uncertain Significance — a variation currently under scientific study.</p>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label" style="color: #f87171;">Pathogenic Variant</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A genetic change known to increase the risk of a specific medical condition.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 4: MY REPORT (FORMAL PATIENT REPORT) -->
+      <div id="patientSubReport" class="view-container" style="display: none; gap: 1.5rem;">
+        <div class="card" id="printablePatientReportCard" style="background: rgba(14, 18, 36, 0.95); border-color: rgba(56, 189, 248, 0.3);">
+          
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-card); padding-bottom: 1.25rem; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: #38bdf8; text-transform: uppercase;">Official Genomic Report</div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-top: 0.2rem;" id="ptReportPatientName">Eleanor Vance</h2>
+              <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'JetBrains Mono'; margin-top: 0.25rem;" id="ptReportPatientMeta">
+                MRN-849201 • DOB: 1978-04-12 • Female
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <button class="btn btn-primary" onclick="window.print()">
+                🖨️ Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="synopsis-grid" style="margin-bottom: 1.5rem;">
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Test Methodology</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;">Whole-Exome Sequencing</div>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Ordering Physician</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportMd">Dr. Aarav Sharma, MD</div>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Date Completed</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportDate">Aug 22, 2026</div>
+            </div>
+          </div>
+
+          <div style="font-weight: 800; font-size: 1.05rem; color: #fff; margin-bottom: 0.75rem;">
+            Summary Table of Findings
+          </div>
+          <div class="table-container" style="margin-bottom: 1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gene</th>
+                  <th>DNA Spelling Change</th>
+                  <th>Classification</th>
+                  <th>Summary Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="ptReportTableBody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="patient-block" style="background: rgba(255, 255, 255, 0.02); border-color: var(--border-card);">
+            <strong style="color: #38bdf8;">Genetic Counseling Notes:</strong>
+            <p style="font-size: 0.875rem; margin-top: 0.35rem; color: #cbd5e1; line-height: 1.6;" id="ptReportCounselingNotes">
+              Results have been interpreted in the context of hereditary risk guidelines. Regular surveillance should continue as recommended by your primary care provider.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 5: PATIENT VCF UPLOAD -->
+      <div id="patientSubUpload" class="view-container" style="display: none; gap: 1.5rem;">
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 0.5rem;">
+            <div class="section-title-icon">📤</div>
+            <div>Upload Your DNA Sequencing File</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            If your physician or genetic counselor has provided an updated `.vcf` or `.vcf.gz` file, you can upload it here to update your portal in real time.
+          </p>
+
+          <div class="dropzone" id="patientPortalDropzone" onclick="document.getElementById('patientPortalFileInput').click()">
+            <input type="file" id="patientPortalFileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handlePatientDirectVcfUpload(this.files[0])">
+            <div class="dropzone-icon">🧬</div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #fff;">Drop your new VCF file here</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Runs instant automated triage, AI summary, and saves to your patient profile</div>
+            <button class="btn btn-primary" style="margin-top: 0.5rem;">Browse DNA File</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 6: DIFFERENTIAL COMPARISON -->
+      <div id="patientSubDiff" class="view-container" style="display: none; gap: 1.5rem;">
+        
+        <!-- DNA Spelling Visualizer -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 0.5rem;">
+            <div class="section-title-icon">🔬</div>
+            <div>Visual DNA Spelling Comparison</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Compare your DNA sequence against the standard human reference sequence for your top finding:
+          </p>
+
+          <div class="diff-alignment-box" id="ptDiffAlignmentBox">
+            <div>
+              <span style="color:#64748b; font-size:0.8rem;">STANDARD REFERENCE:</span><br>
+              <span class="dna-base-match">... A T G G C C </span><span style="color:#34d399; font-weight:800;">[ C ]</span><span class="dna-base-match"> G A T T C A ...</span>
+            </div>
+            <div>
+              <span style="color:#64748b; font-size:0.8rem;">YOUR DNA SEQUENCE:</span><br>
+              <span class="dna-base-match">... A T G G C C </span><span class="dna-base-diff">[ G ]</span><span class="dna-base-match"> G A T T C A ...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Population Frequency Chart -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <div class="section-title-icon">🌍</div>
+            <div>General Population Rarity Spectrum</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                <span style="color: #cbd5e1;">Observed in Global Populations (gnomAD):</span>
+                <strong id="ptDiffGnomadVal" style="color: #38bdf8;">11.54%</strong>
+              </div>
+              <div style="height: 12px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden;">
+                <div id="ptDiffGnomadBar" style="height: 100%; width: 11.54%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 6px;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 0.35rem;">
+                <span>0% (Extremely Rare)</span>
+                <span>50% (Common)</span>
+                <span>100% (Universal)</span>
+              </div>
+            </div>
+
+            <div class="patient-block" style="margin-top: 0.5rem;">
+              <strong style="color: #38bdf8;">What this comparison means:</strong>
+              <p style="font-size: 0.875rem; margin-top: 0.35rem; color: #cbd5e1; line-height: 1.6;" id="ptDiffExplanationText">
+                This variation is found in over 11 out of every 100 individuals worldwide. Because it is observed in many healthy people, it is generally considered unlikely to cause severe childhood genetic diseases on its own.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </div>
 
   </main>
@@ -1306,31 +1673,71 @@
         <button class="modal-close" onclick="closeClinicianAuthModal()">✕</button>
       </div>
       <form id="clinicianLoginForm" onsubmit="handleClinicianLogin(event)" style="padding: 1.75rem;">
+        
         <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.5;">
-          Access to clinical records, ACMG criteria breakdowns, and patient VCF uploads is restricted to authorized medical personnel.
+          Enter your authorized physician credentials to access your assigned genomic cohort, ACMG criteria breakdowns, and patient VCF uploads.
         </p>
 
-        <div class="form-group">
-          <label class="form-label">Physician Email / ID</label>
-          <input type="email" id="loginEmail" class="form-input" value="dr.sharma@variantinsight.org" required>
+        <div id="clinicianLoginError" style="display: none; padding: 0.75rem 1rem; border-radius: 8px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; font-size: 0.85rem; margin-bottom: 1rem;">
+          Invalid credentials. Please verify your physician email and password.
         </div>
 
         <div class="form-group">
-          <label class="form-label">Password / Access Key</label>
-          <input type="password" id="loginPassword" class="form-input" value="clinician2026" required>
+          <label class="form-label">Physician Email / Username</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="e.g. dr.sharma@variantinsight.org" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label">NPI / License # (Optional)</label>
-          <input type="text" id="loginNpi" class="form-input" value="NPI-1849201942">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">NPI License # (Optional)</label>
+          <input type="text" id="loginNpi" class="form-input" placeholder="e.g. NPI-1849201942">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
           <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%;">
             🔓 Authenticate & Enter Clinician Portal
           </button>
-          <button type="button" class="btn btn-demo" style="justify-content: center; width: 100%;" onclick="quickDemoLogin()">
-            ⚡ 1-Click Quick Demo Login (Dr. Sharma)
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 1B: PATIENT AUTHENTICATION MODAL
+       =================================================================== -->
+  <div class="modal-backdrop" id="patientAuthModal">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 480px;">
+      <div class="modal-head">
+        <div style="font-size: 1.2rem; font-weight: 800;">👤 Patient Portal Access</div>
+        <button class="modal-close" onclick="closePatientAuthModal()">✕</button>
+      </div>
+      <form id="patientLoginForm" onsubmit="handlePatientLogin(event)" style="padding: 1.75rem;">
+        
+        <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.5;">
+          Enter your Medical Record Number (MRN) and Date of Birth to access your personalized genomic report and plain-language summaries.
+        </p>
+
+        <div id="patientLoginError" style="display: none; padding: 0.75rem 1rem; border-radius: 8px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; font-size: 0.85rem; margin-bottom: 1rem;">
+          Patient record not found. Please verify your MRN and Date of Birth.
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Medical Record # (MRN)</label>
+          <input type="text" id="patientLoginMrn" class="form-input" placeholder="e.g. MRN-849201" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Date of Birth (YYYY-MM-DD)</label>
+          <input type="text" id="patientLoginDob" class="form-input" placeholder="YYYY-MM-DD (e.g. 1978-04-12)" required>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%;">
+            🔓 Enter My Patient Dashboard
           </button>
         </div>
       </form>
@@ -1410,7 +1817,7 @@
   </div>
 
   <!-- ===================================================================
-       MODAL 4: UPLOAD PATIENT REPORT MODAL
+       MODAL 4: UPLOAD PATIENT REPORT MODAL (CLINICIAN)
        =================================================================== -->
   <div class="modal-backdrop" id="uploadReportModal" onclick="closeUploadReportModal()">
     <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 600px;">
@@ -1430,7 +1837,7 @@
           <input type="file" id="modalFileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handleModalReportUpload(this.files[0])">
           <div class="dropzone-icon">🧬</div>
           <div style="font-weight: 700; font-size: 1rem;">Select VCF File for Patient</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline and permanently saves report with date & time</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline, AI summary, and updates patient portal in real time</div>
           <button class="btn btn-primary" style="margin-top: 0.5rem;">Browse VCF</button>
         </div>
       </div>
@@ -1446,82 +1853,108 @@
     let currentModalTab = 'clinician';
     let activePatientId = 1;
     let activeReportIndex = 0;
+    let currentPatientSubTab = 'overview';
+    let authenticatedClinicianId = parseInt(localStorage.getItem('clinicianAuthId') || '1');
     let isClinicianAuthenticated = localStorage.getItem('clinicianAuth') === 'true';
+    let authenticatedPatientId = parseInt(localStorage.getItem('patientAuthId') || '0');
     let currentPatientFilter = 'all';
+    let currentActiveRole = 'triage';
 
-    // Sample Reports for Eleanor Vance
-    const defaultEleanorReports = [
+    // Hardcoded Clinicians (2 Clinicians with distinct credentials & specialties)
+    const clinicians = [
       {
-        id: "REP-849201-1",
-        filename: "eleanor_vance_wgs_v1.vcf",
-        uploadTimestamp: "Aug 22, 2026 • 09:41 AM",
-        totalVariants: 2,
-        criticalFindings: "1 VUS (Conflicting)",
-        keyGenes: "PPARG",
-        statusBadge: "High Priority VUS",
-        badgeClass: "badge-vus",
-        evidenceSummary: "Variant c.34C>G (p.Pro12Ala) identified in PPARG. ClinVar reflects conflicting interpretations of pathogenicity. Absent from healthy homozygote high-penetrance cohorts at low AF.",
-        ces: {
-          locus: "chr3:12,351,626 C>G (PPARG)",
-          hgvs: "c.34C>G | p.Pro12Ala",
-          clinvar: "Conflicting (ID: 1752849)",
-          gnomad: "11.5483% (10,627 hom)"
-        },
-        actions: [
-          "Multidisciplinary Review: Moderate-priority VUS in PPARG (c.34C>G). Do not use as standalone basis for surgical decisions.",
-          "Surveillance Protocol: Maintain high-risk breast MRI & mammogram surveillance on 6-month alternating schedule.",
-          "Registry Re-evaluation: Flag for automatic 12-month re-curation against emerging ClinVar submissions."
-        ],
-        results: [
-          {
-            variant_coord: "chr3:12,351,626",
-            chromosome: "chr3",
-            position: 12351626,
-            ref: "C",
-            alt: "G",
-            gene: "PPARG",
-            consequence: "missense_variant",
-            consequence_impact: "MODERATE",
-            gnomad_af: 0.115483,
-            clinvar_status: "Conflicting classifications of pathogenicity",
-            triage_status: "VUS (Conflicting)",
-            priority_score: 4.0,
-            clinician_summary: "Variant chr3:12,351,626 C>G in PPARG. Conflicting classifications in ClinVar (ID: 1752849). Population AF is 11.5483% in gnomAD. Moderately damaging in-silico predictions. Periodic re-evaluation recommended.",
-            patient_summary: "A genetic spelling change was found in the PPARG gene. Different labs have differing opinions on this variant. It does not mean you have a disease. Your doctor will keep this on record."
-          },
-          {
-            variant_coord: "chr1:69,511",
-            chromosome: "chr1",
-            position: 69511,
-            ref: "A",
-            alt: "G",
-            gene: "OR4F5",
-            consequence: "synonymous_variant",
-            consequence_impact: "LOW",
-            gnomad_af: 0.961566,
-            clinvar_status: "Benign",
-            triage_status: "Benign",
-            priority_score: 0.0,
-            clinician_summary: "Confirmed common benign polymorphism with 96.1566% population frequency in gnomAD.",
-            patient_summary: "This is a completely harmless natural genetic variation found in almost all individuals."
-          }
-        ]
+        id: 1,
+        name: "Dr. Aarav Sharma, MD",
+        email: "dr.sharma@variantinsight.org",
+        password: "sharma2026",
+        npi: "NPI-1849201942",
+        specialty: "Medical Genetics & Clinical Oncology",
+        badge: "👨‍⚕️ Dr. A. Sharma"
+      },
+      {
+        id: 2,
+        name: "Dr. Kimberly Patel, MD, FACMG",
+        email: "dr.patel@variantinsight.org",
+        password: "patel2026",
+        npi: "NPI-2940182741",
+        specialty: "Cardiogenetics & Rare Inherited Diseases",
+        badge: "👩‍⚕️ Dr. K. Patel"
       }
     ];
 
-    // Initial Patient Dataset
-    let patients = JSON.parse(localStorage.getItem('variantinsight_patients_v2') || 'null');
+    // Hardcoded Patients (6 Total: 3 for Dr. Sharma, 3 for Dr. Patel)
+    let patients = JSON.parse(localStorage.getItem('variantinsight_patients_v4') || 'null');
     if (!patients || !patients.length) {
       patients = [
+        // ==================== DR. SHARMA'S PATIENTS ====================
         {
           id: 1,
+          clinicianId: 1,
           name: "Eleanor Vance",
           mrn: "MRN-849201",
+          dob: "1978-04-12",
           age: 48,
           sex: "Female",
           indication: "Hereditary Breast & Ovarian Cancer",
-          md: "Dr. A. Sharma",
-          reports: defaultEleanorReports,
+          md: "Dr. Aarav Sharma, MD",
+          reports: [
+            {
+              id: "REP-849201-1",
+              filename: "eleanor_vance_wgs_v1.vcf",
+              uploadTimestamp: "Aug 22, 2026 • 09:41 AM",
+              totalVariants: 2,
+              criticalFindings: "1 VUS (Conflicting)",
+              keyGenes: "PPARG",
+              statusBadge: "High Priority VUS",
+              badgeClass: "badge-vus",
+              evidenceSummary: "Variant c.34C>G (p.Pro12Ala) identified in PPARG. ClinVar reflects conflicting interpretations of pathogenicity. Absent from healthy homozygote high-penetrance cohorts at low AF.",
+              ces: {
+                locus: "chr3:12,351,626 C>G (PPARG)",
+                hgvs: "c.34C>G | p.Pro12Ala",
+                clinvar: "Conflicting (ID: 1752849)",
+                gnomad: "11.5483% (10,627 hom)"
+              },
+              actions: [
+                "Multidisciplinary Review: Moderate-priority VUS in PPARG (c.34C>G). Do not use as standalone basis for surgical decisions.",
+                "Surveillance Protocol: Maintain high-risk breast MRI & mammogram surveillance on 6-month alternating schedule.",
+                "Registry Re-evaluation: Flag for automatic 12-month re-curation against emerging ClinVar submissions."
+              ],
+              results: [
+                {
+                  variant_coord: "chr3:12,351,626",
+                  chromosome: "chr3",
+                  position: 12351626,
+                  ref: "C",
+                  alt: "G",
+                  gene: "PPARG",
+                  consequence: "missense_variant",
+                  consequence_impact: "MODERATE",
+                  gnomad_af: 0.115483,
+                  clinvar_status: "Conflicting classifications of pathogenicity",
+                  triage_status: "VUS (Conflicting)",
+                  priority_score: 4.0,
+                  clinician_summary: "Variant chr3:12,351,626 C>G in PPARG. Conflicting classifications in ClinVar (ID: 1752849). Population AF is 11.5483% in gnomAD. Moderately damaging in-silico predictions. Periodic re-evaluation recommended.",
+                  patient_summary: "Dear Eleanor,\n\nYour DNA test found a small change in a gene called PPARG (c.34C>G). PPARG helps control how cells use and store energy, and it also plays a role in metabolism. The change you have is called a 'missense variant', which means one tiny part of the gene is different from the usual version. Scientists are still studying whether this change is related to breast or ovarian cancer risk, so it is classified as a Variant of Uncertain Significance (VUS). This simply means we do not yet know if it is harmful or harmless. It is very common in the general population (~11.5% of people), which suggests it is likely a normal harmless difference.\n\nBecause this finding is uncertain, it does not change your current health status or require any special treatment right now. The best approach is to continue with routine cancer screening guidelines that are recommended for your age and family history."
+                },
+                {
+                  variant_coord: "chr1:69,511",
+                  chromosome: "chr1",
+                  position: 69511,
+                  ref: "A",
+                  alt: "G",
+                  gene: "OR4F5",
+                  consequence: "synonymous_variant",
+                  consequence_impact: "LOW",
+                  gnomad_af: 0.961566,
+                  clinvar_status: "Benign",
+                  triage_status: "Benign",
+                  priority_score: 0.0,
+                  clinician_summary: "Confirmed common benign polymorphism with 96.1566% population frequency in gnomAD.",
+                  patient_summary: "This is a completely harmless natural genetic variation found in almost all healthy individuals worldwide."
+                }
+              ]
+            }
+          ],
           timeline: [
             { date: "2026-08-22 09:41 AM", desc: "Whole-Exome Sequencing report uploaded: eleanor_vance_wgs_v1.vcf (2 variants evaluated)" },
             { date: "2026-07-15 02:30 PM", desc: "Referral for genetic evaluation after abnormal screening mammogram" },
@@ -1530,12 +1963,130 @@
         },
         {
           id: 2,
+          clinicianId: 1,
+          name: "David Chen",
+          mrn: "MRN-551029",
+          dob: "1997-02-19",
+          age: 29,
+          sex: "Male",
+          indication: "Cardiomyopathy & Long-QT Arrhythmia Panel",
+          md: "Dr. Aarav Sharma, MD",
+          reports: [
+            {
+              id: "REP-551029-1",
+              filename: "david_chen_arrhythmia_v1.vcf",
+              uploadTimestamp: "Aug 15, 2026 • 04:20 PM",
+              totalVariants: 1,
+              criticalFindings: "1 VUS Candidate",
+              keyGenes: "SCN5A",
+              statusBadge: "VUS Flagged",
+              badgeClass: "badge-vus",
+              evidenceSummary: "Novel missense variant identified in SCN5A. Absent in healthy gnomAD cohorts (<0.001%). In-silico predictors concordant for deleterious effect.",
+              ces: {
+                locus: "chr3:38,592,567 G>A (SCN5A)",
+                hgvs: "c.5639C>T | p.Pro1880Leu",
+                clinvar: "Uncertain Significance",
+                gnomad: "Unknown / Extremely rare"
+              },
+              actions: [
+                "Clinical Correlation: Correlate ECG PR and QRS intervals with SCN5A sodium channelopathy.",
+                "Medication Review: Avoid sodium channel blocking drugs on the CredibleMeds caution list.",
+                "Follow-up: 6-month repeat ECG and symptom review."
+              ],
+              results: [
+                {
+                  variant_coord: "chr3:38,592,567",
+                  chromosome: "chr3",
+                  position: 38592567,
+                  ref: "G",
+                  alt: "A",
+                  gene: "SCN5A",
+                  consequence: "missense_variant",
+                  consequence_impact: "MODERATE",
+                  gnomad_af: null,
+                  clinvar_status: "Uncertain significance",
+                  triage_status: "VUS",
+                  priority_score: 7.0,
+                  clinician_summary: "Novel unobserved missense in SCN5A sodium channel gene.",
+                  patient_summary: "Dear David,\n\nYour test identified a rare DNA spelling variation in the SCN5A gene, which helps regulate electrical signals in the heart muscle. Because this variation is extremely rare, it is currently classified as a Variant of Uncertain Significance (VUS). Your care team will review your ECG recordings and symptoms to ensure safe, tailored cardiology follow-up."
+                }
+              ]
+            }
+          ],
+          timeline: [
+            { date: "2026-08-15 04:20 PM", desc: "Comprehensive arrhythmia panel annotated: david_chen_arrhythmia_v1.vcf" },
+            { date: "2026-07-22 01:15 PM", desc: "Episode of unexplained syncope during exertion" }
+          ]
+        },
+        {
+          id: 3,
+          clinicianId: 1,
+          name: "Clara Oswald",
+          mrn: "MRN-339104",
+          dob: "1985-09-03",
+          age: 41,
+          sex: "Female",
+          indication: "Familial Adenomatous Polyposis Screen",
+          md: "Dr. Aarav Sharma, MD",
+          reports: [
+            {
+              id: "REP-339104-1",
+              filename: "clara_oswald_fap_screen.vcf",
+              uploadTimestamp: "Aug 12, 2026 • 10:30 AM",
+              totalVariants: 2,
+              criticalFindings: "1 Pathogenic Frameshift Mutation",
+              keyGenes: "APC",
+              statusBadge: "Pathogenic Resolved",
+              badgeClass: "badge-pathogenic",
+              evidenceSummary: "Truncating pathogenic variant detected in APC exon 15 (c.3927_3931delAAAGA). Classified as Pathogenic under ACMG PVS1 and PS1 criteria.",
+              ces: {
+                locus: "chr5:112,839,812 del (APC)",
+                hgvs: "c.3927_3931del | p.Glu1309fs",
+                clinvar: "Pathogenic (Consensus)",
+                gnomad: "Absent (<0.0001%)"
+              },
+              actions: [
+                "Gastroenterology Protocol: Urgent annual flexible sigmoidoscopy / colonoscopy starting immediately.",
+                "Surgical Consultation: Discuss prophylactic surgical options based on polyp burden.",
+                "Cascade Screening: Recommend pre-symptomatic genetic testing for all adult first-degree relatives."
+              ],
+              results: [
+                {
+                  variant_coord: "chr5:112,839,812",
+                  chromosome: "chr5",
+                  position: 112839812,
+                  ref: "TAAAGA",
+                  alt: "T",
+                  gene: "APC",
+                  consequence: "frameshift_variant",
+                  consequence_impact: "HIGH",
+                  gnomad_af: 0.000002,
+                  clinvar_status: "Pathogenic",
+                  triage_status: "Pathogenic",
+                  priority_score: 9.5,
+                  clinician_summary: "High-confidence truncating mutation in APC tumor suppressor.",
+                  patient_summary: "Dear Clara,\n\nYour genetic test identified an actionable DNA change in the APC gene. The APC gene is an important tumor suppressor that helps protect against polyps in the digestive tract. Because this mutation is known to increase polyp formation, Dr. Sharma and your gastroenterology team will initiate proactive, specialized screening to protect your digestive health."
+                }
+              ]
+            }
+          ],
+          timeline: [
+            { date: "2026-08-12 10:30 AM", desc: "APC sequencing report completed and triaged: clara_oswald_fap_screen.vcf" },
+            { date: "2026-06-18 09:00 AM", desc: "Initial genetics intake for extensive family history of early colorectal polyps" }
+          ]
+        },
+
+        // ==================== DR. PATEL'S PATIENTS ====================
+        {
+          id: 4,
+          clinicianId: 2,
           name: "Marcus Sterling",
           mrn: "MRN-602931",
+          dob: "1990-08-24",
           age: 36,
           sex: "Male",
           indication: "Hypertrophic Cardiomyopathy Evaluation",
-          md: "Dr. K. Patel",
+          md: "Dr. Kimberly Patel, MD",
           reports: [
             {
               id: "REP-602931-1",
@@ -1573,7 +2124,7 @@
                   triage_status: "Pathogenic",
                   priority_score: 0.0,
                   clinician_summary: "Confirmed Pathogenic mutation in HBB associated with hemoglobinopathy.",
-                  patient_summary: "This test confirmed a known genetic change in the HBB gene. Your clinical team will discuss tailored management."
+                  patient_summary: "Dear Marcus,\n\nYour DNA test identified a clear genetic change in the HBB gene. The HBB gene provides instructions for hemoglobin, the protein in red blood cells that carries oxygen throughout your body. Because this variation is known to affect how hemoglobin functions, Dr. Patel and your cardiology team will tailor your cardiovascular wellness and screening plan."
                 }
               ]
             }
@@ -1585,13 +2136,15 @@
           ]
         },
         {
-          id: 3,
+          id: 5,
+          clinicianId: 2,
           name: "Sarah Jenkins",
           mrn: "MRN-771804",
+          dob: "1974-11-03",
           age: 52,
           sex: "Female",
           indication: "Lynch Syndrome / Early Colon Polyposis",
-          md: "Dr. R. Chen",
+          md: "Dr. Kimberly Patel, MD",
           reports: [
             {
               id: "REP-771804-1",
@@ -1628,7 +2181,7 @@
                   triage_status: "Benign",
                   priority_score: 0.0,
                   clinician_summary: "Common benign polymorphism in MTHFR.",
-                  patient_summary: "This is a very common harmless variation."
+                  patient_summary: "Dear Sarah,\n\nYour genetic sequencing results for Lynch Syndrome and hereditary cancer showed no harmful disease-causing mutations. The variations found in MTHFR and LDLR are very common, harmless traits seen in healthy individuals worldwide. You should continue standard colonoscopy screening as advised by Dr. Patel."
                 }
               ]
             }
@@ -1639,58 +2192,60 @@
           ]
         },
         {
-          id: 4,
-          name: "David Chen",
-          mrn: "MRN-551029",
-          age: 29,
+          id: 6,
+          clinicianId: 2,
+          name: "Julian Rivera",
+          mrn: "MRN-119284",
+          dob: "2001-06-15",
+          age: 25,
           sex: "Male",
-          indication: "Cardiomyopathy & Arrhythmia Panel",
-          md: "Dr. A. Sharma",
+          indication: "Early-Onset Metabolic Disorder Screen",
+          md: "Dr. Kimberly Patel, MD",
           reports: [
             {
-              id: "REP-551029-1",
-              filename: "david_chen_arrhythmia_v1.vcf",
-              uploadTimestamp: "Aug 15, 2026 • 04:20 PM",
-              totalVariants: 1,
-              criticalFindings: "1 VUS Candidate",
-              keyGenes: "SCN5A",
-              statusBadge: "VUS Flagged",
+              id: "REP-119284-1",
+              filename: "julian_rivera_metabolic_panel.vcf",
+              uploadTimestamp: "Aug 10, 2026 • 01:20 PM",
+              totalVariants: 2,
+              criticalFindings: "1 High-Priority VUS",
+              keyGenes: "G6PD",
+              statusBadge: "High Priority VUS",
               badgeClass: "badge-vus",
-              evidenceSummary: "Novel missense variant identified in SCN5A. Absent in healthy gnomAD cohorts (<0.001%). In-silico predictors concordant for deleterious effect.",
+              evidenceSummary: "Hemizygous missense variant identified in G6PD (c.563C>T). Moderately deleterious computational predictions; conflicting reports in hemolytic registry.",
               ces: {
-                locus: "chr3:38,592,567 G>A (SCN5A)",
-                hgvs: "c.5639C>T | p.Pro1880Leu",
-                clinvar: "Uncertain Significance",
-                gnomad: "Unknown / Extremely rare"
+                locus: "chrX:154,535,338 C>T (G6PD)",
+                hgvs: "c.563C>T | p.Ser188Phe",
+                clinvar: "Conflicting / VUS",
+                gnomad: "0.0182% (Rare)"
               },
               actions: [
-                "Clinical Correlation: Correlate ECG PR and QRS intervals with SCN5A sodium channelopathy.",
-                "Medication Review: Avoid sodium channel blocking drugs on the CredibleMeds caution list.",
-                "Follow-up: 6-month repeat ECG and symptom review."
+                "Biochemical Assay: Order quantitative G6PD enzyme activity assay in red blood cells.",
+                "Dietary Caution: Provide educational list of hemolytic triggers (e.g., fava beans, rasburicase, primaquine).",
+                "Periodic Re-triage: Re-evaluate enzymatic literature annually."
               ],
               results: [
                 {
-                  variant_coord: "chr3:38,592,567",
-                  chromosome: "chr3",
-                  position: 38592567,
-                  ref: "G",
-                  alt: "A",
-                  gene: "SCN5A",
+                  variant_coord: "chrX:154,535,338",
+                  chromosome: "chrX",
+                  position: 154535338,
+                  ref: "C",
+                  alt: "T",
+                  gene: "G6PD",
                   consequence: "missense_variant",
                   consequence_impact: "MODERATE",
-                  gnomad_af: null,
-                  clinvar_status: "Uncertain significance",
-                  triage_status: "VUS",
-                  priority_score: 7.0,
-                  clinician_summary: "Novel unobserved missense in SCN5A.",
-                  patient_summary: "An uncertain variation in the SCN5A gene was found."
+                  gnomad_af: 0.000182,
+                  clinvar_status: "Conflicting interpretations of pathogenicity",
+                  triage_status: "VUS (Conflicting)",
+                  priority_score: 6.5,
+                  clinician_summary: "G6PD enzymatic missense with conflicting clinical impact.",
+                  patient_summary: "Dear Julian,\n\nYour test identified a variation in the G6PD gene. The G6PD gene helps red blood cells stay healthy and function properly. Because this variation is still being evaluated by genetic researchers, Dr. Patel recommends a quick standard blood test to check your enzyme levels and will provide simple guidance on foods and medications to be aware of."
                 }
               ]
             }
           ],
           timeline: [
-            { date: "2026-08-15 04:20 PM", desc: "Comprehensive arrhythmia panel annotated via VariantInsight: david_chen_arrhythmia_v1.vcf" },
-            { date: "2026-07-22 01:15 PM", desc: "Episode of unexplained syncope during exertion" }
+            { date: "2026-08-10 01:20 PM", desc: "Metabolic panel sequenced and triaged: julian_rivera_metabolic_panel.vcf" },
+            { date: "2026-06-05 11:30 AM", desc: "Consultation following mild transient jaundice after viral infection" }
           ]
         }
       ];
@@ -1698,34 +2253,63 @@
     }
 
     function savePatientsToStorage() {
-      localStorage.setItem('variantinsight_patients_v2', JSON.stringify(patients));
+      localStorage.setItem('variantinsight_patients_v4', JSON.stringify(patients));
     }
 
-    // Initial Auth State
-    if (isClinicianAuthenticated) {
-      document.getElementById('clinicianAuthBadge').style.display = 'inline-flex';
-    }
+    // ===================================================================
+    // ROLE SWITCHING & STRICT AUTHENTICATION ISOLATION
+    // ===================================================================
+    function switchRole(targetRole) {
+      if (targetRole === 'triage') {
+        navigateToLanding();
+        return;
+      }
 
-    // Navigation Switcher
-    function switchView(viewName) {
-      if (viewName === 'clinician') {
+      if (targetRole === 'clinician') {
+        if (authenticatedPatientId) {
+          logoutPatientSilently();
+        }
         if (!isClinicianAuthenticated) {
           openClinicianAuthModal();
           return;
         }
+        currentActiveRole = 'clinician';
+        showView('clinician');
+        renderClinicianDashboardTable();
+        return;
       }
 
+      if (targetRole === 'patient') {
+        if (isClinicianAuthenticated) {
+          logoutClinicianSilently();
+        }
+        if (!authenticatedPatientId) {
+          openPatientAuthModal();
+          return;
+        }
+        currentActiveRole = 'patient';
+        showView('patient');
+        renderPatientDashboard();
+        return;
+      }
+    }
+
+    function navigateToLanding() {
+      currentActiveRole = 'triage';
+      showView('triage');
+    }
+
+    function showView(role) {
       document.querySelectorAll('.view-container').forEach(v => v.style.display = 'none');
       document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
 
-      if (viewName === 'triage') {
+      if (role === 'triage') {
         document.getElementById('triageView').style.display = 'flex';
         document.getElementById('navTriage').classList.add('active');
-      } else if (viewName === 'clinician') {
+      } else if (role === 'clinician') {
         document.getElementById('clinicianView').style.display = 'flex';
         document.getElementById('navClinician').classList.add('active');
-        renderClinicianDashboardTable();
-      } else if (viewName === 'patient') {
+      } else if (role === 'patient') {
         document.getElementById('patientView').style.display = 'flex';
         document.getElementById('navPatient').classList.add('active');
       }
@@ -1734,30 +2318,417 @@
 
     // Clinician Authentication Handlers
     function openClinicianAuthModal() {
+      document.getElementById('clinicianLoginForm').reset();
+      const errEl = document.getElementById('clinicianLoginError');
+      if (errEl) errEl.style.display = 'none';
       document.getElementById('clinicianAuthModal').classList.add('open');
     }
     function closeClinicianAuthModal() {
       document.getElementById('clinicianAuthModal').classList.remove('open');
     }
+
     function handleClinicianLogin(e) {
       e.preventDefault();
-      loginSuccess();
+      const email = (document.getElementById('loginEmail').value || '').trim();
+      const password = (document.getElementById('loginPassword').value || '').trim();
+      const errEl = document.getElementById('clinicianLoginError');
+
+      const matched = clinicians.find(c => 
+        c.email.toLowerCase() === email.toLowerCase() && c.password === password
+      );
+
+      if (!matched) {
+        if (errEl) {
+          errEl.innerText = "Invalid credentials. Please verify your physician email and password.";
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+
+      if (errEl) errEl.style.display = 'none';
+      authenticatedClinicianId = matched.id;
+      localStorage.setItem('clinicianAuthId', matched.id.toString());
+      loginSuccess(matched);
     }
-    function quickDemoLogin() {
-      loginSuccess();
-    }
-    function loginSuccess() {
+
+    function loginSuccess(matchedClinician) {
       isClinicianAuthenticated = true;
       localStorage.setItem('clinicianAuth', 'true');
       document.getElementById('clinicianAuthBadge').style.display = 'inline-flex';
+      document.getElementById('clinicianAuthBadgeName').innerText = `${matchedClinician.badge} (Clinician)`;
+      document.getElementById('clinicianDashboardTitle').innerText = `🩺 Patient Directory — ${matchedClinician.name}`;
+      document.getElementById('clinicianHeaderSpecialty').innerText = matchedClinician.specialty;
       closeClinicianAuthModal();
-      switchView('clinician');
+      currentActiveRole = 'clinician';
+      showView('clinician');
+      renderClinicianDashboardTable();
     }
+
     function logoutClinician() {
+      logoutClinicianSilently();
+      navigateToLanding();
+    }
+    function logoutClinicianSilently() {
       isClinicianAuthenticated = false;
       localStorage.removeItem('clinicianAuth');
       document.getElementById('clinicianAuthBadge').style.display = 'none';
-      switchView('triage');
+    }
+
+    // Patient Authentication Handlers
+    function openPatientAuthModal() {
+      document.getElementById('patientLoginForm').reset();
+      const errEl = document.getElementById('patientLoginError');
+      if (errEl) errEl.style.display = 'none';
+      document.getElementById('patientAuthModal').classList.add('open');
+    }
+    function closePatientAuthModal() {
+      document.getElementById('patientAuthModal').classList.remove('open');
+    }
+
+    function handlePatientLogin(e) {
+      e.preventDefault();
+      const mrn = (document.getElementById('patientLoginMrn').value || '').trim();
+      const dob = (document.getElementById('patientLoginDob').value || '').trim();
+      const errEl = document.getElementById('patientLoginError');
+
+      const matched = patients.find(p => 
+        p.mrn.toLowerCase() === mrn.toLowerCase() && (!dob || p.dob === dob)
+      );
+
+      if (!matched) {
+        if (errEl) {
+          errEl.innerText = "Patient record not found. Please verify your Medical Record # (MRN) and Date of Birth.";
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+
+      if (errEl) errEl.style.display = 'none';
+      patientLoginSuccess(matched.id);
+    }
+
+    function patientLoginSuccess(pId) {
+      authenticatedPatientId = pId;
+      localStorage.setItem('patientAuthId', pId.toString());
+      const p = patients.find(x => x.id === pId) || patients[0];
+      document.getElementById('patientAuthBadge').style.display = 'inline-flex';
+      document.getElementById('patientAuthBadgeName').innerText = `👤 ${p.name} (Patient)`;
+      closePatientAuthModal();
+      currentActiveRole = 'patient';
+      showView('patient');
+      renderPatientDashboard();
+    }
+
+    function logoutPatient() {
+      logoutPatientSilently();
+      navigateToLanding();
+    }
+    function logoutPatientSilently() {
+      authenticatedPatientId = 0;
+      localStorage.removeItem('patientAuthId');
+      document.getElementById('patientAuthBadge').style.display = 'none';
+    }
+
+    // ===================================================================
+    // PATIENT DASHBOARD RENDERING & SUB-TABS
+    // ===================================================================
+    function setPatientSubTab(tabName) {
+      currentPatientSubTab = tabName;
+      document.querySelectorAll('.patient-tab-btn').forEach(b => b.classList.remove('active'));
+      
+      const tabMap = {
+        'overview': { btn: 'ptTabOverview', view: 'patientSubOverview' },
+        'findings': { btn: 'ptTabFindings', view: 'patientSubFindings' },
+        'details': { btn: 'ptTabDetails', view: 'patientSubDetails' },
+        'report': { btn: 'ptTabReport', view: 'patientSubReport' },
+        'upload': { btn: 'ptTabUpload', view: 'patientSubUpload' },
+        'diff': { btn: 'ptTabDiff', view: 'patientSubDiff' }
+      };
+
+      Object.values(tabMap).forEach(item => {
+        document.getElementById(item.view).style.display = 'none';
+      });
+
+      const selected = tabMap[tabName] || tabMap['overview'];
+      document.getElementById(selected.btn).classList.add('active');
+      document.getElementById(selected.view).style.display = 'flex';
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function renderPatientDashboard() {
+      const p = patients.find(x => x.id === authenticatedPatientId) || patients[0];
+      if (!p) return;
+
+      const latestRep = (p.reports && p.reports.length) ? p.reports[0] : null;
+      const variants = latestRep ? (latestRep.results || []) : [];
+
+      // Hero Banner
+      document.getElementById('patientWelcomeTitle').innerText = `Welcome, ${p.name}`;
+      document.getElementById('patientWelcomeMeta').innerText = `MRN: ${p.mrn} • Indication: ${p.indication} • Care Team: ${p.md}`;
+
+      // Stats
+      const benignCount = variants.filter(v => (v.triage_status || '').toLowerCase().includes('benign')).length;
+      const vusCount = variants.filter(v => (v.triage_status || '').toLowerCase().includes('vus')).length;
+      const pathCount = variants.filter(v => (v.triage_status || '').toLowerCase().includes('pathogenic')).length;
+
+      document.getElementById('ptStatGenes').innerText = variants.length || 0;
+      document.getElementById('ptStatBenign').innerText = benignCount;
+      document.getElementById('ptStatVus').innerText = vusCount;
+      document.getElementById('ptStatPath').innerText = pathCount;
+
+      // Overview Summary Box (uses AI Grok summary from top variant if available)
+      const overviewBox = document.getElementById('ptOverviewSummaryBox');
+      const topVar = variants[0];
+      if (topVar && topVar.patient_summary) {
+        overviewBox.innerHTML = `
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #38bdf8;">✨ AI Genetic Summary Prepared for You:</div>
+          <div style="white-space: pre-wrap; font-size: 0.9rem; line-height: 1.65; color: #f1f5f9;">${topVar.patient_summary}</div>
+        `;
+      } else if (pathCount > 0) {
+        overviewBox.innerHTML = `
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #f87171;">⚠️ Actionable Finding Identified in ${p.indication}</div>
+          <p>Your genetic test identified an actionable mutation that correlates with your clinical indications. Your physician (${p.md}) has outlined next steps and management guidance for you.</p>
+        `;
+      } else if (vusCount > 0) {
+        overviewBox.innerHTML = `
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #38bdf8;">🧬 Uncertain Variation Under Study (VUS)</div>
+          <p>Your test identified harmless common variations, along with an uncertain spelling difference in the <strong>${latestRep?.keyGenes || 'analyzed'}</strong> gene. This is very common and does <em>not</em> mean you have a disease. Doctors recommend standard healthy routines while science continues to study this gene.</p>
+        `;
+      } else {
+        overviewBox.innerHTML = `
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #34d399;">✅ All Variations Are Common & Harmless</div>
+          <p>Good news! No high-penetrance harmful genetic changes were identified on your sequencing test. The variations identified are natural spelling differences commonly found in healthy populations worldwide.</p>
+        `;
+      }
+
+      // Checklist
+      const chk = document.getElementById('ptOverviewChecklist');
+      chk.innerHTML = `
+        <div class="action-item"><span class="action-icon">✓</span><div><strong>Discuss with ${p.md}:</strong> Review your overall results during your next scheduled clinical checkup.</div></div>
+        <div class="action-item"><span class="action-icon">✓</span><div><strong>Keep on File:</strong> Your report is safely stored in your digital portal and can be printed anytime.</div></div>
+        <div class="action-item"><span class="action-icon">✓</span><div><strong>Routine Care:</strong> Continue your standard wellness screenings as guided by your doctor.</div></div>
+      `;
+
+      // Render Findings Tab
+      renderPatientFindingsTab(variants);
+
+      // Render Report Tab
+      renderPatientReportTab(p, latestRep, variants);
+
+      // Render Differential Comparison
+      renderPatientDiffTab(variants);
+    }
+
+    function renderPatientFindingsTab(variants) {
+      const container = document.getElementById('ptFindingsCardsContainer');
+      container.innerHTML = '';
+
+      if (!variants.length) {
+        container.innerHTML = `<div style="text-align:center; padding:2rem; color:#94a3b8;">No genetic findings recorded yet. Upload a VCF file in the <strong>VCF Upload</strong> tab.</div>`;
+        return;
+      }
+
+      variants.forEach(v => {
+        const isBen = (v.triage_status || '').toLowerCase().includes('benign');
+        const isPath = (v.triage_status || '').toLowerCase().includes('pathogenic');
+        let icon = '🔵';
+        let statusLabel = 'Under Scientific Study (VUS)';
+        let statusColor = '#38bdf8';
+        if (isBen) { icon = '🟢'; statusLabel = 'Common Normal Variation (Harmless)'; statusColor = '#34d399'; }
+        if (isPath) { icon = '🔴'; statusLabel = 'Significant Finding (Actionable)'; statusColor = '#f87171'; }
+
+        const card = document.createElement('div');
+        card.className = 'patient-finding-card';
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.35rem;">${icon}</span>
+              <div>
+                <strong style="font-size: 1.1rem; color: #fff;">Gene: ${v.gene || 'DNA Locus'}</strong>
+                <div style="font-size: 0.75rem; color: #94a3b8; font-family: 'JetBrains Mono';">${v.variant_coord || ''} (${v.ref} → ${v.alt})</div>
+              </div>
+            </div>
+            <span class="badge" style="background: rgba(255,255,255,0.06); color: ${statusColor}; border: 1px solid rgba(255,255,255,0.15);">
+              ${statusLabel}
+            </span>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 1rem; color: #e2e8f0; font-size: 0.875rem; line-height: 1.6;">
+            <strong>Plain-Language Explanation:</strong><br>
+            <div style="white-space: pre-wrap; margin-top: 0.35rem;">${v.patient_summary || 'This is a natural DNA spelling variation analyzed as part of your comprehensive genetic test.'}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderPatientReportTab(patient, report, variants) {
+      document.getElementById('ptReportPatientName').innerText = patient.name;
+      document.getElementById('ptReportPatientMeta').innerText = `${patient.mrn} • DOB: ${patient.dob || '1978-04-12'} • ${patient.sex}, ${patient.age} yrs`;
+      document.getElementById('ptReportMd').innerText = patient.md;
+      document.getElementById('ptReportDate').innerText = report ? report.uploadTimestamp.split('•')[0] : 'Current';
+
+      const tbody = document.getElementById('ptReportTableBody');
+      tbody.innerHTML = '';
+
+      variants.forEach(v => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong style="color:#fff;">${v.gene || 'Locus'}</strong></td>
+          <td style="font-family:'JetBrains Mono'; font-size:0.8rem;">${v.ref} → ${v.alt} (${v.variant_coord || ''})</td>
+          <td>${getBadge(v.triage_status)}</td>
+          <td style="font-size:0.8rem; color:#cbd5e1;">${v.patient_summary ? v.patient_summary.slice(0, 140) + '...' : 'Evaluated'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPatientDiffTab(variants) {
+      const topVar = variants[0];
+      if (!topVar) return;
+
+      const alignBox = document.getElementById('ptDiffAlignmentBox');
+      const refBase = topVar.ref || 'C';
+      const altBase = topVar.alt || 'G';
+
+      alignBox.innerHTML = `
+        <div>
+          <span style="color:#64748b; font-size:0.8rem;">STANDARD REFERENCE SEQUENCE:</span><br>
+          <span class="dna-base-match">... A T G G C C </span><span style="color:#34d399; font-weight:800; background:rgba(52,211,153,0.15); padding:0.1rem 0.4rem; border-radius:4px; border:1px solid #34d399;">[ ${refBase} ]</span><span class="dna-base-match"> G A T T C A ...</span>
+        </div>
+        <div>
+          <span style="color:#64748b; font-size:0.8rem;">YOUR INDIVIDUAL SEQUENCE (${topVar.gene || 'Variant'}):</span><br>
+          <span class="dna-base-match">... A T G G C C </span><span class="dna-base-diff">[ ${altBase} ]</span><span class="dna-base-match"> G A T T C A ...</span>
+        </div>
+      `;
+
+      const hasAf = topVar.gnomad_af !== undefined && topVar.gnomad_af !== null && topVar.gnomad_af !== '' && topVar.gnomad_af !== 'Unknown';
+      const afPct = hasAf ? (parseFloat(topVar.gnomad_af) * 100) : 0.001;
+
+      document.getElementById('ptDiffGnomadVal').innerText = hasAf ? `${afPct.toFixed(4)}%` : 'Extremely Rare (<0.01%)';
+      document.getElementById('ptDiffGnomadBar').style.width = `${Math.min(Math.max(afPct, 1), 100)}%`;
+
+      const exp = document.getElementById('ptDiffExplanationText');
+      if (afPct > 5) {
+        exp.innerText = `This variant is common in the general human population (seen in ~${afPct.toFixed(1)}% of people). Because it is frequently observed in healthy populations, doctors consider it very likely to be a normal harmless trait.`;
+      } else {
+        exp.innerText = `This variant is rare in general human populations. Your genetics team compares it against global medical registries to determine its clinical relevance for your family.`;
+      }
+    }
+
+    // Direct Patient VCF Upload
+    async function handlePatientDirectVcfUpload(file) {
+      if (!file) return;
+      const targetPatient = patients.find(p => p.id === authenticatedPatientId) || patients[0];
+
+      const drop = document.getElementById('patientPortalDropzone');
+      drop.innerHTML = `<div class="spinner" style="margin-bottom:0.5rem;"></div><div style="font-weight:700; color:#fff;">Analyzing & generating AI explanation for ${file.name}...</div>`;
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const resp = await fetch('/api/triage', { method: 'POST', body: formData });
+        if (!resp.ok) throw new Error(await resp.text());
+        const data = await resp.json();
+        const triagedVariants = data.results || [];
+
+        // Request Grok AI plain-language summary for patient
+        let aiPatientSummary = null;
+        if (triagedVariants.length > 0) {
+          try {
+            const aiResp = await fetch('/api/generate-patient-report', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                patient_name: targetPatient.name,
+                indication: targetPatient.indication,
+                top_variant: triagedVariants[0]
+              })
+            });
+            if (aiResp.ok) {
+              const aiData = await aiResp.json();
+              aiPatientSummary = aiData.patient_summary;
+            }
+          } catch (e) {
+            console.warn('AI summary call skipped:', e);
+          }
+        }
+
+        if (aiPatientSummary && triagedVariants[0]) {
+          triagedVariants[0].patient_summary = aiPatientSummary;
+        }
+
+        const nowFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const reportId = `REP-${targetPatient.mrn.replace('MRN-', '')}-${Date.now().toString().slice(-4)}`;
+
+        const pathCount = triagedVariants.filter(r => (r.triage_status || '').toLowerCase().includes('pathogenic')).length;
+        const vusCount = triagedVariants.filter(r => (r.triage_status || '').toLowerCase().includes('vus')).length;
+
+        let statusBadge = "Benign / Resolved";
+        let badgeClass = "badge-benign";
+        let criticalFindings = "No Damaging Mutations";
+
+        if (pathCount > 0) {
+          statusBadge = "Pathogenic Resolved";
+          badgeClass = "badge-pathogenic";
+          criticalFindings = `${pathCount} Pathogenic Mutation(s)`;
+        } else if (vusCount > 0) {
+          statusBadge = "High Priority VUS";
+          badgeClass = "badge-vus";
+          criticalFindings = `${vusCount} VUS Flagged`;
+        }
+
+        const topGenes = [...new Set(triagedVariants.slice(0, 3).map(r => r.gene).filter(Boolean))].join(', ');
+        const topVar = triagedVariants[0];
+
+        const newReport = {
+          id: reportId,
+          filename: file.name,
+          uploadTimestamp: nowFormatted,
+          totalVariants: triagedVariants.length,
+          statusBadge: statusBadge,
+          badgeClass: badgeClass,
+          criticalFindings: criticalFindings,
+          keyGenes: topGenes || "Analyzed",
+          evidenceSummary: topVar ? (topVar.clinician_summary || `Triaged ${triagedVariants.length} variants in ${file.name}.`) : "No variants triaged.",
+          ces: topVar ? {
+            locus: `${topVar.variant_coord || `${topVar.chromosome}:${topVar.position}`} (${topVar.gene || '—'})`,
+            hgvs: topVar.consequence || 'Protein altering',
+            clinvar: topVar.clinvar_status || 'None',
+            gnomad: topVar.gnomad_af !== null && topVar.gnomad_af !== undefined ? `${(parseFloat(topVar.gnomad_af)*100).toFixed(4)}%` : 'Unknown / Extremely rare'
+          } : { locus: "N/A", hgvs: "N/A", clinvar: "N/A", gnomad: "N/A" },
+          actions: [
+            `Multidisciplinary Review: Prioritize clinical evaluation for top candidate (${topVar?.gene || 'Sequencing Panel'}).`,
+            "Document concordance between molecular sequencing and primary clinical phenotype."
+          ],
+          results: triagedVariants
+        };
+
+        if (!targetPatient.reports) targetPatient.reports = [];
+        targetPatient.reports.unshift(newReport);
+
+        targetPatient.timeline.unshift({
+          date: nowFormatted,
+          desc: `Patient uploaded sequencing file: ${file.name} (${triagedVariants.length} variants triaged & AI summary generated)`
+        });
+
+        savePatientsToStorage();
+        renderPatientDashboard();
+        setPatientSubTab('overview');
+        alert('Your new genetic sequencing report was triaged and AI plain-language summary generated successfully!');
+
+      } catch (err) {
+        alert('Error uploading and triaging report: ' + err.message);
+      } finally {
+        drop.innerHTML = `
+          <input type="file" id="patientPortalFileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handlePatientDirectVcfUpload(this.files[0])">
+          <div class="dropzone-icon">🧬</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: #fff;">Drop your new VCF file here</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">Runs instant automated triage, AI summary, and saves to your patient profile</div>
+          <button class="btn btn-primary" style="margin-top: 0.5rem;">Browse DNA File</button>
+        `;
+      }
     }
 
     // Helper: get patient latest status badge
@@ -1768,17 +2739,19 @@
     }
 
     // ===================================================================
-    // CLINICIAN DIRECTORY TABLE & SEARCH
+    // CLINICIAN DIRECTORY TABLE & SEARCH (FILTERED BY LOGGED-IN CLINICIAN)
     // ===================================================================
     function renderClinicianDashboardTable() {
       const tbody = document.getElementById('patientDirectoryTableBody');
       tbody.innerHTML = '';
 
-      // Update Counts
-      const total = patients.length;
-      const vusCount = patients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('vus')).length;
-      const pathCount = patients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('pathogenic')).length;
-      const benignCount = patients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('benign')).length;
+      // Filter patients assigned to the active clinician
+      const clinicianPatients = patients.filter(p => p.clinicianId === authenticatedClinicianId);
+
+      const total = clinicianPatients.length;
+      const vusCount = clinicianPatients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('vus')).length;
+      const pathCount = clinicianPatients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('pathogenic')).length;
+      const benignCount = clinicianPatients.filter(p => getPatientStatus(p).badge.toLowerCase().includes('benign')).length;
 
       document.getElementById('clinicianTotalPatients').innerText = total;
       document.getElementById('clinicianTotalVus').innerText = vusCount;
@@ -1787,7 +2760,7 @@
 
       const q = (document.getElementById('patientTableSearch').value || '').toLowerCase();
 
-      const filtered = patients.filter(p => {
+      const filtered = clinicianPatients.filter(p => {
         const matchQ = p.name.toLowerCase().includes(q) || p.mrn.toLowerCase().includes(q) || p.indication.toLowerCase().includes(q);
         if (!matchQ) return false;
         const statusObj = getPatientStatus(p);
@@ -1796,7 +2769,7 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 2.5rem; color: #94a3b8;">No matching patient records found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 2.5rem; color: #94a3b8;">No matching patient records found in your directory.</td></tr>`;
         return;
       }
 
@@ -1859,7 +2832,6 @@
       document.getElementById('clinicianPatientDetailView').style.display = 'flex';
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // Demographics
       const st = getPatientStatus(p);
       const reports = p.reports || [];
       const activeRep = reports[activeReportIndex] || null;
@@ -1872,10 +2844,8 @@
       document.getElementById('dossierTotalReportsCount').innerText = `${reports.length} Sequencing Report(s)`;
       document.getElementById('dossierReportsBadge').innerText = reports.length;
 
-      // Render Reports History List
       renderReportsList(p, reports);
 
-      // Render Timeline
       const tl = document.getElementById('dossierTimelineContainer');
       tl.innerHTML = '';
       (p.timeline || []).forEach(t => {
@@ -1885,7 +2855,6 @@
         tl.appendChild(item);
       });
 
-      // Render Active Report Sections
       renderActiveReportView(activeRep);
     }
 
@@ -1959,14 +2928,12 @@
       document.getElementById('dossierKeyGenes').innerText = rep.keyGenes || 'None';
       document.getElementById('activeReportId').innerText = rep.id || 'N/A';
 
-      // Clinical Evidence Summary
       document.getElementById('dossierEvidenceSummaryText').innerText = rep.evidenceSummary || 'Clinical evidence summary generated from sequencing variants.';
       document.getElementById('dossierCesLocus').innerText = rep.ces?.locus || 'N/A';
       document.getElementById('dossierCesHgvs').innerText = rep.ces?.hgvs || 'N/A';
       document.getElementById('dossierCesClinVar').innerText = rep.ces?.clinvar || 'N/A';
       document.getElementById('dossierCesGnomad').innerText = rep.ces?.gnomad || 'N/A';
 
-      // Actions
       const actBox = document.getElementById('dossierClinicalActionBox');
       actBox.innerHTML = '';
       (rep.actions || []).forEach(act => {
@@ -1976,7 +2943,6 @@
         actBox.appendChild(row);
       });
 
-      // Render Patient's Specific Variants Table for this report
       renderDossierVariantTable(rep.results || []);
     }
 
@@ -2045,7 +3011,6 @@
       document.getElementById('modal').classList.add('open');
     }
 
-    // Export Active Report CSV
     function exportActiveReportCSV() {
       const p = patients.find(x => x.id === activePatientId);
       if (!p || !p.reports || !p.reports[activeReportIndex]) {
@@ -2076,7 +3041,7 @@
     }
 
     // ===================================================================
-    // PATIENT REGISTRATION & MULTI-REPORT VCF UPLOAD FOR PATIENT
+    // PATIENT REGISTRATION & MULTI-REPORT VCF UPLOAD FOR CLINICIAN
     // ===================================================================
     function openAddPatientModal() {
       document.getElementById('addPatientModal').classList.add('open');
@@ -2094,20 +3059,23 @@
       const indication = document.getElementById('newPatientIndication').value.trim();
       const notes = document.getElementById('newPatientNotes').value.trim();
 
+      const activeClin = clinicians.find(c => c.id === authenticatedClinicianId) || clinicians[0];
       const newId = Date.now();
       const nowFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
       const newPatient = {
         id: newId,
+        clinicianId: activeClin.id,
         name: name,
         mrn: mrn,
+        dob: "1980-01-01",
         age: age,
         sex: sex,
         indication: indication,
-        md: "Dr. A. Sharma",
+        md: activeClin.name,
         reports: [],
         timeline: [
-          { date: nowFormatted, desc: `Registered patient in VariantInsight directory. Indication: ${indication}` },
+          { date: nowFormatted, desc: `Registered patient in directory by ${activeClin.name}. Indication: ${indication}` },
           { date: nowFormatted, desc: `Clinical Notes: ${notes || 'No specific family history noted.'}` }
         ]
       };
@@ -2122,7 +3090,8 @@
     function openUploadReportModal() {
       const sel = document.getElementById('uploadModalPatientSelect');
       sel.innerHTML = '';
-      patients.forEach(p => {
+      const clinicianPatients = patients.filter(p => p.clinicianId === authenticatedClinicianId);
+      clinicianPatients.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.id;
         opt.innerText = `${p.name} (${p.mrn}) — ${p.indication}`;
@@ -2150,7 +3119,7 @@
       const targetPatient = patients.find(p => p.id === selectedId) || patients[0];
 
       const drop = document.getElementById('patientModalDropzone');
-      drop.innerHTML = `<div class="spinner" style="margin-bottom:0.5rem;"></div><div style="font-weight:700; color:#fff;">Analyzing & saving ${file.name} for ${targetPatient.name}...</div>`;
+      drop.innerHTML = `<div class="spinner" style="margin-bottom:0.5rem;"></div><div style="font-weight:700; color:#fff;">Analyzing & generating AI summary for ${targetPatient.name}...</div>`;
 
       const formData = new FormData();
       formData.append('file', file);
@@ -2161,10 +3130,35 @@
         const data = await resp.json();
         const triagedVariants = data.results || [];
 
+        // Request Grok AI plain-language summary for patient
+        let aiPatientSummary = null;
+        if (triagedVariants.length > 0) {
+          try {
+            const aiResp = await fetch('/api/generate-patient-report', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                patient_name: targetPatient.name,
+                indication: targetPatient.indication,
+                top_variant: triagedVariants[0]
+              })
+            });
+            if (aiResp.ok) {
+              const aiData = await aiResp.json();
+              aiPatientSummary = aiData.patient_summary;
+            }
+          } catch (e) {
+            console.warn('AI summary call skipped:', e);
+          }
+        }
+
+        if (aiPatientSummary && triagedVariants[0]) {
+          triagedVariants[0].patient_summary = aiPatientSummary;
+        }
+
         const nowFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         const reportId = `REP-${targetPatient.mrn.replace('MRN-', '')}-${Date.now().toString().slice(-4)}`;
 
-        // Determine triage status for this specific report
         const pathCount = triagedVariants.filter(r => (r.triage_status || '').toLowerCase().includes('pathogenic')).length;
         const vusCount = triagedVariants.filter(r => (r.triage_status || '').toLowerCase().includes('vus')).length;
 
@@ -2185,7 +3179,6 @@
         const topGenes = [...new Set(triagedVariants.slice(0, 3).map(r => r.gene).filter(Boolean))].join(', ');
         const topVar = triagedVariants[0];
 
-        // Create New Independent Report Entry
         const newReport = {
           id: reportId,
           filename: file.name,
@@ -2213,15 +3206,12 @@
         if (!targetPatient.reports) targetPatient.reports = [];
         targetPatient.reports.unshift(newReport);
 
-        // Add to history timeline with date & time
         targetPatient.timeline.unshift({
           date: nowFormatted,
-          desc: `Sequencing report uploaded: ${file.name} (Report ID: ${reportId}, ${triagedVariants.length} variants triaged & saved)`
+          desc: `Clinician uploaded sequencing report: ${file.name} (Report ID: ${reportId}, ${triagedVariants.length} variants triaged & synced to patient portal)`
         });
 
-        // Save persistently to LocalStorage
         savePatientsToStorage();
-
         closeUploadReportModal();
         viewPatientDossier(targetPatient.id, 0);
 
@@ -2232,14 +3222,14 @@
           <input type="file" id="modalFileInput" accept=".vcf,.vcf.gz" style="display:none" onchange="handleModalReportUpload(this.files[0])">
           <div class="dropzone-icon">🧬</div>
           <div style="font-weight: 700; font-size: 1rem;">Select VCF File for Patient</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline and permanently saves report with date & time</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Runs live ClinVar + gnomAD pipeline, AI summary, and updates patient portal in real time</div>
           <button class="btn btn-primary" style="margin-top: 0.5rem;">Browse VCF</button>
         `;
       }
     }
 
     // ===================================================================
-    // CORE TRIAGE ENGINE (TRIAGE VIEW)
+    // CORE TRIAGE ENGINE (TRIAGE VIEW / LANDING)
     // ===================================================================
     const dropzone = document.getElementById('dropzone');
     dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });

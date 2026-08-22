@@ -1,11 +1,20 @@
 import os
 import shutil
 import tempfile
-from typing import List, Optional
-from fastapi import FastAPI, File, UploadFile, HTTPException
+import json
+from typing import List, Optional, Dict, Any
+from fastapi import FastAPI, File, UploadFile, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+import requests
+
+# Load .env if present (local development)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass  # python-dotenv not required in production
 
 from variant_insight.pipeline import run_pipeline
 
@@ -51,6 +60,62 @@ def get_clinvar_db_path() -> Optional[str]:
         return DEFAULT_CLINVAR_DB
     return None
 
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+
+def call_grok_llm(patient_name: str, indication: str, top_variant: dict) -> Optional[str]:
+    """
+    Call Groq LLM API to generate a compassionate, simple language report for the patient.
+    """
+    if not GROQ_API_KEY:
+        return None
+    try:
+        gene = top_variant.get("gene", "an analyzed gene")
+        locus = top_variant.get("variant_coord", "")
+        consequence = top_variant.get("consequence", "variation")
+        status = top_variant.get("triage_status", "VUS")
+        clinvar = top_variant.get("clinvar_status", "Under Study")
+        af = top_variant.get("gnomad_af")
+        af_str = f"{float(af)*100:.3f}%" if af is not None else "Extremely rare / unobserved"
+
+        prompt = f"""You are an empathetic, certified medical genetic counselor. Write a simple, compassionate, 2-to-3 paragraph plain-language summary for patient {patient_name}.
+Clinical Indication: {indication}
+Primary Genetic Finding: Gene {gene} ({locus}), Consequence: {consequence}, Status: {status}, ClinVar: {clinvar}, Global Population Frequency: {af_str}.
+
+Guidelines:
+1. Use 8th-grade, reassuring, clear language.
+2. Explain what the gene does and what this finding means for daily life.
+3. If it's a VUS (uncertain variation), reassure the patient that finding variations is normal and does not mean they have a disease.
+4. Give actionable, positive next steps (e.g. standard checkups with their doctor).
+5. Do NOT use markdown code blocks or think tags."""
+
+        resp = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {GROQ_API_KEY}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": "openai/gpt-oss-20b",
+                "messages": [
+                    {"role": "system", "content": "You are an empathetic medical genetic counselor explaining DNA test results in simple, compassionate plain English."},
+                    {"role": "user", "content": prompt}
+                ],
+                "max_tokens": 450,
+                "temperature": 0.4
+            },
+            timeout=8
+        )
+        if resp.ok:
+            data = resp.json()
+            content = data["choices"][0]["message"]["content"].strip()
+            # Clean any potential reasoning or think tags
+            if "<think>" in content and "</think>" in content:
+                content = content.split("</think>")[-1].strip()
+            return content
+    except Exception as e:
+        print(f"[Groq LLM Warning] {e}")
+    return None
+
 @app.get("/api/health")
 def health_check():
     db_path = get_clinvar_db_path()
@@ -62,6 +127,19 @@ def health_check():
             "exists": db_path is not None and os.path.exists(db_path)
         }
     }
+
+@app.post("/api/generate-patient-report")
+def generate_patient_report(payload: Dict[str, Any] = Body(...)):
+    patient_name = payload.get("patient_name", "Patient")
+    indication = payload.get("indication", "Genetic Evaluation")
+    top_variant = payload.get("top_variant", {})
+    summary = call_grok_llm(patient_name, indication, top_variant)
+    if not summary:
+        # Fallback explanation
+        gene = top_variant.get("gene", "analyzed gene")
+        status = top_variant.get("triage_status", "evaluated")
+        summary = f"Your genetic test analyzed key genes for {indication}. A spelling change was identified in the {gene} gene ({status}). In most cases, natural variations in DNA are common and harmless. Please discuss these findings during your next clinical visit."
+    return {"patient_summary": summary}
 
 @app.get("/api/demo")
 def get_demo_results():
