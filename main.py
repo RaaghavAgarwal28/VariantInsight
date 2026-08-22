@@ -153,13 +153,8 @@ def main(argv: list[str] | None = None) -> int:
 
     results = run_pipeline(
         vcf_path=args.vcf,
-        clinvar_vcf=args.clinvar,
-        gnomad_cache=gnomad_cache,
-        vep_cache=vep_cache,
-        clinvar_cache=clinvar_cache,
-        use_llm=args.llm,
-        llm_client=llm_client,
-        verbose=not args.quiet,
+        clinvar_db_path=args.clinvar,
+        cache_dir=args.cache_dir,
     )
 
     if not results:
@@ -167,10 +162,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     # ── Console report ───────────────────────────────────────────────────
+    display_results = results[:args.top] if args.top else results
     print_report(
-        results,
-        top_n=args.top,
-        show_explanations=not args.no_explanations,
+        display_results,
+        show_summaries=not args.no_explanations,
     )
 
     # ── CSV export ───────────────────────────────────────────────────────
