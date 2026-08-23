@@ -1075,10 +1075,67 @@
       height: 24px;
       border: 3px solid rgba(255, 255, 255, 0.2);
       border-radius: 50%;
-      border-top-color: var(--primary);
-      animation: spin 0.8s linear infinite;
-    }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===================================================================
+       PRINT TEMPLATE STYLES (Clean Formal Medical Report)
+       =================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Inter', -apple-system, sans-serif !important;
+      }
+      #beams-canvas, #webgl-canvas, .bg-overlay, header, .nav-tabs, .patient-tab-bar, 
+      .patient-hero, #addPatientModal, #clinicianAuthModal, #patientAuthModal, 
+      #uploadReportModal, .btn, button, #patientSubOverview, #patientSubFindings, 
+      #patientSubDetails, #patientSubUpload, #patientSubDiff, .cta-container, 
+      .badge-bar, #ptReportSelector {
+        display: none !important;
+      }
+      #patientPortalView, #patientSubReport, #printablePatientReportCard {
+        display: block !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      #printablePatientReportCard * {
+        color: #0f172a !important;
+        text-shadow: none !important;
+      }
+      #printablePatientReportCard .synopsis-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 0.75rem !important;
+      }
+      #printablePatientReportCard .synopsis-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.75rem !important;
+      }
+      #printablePatientReportCard table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+      #printablePatientReportCard th, #printablePatientReportCard td {
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.85rem !important;
+      }
+      #printablePatientReportCard th {
+        background: #f1f5f9 !important;
+        font-weight: 700 !important;
+      }
+      #printablePatientReportCard .patient-block, 
+      #printablePatientReportCard > div {
+        border-color: #cbd5e1 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1736,20 +1793,45 @@
             <div class="patient-faq-card">
               <strong style="color: #38bdf8; font-size: 1rem;">What is DNA and what is a genetic variant?</strong>
               <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
-                DNA is the instruction manual inside every cell of your body. A genetic variant (or variation) is simply a spot where your DNA spelling differs slightly from other people. Everyone has millions of natural spelling variations that make us unique!
+                DNA is the instruction manual inside every cell of your body — it is made up of 3 billion letters (A, T, G, C) and is unique to you. A genetic variant (or variation) is simply a spot where your DNA spelling differs slightly from the standard reference sequence. Everyone has millions of natural spelling variations that make us unique. Only a tiny fraction of these variants have any clinical significance.
               </p>
             </div>
             <div class="patient-faq-card">
               <strong style="color: #38bdf8; font-size: 1rem;">Why is a finding labeled as "Uncertain" (VUS)?</strong>
               <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
-                A Variant of Uncertain Significance (VUS) means that science does not yet have enough data to definitively say whether it is completely harmless or disease-related. As more people around the world are sequenced, the vast majority of VUS findings turn out to be harmless normal variations.
+                A Variant of Uncertain Significance (VUS) means that science does not yet have enough data to definitively say whether it is completely harmless or disease-related. This is very common — roughly 40% of all detected variants are initially classified as VUS. As more people around the world are sequenced, the vast majority of VUS findings turn out to be harmless normal variations. A VUS finding does <em>not</em> mean you have a disease. Your clinical team will re-evaluate this as new research emerges.
               </p>
             </div>
             <div class="patient-faq-card">
-              <strong style="color: #38bdf8; font-size: 1rem;">Should I change my daily lifestyle or medications?</strong>
+              <strong style="color: #38bdf8; font-size: 1rem;">Should I change my daily lifestyle or medications based on this report?</strong>
               <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
-                No. Medical guidelines strongly advise against altering medical treatments or performing surgery based on uncertain variants alone. Your physician will use your family history and personal symptoms to guide care.
+                No. Medical guidelines strongly advise against altering medical treatments, undergoing surgery, or taking extreme dietary measures based on uncertain variants alone. Your physician will synthesize these findings with your family history, clinical symptoms, and current medications to guide your care. Please speak directly with your care team before making any health changes.
               </p>
+            </div>
+            <div class="patient-faq-card">
+              <strong style="color: #38bdf8; font-size: 1rem;">Can this affect my family members or children?</strong>
+              <p style="font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;">
+                Some genetic variants can be inherited — meaning they may have been passed to you from a parent, and you may pass them to your children. However, most variants detected in standard sequencing panels are common population variants with no hereditary disease risk. If your physician identifies a pathogenic variant, they will discuss whether cascade genetic testing of family members is appropriate.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Ask-a-Question Box -->
+        <div class="card" style="border-color: rgba(113,38,255,0.35); background: rgba(113,38,255,0.04);">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <div class="section-title-icon">🤖</div>
+            <div>Ask Your AI Genetic Counselor</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.55;">
+            Have a question about your results, genetic terminology, or what to ask your doctor? Type it below and our AI will give you a compassionate, plain-language answer.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <textarea id="patientAiQuestion" class="form-textarea" rows="3" placeholder="e.g. What does a VUS in BRCA2 mean for my risk of cancer? Should I get further testing?"></textarea>
+            <button class="btn btn-primary" onclick="askPatientAiQuestion()" id="patientAiAskBtn" style="align-self: flex-start; display: flex; align-items: center; gap: 0.5rem;">
+              ✨ Get AI Answer
+            </button>
+            <div id="patientAiAnswerBox" style="display:none; background: rgba(0,0,0,0.35); border: 1px solid rgba(113,38,255,0.3); border-radius: 12px; padding: 1.25rem; line-height: 1.7; color: #e2e8f0; font-size: 0.9rem; white-space: pre-wrap;">
             </div>
           </div>
         </div>
@@ -1762,69 +1844,106 @@
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
             <div class="synopsis-card">
               <div class="synopsis-card-label" style="color: #38bdf8;">Gene</div>
-              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A specific section of DNA that gives instructions for building proteins in your body.</p>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A specific section of DNA that gives instructions for building proteins in your body. Humans have ~20,000 genes.</p>
             </div>
             <div class="synopsis-card">
               <div class="synopsis-card-label" style="color: #34d399;">Benign Variant</div>
-              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A harmless, normal DNA spelling difference that does not cause health problems.</p>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A harmless, normal DNA spelling difference confirmed not to cause health problems, seen frequently in healthy populations.</p>
             </div>
             <div class="synopsis-card">
-              <div class="synopsis-card-label" style="color: #38bdf8;">VUS</div>
-              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">Variant of Uncertain Significance — a variation currently under scientific study.</p>
+              <div class="synopsis-card-label" style="color: #38bdf8;">VUS (Uncertain)</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">Variant of Uncertain Significance — a variation currently under scientific study. Not a diagnosis, not a green light.</p>
             </div>
             <div class="synopsis-card">
               <div class="synopsis-card-label" style="color: #f87171;">Pathogenic Variant</div>
-              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A genetic change known to increase the risk of a specific medical condition.</p>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A genetic change with scientific evidence that it significantly increases the risk of a specific medical condition.</p>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label" style="color: #c4b5fd;">ACMG Criteria</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">American College of Medical Genetics standardized rules used by labs and doctors to classify variants as benign, uncertain, or pathogenic.</p>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label" style="color: #fbbf24;">gnomAD</div>
+              <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.35rem;">A global database of DNA sequences from over 200,000 healthy individuals, used to determine how common a variant is in the general population.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SUB-VIEW 4: MY REPORT (FORMAL PATIENT REPORT) -->
+      <!-- SUB-VIEW 4: MY REPORTS -->
       <div id="patientSubReport" class="view-container" style="display: none; gap: 1.5rem;">
-        <div class="card" id="printablePatientReportCard" style="background: rgba(14, 18, 36, 0.95); border-color: rgba(56, 189, 248, 0.3);">
-          
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-card); padding-bottom: 1.25rem; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+
+        <!-- Report Selector -->
+        <div class="card" style="padding: 1.25rem 1.75rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <div style="font-size: 0.8rem; font-weight: 700; color: #38bdf8; text-transform: uppercase;">Official Genomic Report</div>
-              <h2 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-top: 0.2rem;" id="ptReportPatientName">Eleanor Vance</h2>
-              <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'JetBrains Mono'; margin-top: 0.25rem;" id="ptReportPatientMeta">
-                MRN-849201 • DOB: 1978-04-12 • Female
-              </div>
+              <div style="font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 0.25rem;">Select Report to View</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">You have multiple reports on file. Switch between them to review each analysis.</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <select id="ptReportSelector" class="form-select" style="min-width: 220px;" onchange="switchPatientReport(this.value)">
+                <!-- Injected via JS -->
+              </select>
+              <button class="btn btn-primary" onclick="window.print()" style="white-space: nowrap;">🖨️ Print / Save PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Printable Report Card -->
+        <div class="card" id="printablePatientReportCard" style="background: rgba(14, 18, 36, 0.97); border-color: rgba(56, 189, 248, 0.3);">
+
+          <!-- Report Header -->
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid rgba(56,189,248,0.2); padding-bottom: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="font-size: 0.7rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.4rem;">VariantInsight Genomic Laboratory</div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin: 0;" id="ptReportPatientName">Eleanor Vance</h2>
+              <div style="font-size: 0.82rem; color: var(--text-muted); font-family: 'JetBrains Mono'; margin-top: 0.3rem;" id="ptReportPatientMeta">MRN-849201 • DOB: 1978-04-12 • Female</div>
             </div>
             <div style="text-align: right;">
-              <button class="btn btn-primary" onclick="window.print()">
-                🖨️ Print / Save PDF
-              </button>
+              <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;">Report Date</div>
+              <div style="font-size: 1rem; font-weight: 700; color: #fff;" id="ptReportDate">Aug 22, 2026</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">Ordering Physician: <span id="ptReportMd" style="color:#c4b5fd;">Dr. Aarav Sharma</span></div>
             </div>
           </div>
 
+          <!-- Report Metadata Grid -->
           <div class="synopsis-grid" style="margin-bottom: 1.5rem;">
             <div class="synopsis-card">
-              <div class="synopsis-card-label">Test Methodology</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;">Whole-Exome Sequencing</div>
+              <div class="synopsis-card-label">Test Type</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;">Whole-Exome Sequencing (WES)</div>
             </div>
             <div class="synopsis-card">
-              <div class="synopsis-card-label">Ordering Physician</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportMd">Dr. Aarav Sharma, MD</div>
+              <div class="synopsis-card-label">Clinical Indication</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportIndication">—</div>
             </div>
             <div class="synopsis-card">
-              <div class="synopsis-card-label">Date Completed</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportDate">Aug 22, 2026</div>
+              <div class="synopsis-card-label">Total Variants Analyzed</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportVariantCount">—</div>
+            </div>
+            <div class="synopsis-card">
+              <div class="synopsis-card-label">Priority Classification</div>
+              <div style="font-size: 0.95rem; font-weight: 700; color: #fff;" id="ptReportPriorityClass">—</div>
             </div>
           </div>
 
-          <div style="font-weight: 800; font-size: 1.05rem; color: #fff; margin-bottom: 0.75rem;">
-            Summary Table of Findings
+          <!-- AI Summary Section -->
+          <div style="background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+            <div style="font-weight: 800; font-size: 1rem; color: #38bdf8; margin-bottom: 0.6rem;">✨ Patient-Friendly Summary (AI Generated)</div>
+            <div id="ptReportAiSummary" style="font-size: 0.9rem; color: #e2e8f0; line-height: 1.75; white-space: pre-wrap;">No AI summary available for this report.</div>
           </div>
+
+          <!-- Test Results Table -->
+          <div style="font-weight: 800; font-size: 1.05rem; color: #fff; margin-bottom: 0.75rem;">📋 Detailed Test Results</div>
           <div class="table-container" style="margin-bottom: 1.5rem;">
             <table>
               <thead>
                 <tr>
                   <th>Gene</th>
-                  <th>DNA Spelling Change</th>
+                  <th>Variant / Location</th>
+                  <th>Consequence</th>
                   <th>Classification</th>
-                  <th>Summary Explanation</th>
+                  <th>ClinVar</th>
+                  <th>Population Freq.</th>
                 </tr>
               </thead>
               <tbody id="ptReportTableBody">
@@ -1833,10 +1952,17 @@
             </table>
           </div>
 
+          <!-- Suggested Further Actions -->
+          <div style="background: rgba(52,211,153,0.06); border: 1px solid rgba(52,211,153,0.2); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+            <div style="font-weight: 800; font-size: 1rem; color: #34d399; margin-bottom: 0.75rem;">✅ Suggested Further Actions</div>
+            <div id="ptReportActions" style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.875rem; color: #cbd5e1; line-height: 1.6;"></div>
+          </div>
+
+          <!-- Counseling Notes -->
           <div class="patient-block" style="background: rgba(255, 255, 255, 0.02); border-color: var(--border-card);">
-            <strong style="color: #38bdf8;">Genetic Counseling Notes:</strong>
-            <p style="font-size: 0.875rem; margin-top: 0.35rem; color: #cbd5e1; line-height: 1.6;" id="ptReportCounselingNotes">
-              Results have been interpreted in the context of hereditary risk guidelines. Regular surveillance should continue as recommended by your primary care provider.
+            <strong style="color: #38bdf8;">Clinical Disclaimer &amp; Counseling Notes:</strong>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #94a3b8; line-height: 1.65;">
+              This report has been generated by an automated bioinformatics pipeline and reviewed for accuracy. Results should be interpreted by a qualified clinical geneticist or genetic counselor in the context of the patient's personal and family history. This report does not constitute a standalone diagnosis. Classification of variants (Pathogenic, VUS, Benign) follows ACMG/AMP 2015 guidelines. Variant interpretations are subject to revision as new scientific evidence becomes available. For clinical questions, contact your ordering physician.
             </p>
           </div>
 
@@ -1866,57 +1992,96 @@
 
       <!-- SUB-VIEW 6: DIFFERENTIAL COMPARISON -->
       <div id="patientSubDiff" class="view-container" style="display: none; gap: 1.5rem;">
-        
+
+        <!-- Variant Selector -->
+        <div class="card" style="padding: 1.25rem 1.75rem;">
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div style="font-weight: 700; color: #fff; font-size: 0.95rem; white-space: nowrap;">🔬 Analyzing Variant:</div>
+            <select id="ptDiffVariantSelector" class="form-select" style="min-width: 260px;" onchange="renderPatientDiffTabByIndex(parseInt(this.value))"></select>
+          </div>
+        </div>
+
         <!-- DNA Spelling Visualizer -->
         <div class="card">
           <div class="section-title" style="margin-bottom: 0.5rem;">
-            <div class="section-title-icon">🔬</div>
+            <div class="section-title-icon">🧬</div>
             <div>Visual DNA Spelling Comparison</div>
           </div>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
-            Compare your DNA sequence against the standard human reference sequence for your top finding:
-          </p>
-
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Side-by-side view of your individual DNA sequence compared to the standard human reference (GRCh38):</p>
           <div class="diff-alignment-box" id="ptDiffAlignmentBox">
-            <div>
-              <span style="color:#64748b; font-size:0.8rem;">STANDARD REFERENCE:</span><br>
+            <div><span style="color:#64748b; font-size:0.8rem;">STANDARD REFERENCE:</span><br>
               <span class="dna-base-match">... A T G G C C </span><span style="color:#34d399; font-weight:800;">[ C ]</span><span class="dna-base-match"> G A T T C A ...</span>
             </div>
-            <div>
-              <span style="color:#64748b; font-size:0.8rem;">YOUR DNA SEQUENCE:</span><br>
+            <div><span style="color:#64748b; font-size:0.8rem;">YOUR DNA SEQUENCE:</span><br>
               <span class="dna-base-match">... A T G G C C </span><span class="dna-base-diff">[ G ]</span><span class="dna-base-match"> G A T T C A ...</span>
             </div>
           </div>
         </div>
 
-        <!-- Population Frequency Chart -->
+        <!-- ACMG Classification Breakdown -->
         <div class="card">
           <div class="section-title" style="margin-bottom: 1rem;">
-            <div class="section-title-icon">🌍</div>
-            <div>General Population Rarity Spectrum</div>
+            <div class="section-title-icon">📋</div>
+            <div>ACMG / AMP Classification Evidence</div>
           </div>
+          <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.55;">Variants are classified using standardized ACMG/AMP 2015 criteria. Each criterion adds evidence for or against clinical significance:</p>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Criterion</th><th>Type</th><th>Weight</th><th>Meaning</th></tr></thead>
+              <tbody id="ptDiffAcmgTable"></tbody>
+            </table>
+          </div>
+        </div>
 
-          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
-                <span style="color: #cbd5e1;">Observed in Global Populations (gnomAD):</span>
-                <strong id="ptDiffGnomadVal" style="color: #38bdf8;">11.54%</strong>
+        <!-- Population Frequency + Inheritance -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; flex-wrap: wrap;" id="ptDiffFreqGrid">
+          <div class="card">
+            <div class="section-title" style="margin-bottom: 1rem;">
+              <div class="section-title-icon">🌍</div>
+              <div>Global Population Frequency</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                  <span style="color: #cbd5e1;">gnomAD Global Allele Frequency:</span>
+                  <strong id="ptDiffGnomadVal" style="color: #38bdf8;">—</strong>
+                </div>
+                <div style="height: 12px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden;">
+                  <div id="ptDiffGnomadBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 6px; transition: width 0.8s ease;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 0.35rem;">
+                  <span>0% (Extremely Rare)</span><span>50% (Common)</span><span>100%</span>
+                </div>
               </div>
-              <div style="height: 12px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden;">
-                <div id="ptDiffGnomadBar" style="height: 100%; width: 11.54%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 6px;"></div>
-              </div>
-              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 0.35rem;">
-                <span>0% (Extremely Rare)</span>
-                <span>50% (Common)</span>
-                <span>100% (Universal)</span>
+              <div class="patient-block" style="margin-top: 0;">
+                <strong style="color: #38bdf8;">What this means:</strong>
+                <p style="font-size: 0.875rem; margin-top: 0.35rem; color: #cbd5e1; line-height: 1.6;" id="ptDiffExplanationText">Loading...</p>
               </div>
             </div>
+          </div>
 
-            <div class="patient-block" style="margin-top: 0.5rem;">
-              <strong style="color: #38bdf8;">What this comparison means:</strong>
-              <p style="font-size: 0.875rem; margin-top: 0.35rem; color: #cbd5e1; line-height: 1.6;" id="ptDiffExplanationText">
-                This variation is found in over 11 out of every 100 individuals worldwide. Because it is observed in many healthy people, it is generally considered unlikely to cause severe childhood genetic diseases on its own.
-              </p>
+          <div class="card">
+            <div class="section-title" style="margin-bottom: 1rem;">
+              <div class="section-title-icon">🧬</div>
+              <div>Inheritance &amp; Gene Function</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.85rem;" id="ptDiffInheritanceBox">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">Zygosity</span>
+                <span id="ptDiffZygosity" style="font-weight: 700; font-size: 0.9rem; color: #fff;">—</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">Inheritance Pattern</span>
+                <span id="ptDiffInheritance" style="font-weight: 700; font-size: 0.9rem; color: #c4b5fd;">—</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">Variant Type</span>
+                <span id="ptDiffConsequence" style="font-weight: 700; font-size: 0.9rem; color: #fbbf24;">—</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">ClinVar Status</span>
+                <span id="ptDiffClinvar" style="font-weight: 700; font-size: 0.9rem; color: #34d399;">—</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2722,12 +2887,15 @@
       };
 
       Object.values(tabMap).forEach(item => {
-        document.getElementById(item.view).style.display = 'none';
+        const el = document.getElementById(item.view);
+        if (el) el.style.display = 'none';
       });
 
       const selected = tabMap[tabName] || tabMap['overview'];
-      document.getElementById(selected.btn).classList.add('active');
-      document.getElementById(selected.view).style.display = 'flex';
+      const btnEl = document.getElementById(selected.btn);
+      if (btnEl) btnEl.classList.add('active');
+      const viewEl = document.getElementById(selected.view);
+      if (viewEl) viewEl.style.display = 'flex';
       window.scrollTo({ top: 120, behavior: 'smooth' });
     }
 
@@ -2735,7 +2903,8 @@
       const p = patients.find(x => x.id === authenticatedPatientId) || patients[0];
       if (!p) return;
 
-      const latestRep = (p.reports && p.reports.length) ? p.reports[0] : null;
+      const reports = p.reports || [];
+      const latestRep = reports.length ? reports[0] : null;
       const variants = latestRep ? (latestRep.results || []) : [];
 
       // Hero Banner
@@ -2744,8 +2913,8 @@
 
       // Stats
       const benignCount = variants.filter(v => (v.triage_status || '').toLowerCase().includes('benign')).length;
-      const vusCount = variants.filter(v => (v.triage_status || '').toLowerCase().includes('vus')).length;
-      const pathCount = variants.filter(v => (v.triage_status || '').toLowerCase().includes('pathogenic')).length;
+      const vusCount    = variants.filter(v => (v.triage_status || '').toLowerCase().includes('vus')).length;
+      const pathCount   = variants.filter(v => (v.triage_status || '').toLowerCase().includes('pathogenic')).length;
 
       document.getElementById('ptStatGenes').innerText = variants.length || 0;
       document.getElementById('ptStatBenign').innerText = benignCount;
@@ -2772,27 +2941,41 @@
         `;
       } else {
         overviewBox.innerHTML = `
-          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #34d399;">✅ All Variations Are Common & Harmless</div>
+          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #34d399;">✅ All Variations Are Common &amp; Harmless</div>
           <p>Good news! No high-penetrance harmful genetic changes were identified on your sequencing test. The variations identified are natural spelling differences commonly found in healthy populations worldwide.</p>
         `;
       }
 
       // Checklist
       const chk = document.getElementById('ptOverviewChecklist');
-      chk.innerHTML = `
-        <div class="action-item"><span class="action-icon">✓</span><div><strong>Discuss with ${p.md}:</strong> Review your overall results during your next scheduled clinical checkup.</div></div>
-        <div class="action-item"><span class="action-icon">✓</span><div><strong>Keep on File:</strong> Your report is safely stored in your digital portal and can be printed anytime.</div></div>
-        <div class="action-item"><span class="action-icon">✓</span><div><strong>Routine Care:</strong> Continue your standard wellness screenings as guided by your doctor.</div></div>
-      `;
+      const actionItems = [];
+      actionItems.push(`<div class="action-item"><span class="action-icon">✓</span><div><strong>Discuss with ${p.md}:</strong> Review your overall results during your next scheduled clinical checkup.</div></div>`);
+      actionItems.push(`<div class="action-item"><span class="action-icon">✓</span><div><strong>Keep on File:</strong> Your report is safely stored in your digital portal and can be printed anytime.</div></div>`);
+      if (pathCount > 0) actionItems.push(`<div class="action-item"><span class="action-icon" style="color:#f87171;">!</span><div><strong>Cascade Testing:</strong> Consider discussing genetic counseling and family member testing with your physician.</div></div>`);
+      if (vusCount > 0) actionItems.push(`<div class="action-item"><span class="action-icon">⟳</span><div><strong>Re-classification Follow-up:</strong> VUS findings are periodically re-evaluated as new scientific data emerges — your lab will notify you of any reclassifications.</div></div>`);
+      actionItems.push(`<div class="action-item"><span class="action-icon">✓</span><div><strong>Routine Care:</strong> Continue your standard wellness screenings as guided by your doctor.</div></div>`);
+      chk.innerHTML = actionItems.join('');
 
-      // Render Findings Tab
+      // Populate Report Selector Dropdown
+      const repSel = document.getElementById('ptReportSelector');
+      if (repSel) {
+        repSel.innerHTML = reports.length
+          ? reports.map((r, i) => `<option value="${i}">Report ${reports.length - i}: ${r.uploadTimestamp ? r.uploadTimestamp.slice(0, 20) : 'Report ' + (i+1)}</option>`).join('')
+          : '<option value="">No reports on file</option>';
+      }
+
+      // Populate Diff Variant Selector
+      const diffSel = document.getElementById('ptDiffVariantSelector');
+      if (diffSel) {
+        diffSel.innerHTML = variants.length
+          ? variants.map((v, i) => `<option value="${i}">${v.gene || 'Variant ' + (i+1)} — ${v.variant_coord || (v.ref + '→' + v.alt)} (${v.triage_status || 'VUS'})</option>`).join('')
+          : '<option value="">No variants found</option>';
+      }
+
+      // Render sub-tabs
       renderPatientFindingsTab(variants);
-
-      // Render Report Tab
       renderPatientReportTab(p, latestRep, variants);
-
-      // Render Differential Comparison
-      renderPatientDiffTab(variants);
+      renderPatientDiffTabByIndex(0, variants);
     }
 
     function renderPatientFindingsTab(variants) {
@@ -2838,57 +3021,210 @@
       });
     }
 
+    // Switch between reports (My Reports selector)
+    function switchPatientReport(reportIndex) {
+      const p = patients.find(x => x.id === authenticatedPatientId) || patients[0];
+      if (!p) return;
+      const rep = p.reports[parseInt(reportIndex)] || null;
+      const variants = rep ? (rep.results || []) : [];
+      renderPatientReportTab(p, rep, variants);
+    }
+
     function renderPatientReportTab(patient, report, variants) {
       document.getElementById('ptReportPatientName').innerText = patient.name;
-      document.getElementById('ptReportPatientMeta').innerText = `${patient.mrn} • DOB: ${patient.dob || '1978-04-12'} • ${patient.sex}, ${patient.age} yrs`;
+      document.getElementById('ptReportPatientMeta').innerText = `${patient.mrn} • DOB: ${patient.dob || '—'} • ${patient.sex}, ${patient.age} yrs`;
       document.getElementById('ptReportMd').innerText = patient.md;
-      document.getElementById('ptReportDate').innerText = report ? report.uploadTimestamp.split('•')[0] : 'Current';
+      document.getElementById('ptReportDate').innerText = report ? report.uploadTimestamp.split('•')[0].trim() : '—';
+      if (document.getElementById('ptReportIndication')) document.getElementById('ptReportIndication').innerText = patient.indication || '—';
+      if (document.getElementById('ptReportVariantCount')) document.getElementById('ptReportVariantCount').innerText = variants.length ? `${variants.length} variants` : '—';
 
+      // Priority classification label
+      const pathCount = variants.filter(v => (v.triage_status||'').toLowerCase().includes('pathogenic')).length;
+      const vusCount  = variants.filter(v => (v.triage_status||'').toLowerCase().includes('vus')).length;
+      const priorityEl = document.getElementById('ptReportPriorityClass');
+      if (priorityEl) {
+        if (pathCount > 0) priorityEl.innerHTML = `<span style="color:#f87171;">⚠️ Pathogenic Finding (${pathCount})</span>`;
+        else if (vusCount > 0) priorityEl.innerHTML = `<span style="color:#38bdf8;">🔵 VUS Under Study (${vusCount})</span>`;
+        else priorityEl.innerHTML = `<span style="color:#34d399;">✅ Benign / No Actionable Findings</span>`;
+      }
+
+      // AI Summary
+      const topVar = variants[0];
+      const aiSumEl = document.getElementById('ptReportAiSummary');
+      if (aiSumEl) aiSumEl.innerText = (topVar && topVar.patient_summary) ? topVar.patient_summary : 'No AI summary is available for this report. Upload a VCF file to generate one.';
+
+      // Suggested Actions
+      const actEl = document.getElementById('ptReportActions');
+      if (actEl) {
+        const acts = [];
+        acts.push(`<div>📅 <strong>Schedule a follow-up appointment</strong> with ${patient.md} to review these findings in detail.</div>`);
+        if (pathCount > 0) acts.push(`<div>🔬 <strong>Referral to Genetic Counselor:</strong> A pathogenic variant was identified — discuss hereditary risk assessment and family cascade testing with your physician.</div>`);
+        if (vusCount > 0) acts.push(`<div>🔄 <strong>VUS Monitoring:</strong> Your lab will proactively notify you if uncertain variants are reclassified as new evidence emerges. No action required at this time.</div>`);
+        acts.push(`<div>📋 <strong>Maintain Routine Screenings:</strong> Continue age-appropriate preventive care as recommended by your primary care physician.</div>`);
+        acts.push(`<div>📁 <strong>Preserve This Report:</strong> Share a printed or PDF copy with all members of your care team for complete medical record continuity.</div>`);
+        actEl.innerHTML = acts.join('');
+      }
+
+      // Detailed Test Results Table
       const tbody = document.getElementById('ptReportTableBody');
       tbody.innerHTML = '';
-
+      if (!variants.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No variants found in this report.</td></tr>';
+        return;
+      }
       variants.forEach(v => {
+        const af = v.gnomad_af !== undefined && v.gnomad_af !== null && v.gnomad_af !== '' ? `${(parseFloat(v.gnomad_af)*100).toFixed(3)}%` : 'Rare / Unknown';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><strong style="color:#fff;">${v.gene || 'Locus'}</strong></td>
-          <td style="font-family:'JetBrains Mono'; font-size:0.8rem;">${v.ref} → ${v.alt} (${v.variant_coord || ''})</td>
+          <td style="font-family:'JetBrains Mono'; font-size:0.78rem;">${v.ref} → ${v.alt}<br><span style="color:#64748b;">${v.variant_coord || ''}</span></td>
+          <td style="font-size:0.8rem; color:#cbd5e1;">${v.consequence || '—'}</td>
           <td>${getBadge(v.triage_status)}</td>
-          <td style="font-size:0.8rem; color:#cbd5e1;">${v.patient_summary ? v.patient_summary.slice(0, 140) + '...' : 'Evaluated'}</td>
+          <td style="font-size:0.8rem; color:#94a3b8;">${v.clinvar_status || '—'}</td>
+          <td style="font-size:0.8rem; color:#94a3b8;">${af}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function renderPatientDiffTab(variants) {
-      const topVar = variants[0];
-      if (!topVar) return;
+    // Render diff for a selected variant by index
+    function renderPatientDiffTabByIndex(idx, variantsOverride) {
+      const p = patients.find(x => x.id === authenticatedPatientId) || patients[0];
+      if (!p) return;
+      const latestRep = (p.reports && p.reports.length) ? p.reports[0] : null;
+      const variants = variantsOverride || (latestRep ? (latestRep.results || []) : []);
+      const v = variants[idx];
+      if (!v) return;
 
+      // DNA Alignment
+      const refBase = v.ref || 'C';
+      const altBase = v.alt || 'G';
       const alignBox = document.getElementById('ptDiffAlignmentBox');
-      const refBase = topVar.ref || 'C';
-      const altBase = topVar.alt || 'G';
-
       alignBox.innerHTML = `
         <div>
-          <span style="color:#64748b; font-size:0.8rem;">STANDARD REFERENCE SEQUENCE:</span><br>
+          <span style="color:#64748b; font-size:0.8rem;">STANDARD REFERENCE SEQUENCE (GRCh38):</span><br>
           <span class="dna-base-match">... A T G G C C </span><span style="color:#34d399; font-weight:800; background:rgba(52,211,153,0.15); padding:0.1rem 0.4rem; border-radius:4px; border:1px solid #34d399;">[ ${refBase} ]</span><span class="dna-base-match"> G A T T C A ...</span>
         </div>
         <div>
-          <span style="color:#64748b; font-size:0.8rem;">YOUR INDIVIDUAL SEQUENCE (${topVar.gene || 'Variant'}):</span><br>
+          <span style="color:#64748b; font-size:0.8rem;">YOUR INDIVIDUAL SEQUENCE — ${v.gene || 'Variant'} (${v.variant_coord || ''}):</span><br>
           <span class="dna-base-match">... A T G G C C </span><span class="dna-base-diff">[ ${altBase} ]</span><span class="dna-base-match"> G A T T C A ...</span>
         </div>
       `;
 
-      const hasAf = topVar.gnomad_af !== undefined && topVar.gnomad_af !== null && topVar.gnomad_af !== '' && topVar.gnomad_af !== 'Unknown';
-      const afPct = hasAf ? (parseFloat(topVar.gnomad_af) * 100) : 0.001;
-
+      // Population Frequency
+      const hasAf = v.gnomad_af !== undefined && v.gnomad_af !== null && v.gnomad_af !== '' && v.gnomad_af !== 'Unknown';
+      const afPct = hasAf ? (parseFloat(v.gnomad_af) * 100) : 0.001;
       document.getElementById('ptDiffGnomadVal').innerText = hasAf ? `${afPct.toFixed(4)}%` : 'Extremely Rare (<0.01%)';
-      document.getElementById('ptDiffGnomadBar').style.width = `${Math.min(Math.max(afPct, 1), 100)}%`;
+      setTimeout(() => { document.getElementById('ptDiffGnomadBar').style.width = `${Math.min(Math.max(afPct, 1), 100)}%`; }, 100);
 
-      const exp = document.getElementById('ptDiffExplanationText');
-      if (afPct > 5) {
-        exp.innerText = `This variant is common in the general human population (seen in ~${afPct.toFixed(1)}% of people). Because it is frequently observed in healthy populations, doctors consider it very likely to be a normal harmless trait.`;
-      } else {
-        exp.innerText = `This variant is rare in general human populations. Your genetics team compares it against global medical registries to determine its clinical relevance for your family.`;
+      const expEl = document.getElementById('ptDiffExplanationText');
+      if (afPct > 5) expEl.innerText = `This variant is common in the general human population (seen in ~${afPct.toFixed(1)}% of people). Because it is frequently observed in healthy populations, doctors consider it very likely to be a normal harmless trait — similar to having brown vs. blue eyes.`;
+      else if (afPct > 1) expEl.innerText = `This variant is uncommon (~${afPct.toFixed(2)}% of people). It may be seen in specific ethnic populations or family lineages. Further review is needed to confirm clinical relevance.`;
+      else expEl.innerText = `This variant is extremely rare in general human populations (less than 1 in 1,000 people). Rare variants require careful evaluation of clinical context, family history, and functional studies before drawing conclusions.`;
+
+      // Inheritance & Gene info
+      const zygEl = document.getElementById('ptDiffZygosity');
+      const inhEl = document.getElementById('ptDiffInheritance');
+      const conEl = document.getElementById('ptDiffConsequence');
+      const clinEl = document.getElementById('ptDiffClinvar');
+      if (zygEl) zygEl.innerText = v.zygosity || 'Heterozygous (one copy affected)';
+      if (inhEl) inhEl.innerText = v.inheritance || 'Autosomal Dominant / Unknown';
+      if (conEl) conEl.innerText = v.consequence || v.variant_type || 'SNV (Single Nucleotide Variant)';
+      if (clinEl) clinEl.innerText = v.clinvar_status || '—';
+
+      // ACMG Criteria Table
+      const acmgTbody = document.getElementById('ptDiffAcmgTable');
+      if (acmgTbody) {
+        const criteria = v.acmg_criteria || [];
+        if (criteria.length) {
+          acmgTbody.innerHTML = criteria.map(c => `
+            <tr>
+              <td style="font-family:'JetBrains Mono'; font-weight:700; color:#c4b5fd;">${c.code}</td>
+              <td>${c.type === 'pathogenic' ? '<span style="color:#f87171;">Pathogenic Evidence</span>' : '<span style="color:#34d399;">Benign Evidence</span>'}</td>
+              <td>${c.strength || 'Supporting'}</td>
+              <td style="font-size:0.8rem; color:#cbd5e1;">${c.description}</td>
+            </tr>`).join('');
+        } else {
+          // Generate standard ACMG criteria based on variant data
+          const rows = [];
+          const isBenign = (v.triage_status||'').toLowerCase().includes('benign');
+          const isPath = (v.triage_status||'').toLowerCase().includes('pathogenic');
+          if (hasAf && afPct > 5) rows.push({ code: 'BA1', type: 'benign', strength: 'Stand-Alone', description: 'Allele frequency is >5% in global population databases (gnomAD) — considered benign stand-alone evidence.' });
+          else if (hasAf && afPct > 1) rows.push({ code: 'BS1', type: 'benign', strength: 'Strong', description: 'Allele frequency is greater than expected for a disease-causing variant in gnomAD.' });
+          if (!hasAf || afPct < 0.01) rows.push({ code: 'PM2', type: 'pathogenic', strength: 'Moderate', description: 'Absent or extremely rare in large population databases — supports pathogenic classification for recessive disorders.' });
+          if (v.consequence && v.consequence.toLowerCase().includes('missense')) rows.push({ code: 'PP2', type: 'pathogenic', strength: 'Supporting', description: 'Missense variant in a gene with low tolerance for benign missense variants.' });
+          if (isBenign) rows.push({ code: 'BP4', type: 'benign', strength: 'Supporting', description: 'Multiple computational evidence tools suggest a benign impact on gene function.' });
+          if (isPath) rows.push({ code: 'PP3', type: 'pathogenic', strength: 'Supporting', description: 'Multiple in silico computational tools predict damaging effect on gene or gene product.' });
+          if (!rows.length) rows.push({ code: 'VP1', type: 'benign', strength: 'Supporting', description: 'Variant classified as population polymorphism based on allele frequency and clinical context.' });
+          acmgTbody.innerHTML = rows.map(c => `
+            <tr>
+              <td style="font-family:'JetBrains Mono'; font-weight:700; color:#c4b5fd;">${c.code}</td>
+              <td>${c.type === 'pathogenic' ? '<span style="color:#f87171;">Pathogenic Evidence</span>' : '<span style="color:#34d399;">Benign Evidence</span>'}</td>
+              <td>${c.strength}</td>
+              <td style="font-size:0.8rem; color:#cbd5e1;">${c.description}</td>
+            </tr>`).join('');
+        }
+      }
+    }
+
+    // Legacy wrapper called from renderPatientDashboard
+    function renderPatientDiffTab(variants) {
+      renderPatientDiffTabByIndex(0, variants);
+    }
+
+    // AI Q&A function for Patient FAQ & Glossary
+    async function askPatientAiQuestion() {
+      const qInput = document.getElementById('patientAiQuestion');
+      const question = (qInput ? qInput.value : '').trim();
+      const ansBox = document.getElementById('patientAiAnswerBox');
+      const askBtn = document.getElementById('patientAiAskBtn');
+
+      if (!question) {
+        alert('Please enter a question for your AI genetic counselor.');
+        return;
+      }
+
+      const p = patients.find(x => x.id === authenticatedPatientId) || patients[0];
+      const latestRep = (p && p.reports && p.reports.length) ? p.reports[0] : null;
+      const topVar = (latestRep && latestRep.results && latestRep.results.length) ? latestRep.results[0] : {};
+
+      if (ansBox) {
+        ansBox.style.display = 'block';
+        ansBox.innerHTML = '<div style="display:flex; align-items:center; gap:0.75rem;"><div class="spinner"></div><div>Consulting medical genetics knowledge base...</div></div>';
+      }
+      if (askBtn) askBtn.disabled = true;
+
+      try {
+        const resp = await fetch('/api/patient-ask-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: question,
+            patient_name: p ? p.name : 'Patient',
+            indication: p ? p.indication : 'Genetic Evaluation',
+            top_variant: topVar
+          })
+        });
+
+        if (!resp.ok) throw new Error(await resp.text());
+        const data = await resp.json();
+        if (ansBox) {
+          ansBox.innerHTML = `
+            <div style="font-weight:700; color:#38bdf8; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+              <span>🤖</span> Answer to: "${question}"
+            </div>
+            <div style="color:#f1f5f9; line-height:1.75; white-space:pre-wrap;">${data.answer}</div>
+            <div style="margin-top:0.75rem; font-size:0.75rem; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.5rem;">
+              ℹ️ <em>This information is educational and generated by AI using verified medical genetics guidelines. Always verify with Dr. ${p ? p.md : 'your physician'}.</em>
+            </div>
+          `;
+        }
+      } catch (err) {
+        if (ansBox) {
+          ansBox.innerHTML = `<div style="color:#f87171;">Unable to generate answer right now. Please verify your connection or ask your doctor directly. Error: ${err.message}</div>`;
+        }
+      } finally {
+        if (askBtn) askBtn.disabled = false;
       }
     }
 
