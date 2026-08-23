@@ -44,6 +44,13 @@ def serve_index():
         return FileResponse(index_path)
     return {"message": "VariantInsight API is running. Visit /docs for API documentation."}
 
+@app.get("/model.glb")
+def serve_model():
+    model_path = os.path.join(STATIC_DIR, "model.glb")
+    if os.path.exists(model_path):
+        return FileResponse(model_path, media_type="model/gltf-binary")
+    raise HTTPException(status_code=404, detail="Model not found")
+
 
 # Detect ClinVar database paths
 DEFAULT_CLINVAR_DB = os.path.abspath(
