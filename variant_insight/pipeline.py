@@ -53,7 +53,7 @@ def run_pipeline(
             clinvar_rec = None
             if clinvar_db:
                 clinvar_rec = clinvar_db.lookup(
-                    variant.normalized_chrom, variant.pos, variant.ref, variant.alt
+                    variant.normalized_chrom, variant.pos, variant.ref, variant.alt, rsid=variant.id
                 )
 
             # 2. Population Frequency from gnomAD (Stage 3)
@@ -155,7 +155,7 @@ def print_report(results: List[TriageResult], show_summaries: bool = True) -> No
         if res.annotation.gnomad_af is not None:
             af_display = f"{res.annotation.gnomad_af:.4%}"
         else:
-            af_display = "Unknown"
+            af_display = "Unknown / Extremely rare"
 
         # Format Status with color badge
         if "Pathogenic" in res.status:

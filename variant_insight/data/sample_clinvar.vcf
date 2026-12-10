@@ -5,10 +5,34 @@
 ##INFO=<ID=CLNDN,Number=.,Type=String,Description="ClinVar disease names">
 ##INFO=<ID=CLNVI,Number=.,Type=String,Description="ClinVar variant sources">
 ##INFO=<ID=CLNSIGCONF,Number=.,Type=String,Description="Conflicting interpretations">
+##INFO=<ID=RS,Number=.,Type=String,Description="dbSNP ID (rs number)">
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
-chr17	43045705	12345	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome
-chr11	5227002	15678	T	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=practice_guideline;CLNDN=Sickle_cell_disease
-chr12	25245350	18901	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Noonan_syndrome
+chr17	43094692	12346	AG	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome;RS=80357914;CLNVI=dbSNP:rs80357914
+chr17	43044295	12347	C	CA	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome;RS=80357914;CLNVI=dbSNP:rs80357914
+chr17	43045705	12345	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome;RS=28897743;CLNVI=dbSNP:rs28897743
+chr13	32340301	23457	A	AT	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome;RS=80359550;CLNVI=dbSNP:rs80359550
+chr13	32340301	23458	CT	C	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome;RS=80359550;CLNVI=dbSNP:rs80359550
+chr13	32315474	23456	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hereditary_breast_and_ovarian_cancer_syndrome;RS=80359876;CLNVI=dbSNP:rs80359876
+chr7	117559590	56789	CTT	C	.	PASS	CLNSIG=Conflicting_interpretations_of_pathogenicity;CLNREVSTAT=criteria_provided,_conflicting_interpretations;CLNDN=Cystic_fibrosis;CLNSIGCONF=Pathogenic(2),Uncertain_significance(2),Likely_benign(1);RS=113993960;CLNVI=dbSNP:rs113993960
+chr7	117559590	56790	C	T	.	PASS	CLNSIG=Conflicting_interpretations_of_pathogenicity;CLNREVSTAT=criteria_provided,_conflicting_interpretations;CLNDN=Cystic_fibrosis;CLNSIGCONF=Pathogenic(2),Uncertain_significance(2),Likely_benign(1);RS=113993960;CLNVI=dbSNP:rs113993960
+chr1	11796321	67891	G	A	.	PASS	CLNSIG=Benign/Likely_benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Homocysteinemia;RS=1801133;CLNVI=dbSNP:rs1801133
+chr19	44908684	78903	T	C	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Alzheimer_disease_2;RS=429358;CLNVI=dbSNP:rs429358
+chr2	179450827	34569	G	A	.	PASS	CLNSIG=Benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Familial_hypertrophic_cardiomyopathy;RS=72646400;CLNVI=dbSNP:rs72646400
+chr11	47352961	15679	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Hypertrophic_cardiomyopathy_4;RS=397516037;CLNVI=dbSNP:rs397516037
+chr3	38592567	23459	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Brugada_syndrome_1;RS=199473260;CLNVI=dbSNP:rs199473260
+chr16	2138711	89013	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Polycystic_kidney_disease_1;RS=199469684;CLNVI=dbSNP:rs199469684
+chr19	11116926	78904	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Familial_hypercholesterolemia;RS=730882247;CLNVI=dbSNP:rs730882247
+chr13	20189473	34570	G	GA	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Autosomal_recessive_nonsyndromic_hearing_loss_1A;RS=80338939;CLNVI=dbSNP:rs80338939
+chr13	20189545	34571	GT	G	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Autosomal_recessive_nonsyndromic_hearing_loss_1A;RS=80338939;CLNVI=dbSNP:rs80338939
+chr17	7674220	45679	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Li-Fraumeni_syndrome;RS=28934578;CLNVI=dbSNP:rs28934578
+chr17	7675088	45680	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Li-Fraumeni_syndrome;RS=28934578;CLNVI=dbSNP:rs28934578
+chr12	25245350	18901	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Noonan_syndrome;RS=121913529;CLNVI=dbSNP:rs121913529
+chr7	55191822	56791	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Non-small_cell_lung_cancer;RS=121434569;CLNVI=dbSNP:rs121434569
+chr11	5227002	15678	A	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=practice_guideline;CLNDN=Sickle_cell_disease;RS=334;CLNVI=dbSNP:rs334
+chr11	5227002	15679	T	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=practice_guideline;CLNDN=Sickle_cell_disease;RS=334;CLNVI=dbSNP:rs334
+chr1	169519049	67890	C	T	.	PASS	CLNSIG=Benign/Likely_benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Thrombophilia_due_to_activated_protein_C_resistance;RS=6025;CLNVI=dbSNP:rs6025
 chr2	47702200	34567	G	A	.	PASS	CLNSIG=Benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Lynch_syndrome_1
-chr7	117559590	56789	C	T	.	PASS	CLNSIG=Conflicting_interpretations_of_pathogenicity;CLNREVSTAT=criteria_provided,_conflicting_interpretations;CLNDN=Cystic_fibrosis;CLNSIGCONF=Pathogenic(2),Uncertain_significance(2),Likely_benign(1)
-chr1	169519049	67890	C	T	.	PASS	CLNSIG=Benign/Likely_benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Thrombophilia_due_to_activated_protein_C_resistance
+chr19	11105436	78901	G	A	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Familial_hypercholesterolemia;RS=121908027;CLNVI=dbSNP:rs121908027
+chr14	23425000	89012	C	T	.	PASS	CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Familial_hypertrophic_cardiomyopathy_1;RS=199474700;CLNVI=dbSNP:rs199474700
+chr19	11216171	78902	C	T	.	PASS	CLNSIG=Benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Familial_hypercholesterolemia;RS=688;CLNVI=dbSNP:rs688
+chr1	69511	90123	A	G	.	PASS	CLNSIG=Benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=not_specified;RS=75062661;CLNVI=dbSNP:rs75062661

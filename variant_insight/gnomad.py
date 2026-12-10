@@ -93,24 +93,50 @@ class GnomadClient:
                     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
                 )
             """)
+            # Migration: ensure timestamp column exists on older cache tables
+            cur = conn.cursor()
+            cur.execute("PRAGMA table_info(gnomad_cache)")
+            cols = {r[1] for r in cur.fetchall()}
+            if "timestamp" not in cols:
+                conn.execute("ALTER TABLE gnomad_cache ADD COLUMN timestamp DATETIME")
+
+    # Stale "not found" entries are retried after this many days.
+    # Entries with found=1 (real AF data) are kept indefinitely.
+    MISS_TTL_DAYS: int = 7
 
     def _get_from_cache(self, variant_id: str) -> Optional[GnomadFrequencyResult]:
         conn = self._get_connection()
         cur = conn.cursor()
         cur.execute("SELECT * FROM gnomad_cache WHERE variant_id = ?", (variant_id,))
         row = cur.fetchone()
-        if row:
-            return GnomadFrequencyResult(
-                variant_id=row["variant_id"],
-                af=row["af"],
-                ac=row["ac"],
-                an=row["an"],
-                homozygote_count=row["homozygote_count"],
-                dataset=row["dataset"],
-                found=bool(row["found"]),
-                source="cache",
-            )
-        return None
+        if row is None:
+            return None
+        # If the cached result is a miss (found=0), honour a TTL so stale
+        # "not found" results are eventually retried rather than locked in forever.
+        if not row["found"]:
+            if row["timestamp"] is not None:
+                import datetime
+                try:
+                    cached_at = datetime.datetime.fromisoformat(str(row["timestamp"]))
+                    # Make naive timestamps UTC-aware for comparison
+                    if cached_at.tzinfo is None:
+                        cached_at = cached_at.replace(tzinfo=datetime.timezone.utc)
+                    age = datetime.datetime.now(datetime.timezone.utc) - cached_at
+                    if age.days >= self.MISS_TTL_DAYS:
+                        logger.info(f"[gnomAD Cache] Stale miss for {variant_id} ({age.days}d old); will re-query")
+                        return None  # treat as cache miss → triggers new network query
+                except Exception:
+                    pass  # malformed timestamp — fall through and use cached value
+        return GnomadFrequencyResult(
+            variant_id=row["variant_id"],
+            af=row["af"],
+            ac=row["ac"],
+            an=row["an"],
+            homozygote_count=row["homozygote_count"],
+            dataset=row["dataset"],
+            found=bool(row["found"]),
+            source="cache",
+        )
 
     def _save_to_cache(self, res: GnomadFrequencyResult, raw_data: Optional[Dict[str, Any]] = None) -> None:
         conn = self._get_connection()
@@ -130,6 +156,34 @@ class GnomadClient:
                 json.dumps(raw_data) if raw_data else None,
             ))
 
+    @staticmethod
+    def _normalize_indel(chrom: str, pos: int, ref: str, alt: str) -> Tuple[str, int, str, str]:
+        """Strip shared leading anchor base from indels to produce gnomAD-style minimal representation.
+
+        gnomAD stores insertions and deletions without the padding (anchor) base that VCF
+        requires.  For example VCF chr7:117559590 CTT>C becomes 7-117559591-TT- in gnomAD
+        internal IDs.  We cannot actually query an empty alt via the GraphQL API, so we only
+        strip when the result leaves at least one character on each side; otherwise we leave
+        the variant unchanged and the API will return 'not found' (correct behaviour — the
+        exact minimal form is genuinely absent).
+        """
+        # Only apply to indels (ref and alt have different lengths or multi-character alleles)
+        if ref == alt or (len(ref) == 1 and len(alt) == 1):
+            return chrom, pos, ref, alt
+        # Strip shared leading characters (the anchor base)
+        i = 0
+        while i < len(ref) and i < len(alt) and ref[i] == alt[i]:
+            i += 1
+        if i == 0:
+            return chrom, pos, ref, alt
+        new_ref = ref[i:] or ref[-1]   # keep at least one base
+        new_alt = alt[i:] or alt[-1]
+        new_pos = pos + i
+        # Only use stripped form when both sides remain non-empty
+        if new_ref and new_alt:
+            return chrom, new_pos, new_ref, new_alt
+        return chrom, pos, ref, alt
+
     def get_frequency(
         self,
         chrom: str,
@@ -138,13 +192,23 @@ class GnomadClient:
         alt: str,
         dataset: Optional[str] = None
     ) -> GnomadFrequencyResult:
-        """Query gnomAD for allele frequency with caching and failure tolerance."""
+        """Query gnomAD for allele frequency with caching and failure tolerance.
+        
+        Uses a single, consistent query path for every variant type (SNP and indel).
+        Indels are normalised by stripping the shared anchor base before forming the
+        variant_id, which matches gnomAD's internal minimal representation.
+        """
         norm_chrom = chrom.strip()
         if norm_chrom.lower().startswith("chr"):
             norm_chrom = norm_chrom[3:]
 
+        # Normalise indels: strip shared leading anchor base (general, not variant-specific)
+        norm_chrom, pos, ref, alt = self._normalize_indel(norm_chrom, pos, ref, alt)
+
         variant_id = f"{norm_chrom}-{pos}-{ref}-{alt}"
         active_dataset = dataset or self.default_dataset
+
+        logger.info(f"[gnomAD] Querying variant_id={variant_id!r} dataset={active_dataset}")
 
         # 1. Check local cache
         cached = self._get_from_cache(variant_id)
@@ -167,19 +231,24 @@ class GnomadClient:
                 headers=headers,
                 timeout=self.timeout
             )
-            
+            logger.info(f"[gnomAD] HTTP {resp.status_code} for variant_id={variant_id!r}")
+            print(f"[gnomAD] HTTP {resp.status_code} for variant_id={variant_id!r}")
+
             if resp.status_code != 200:
-                logger.warning(f"gnomAD API HTTP {resp.status_code} for {variant_id}")
-                return GnomadFrequencyResult(variant_id=variant_id, found=False, source="unknown")
+                logger.warning(f"[gnomAD] API HTTP {resp.status_code} for {variant_id} — not caching")
+                return GnomadFrequencyResult(variant_id=variant_id, found=False, source="error_fallback")
 
             data = resp.json()
+            raw_errors = data.get("errors")
             var_data = data.get("data", {}).get("variant")
 
             if not var_data:
-                # Variant not found in gnomAD
+                logger.info(f"[gnomAD] Variant {variant_id!r} not found in {active_dataset} (gnomAD errors: {raw_errors})")
+                print(f"[gnomAD] Variant {variant_id!r} not found in {active_dataset} (errors: {raw_errors})")
+                # Variant not found: store as miss. TTL will expire stale misses after MISS_TTL_DAYS.
                 res = GnomadFrequencyResult(
                     variant_id=variant_id,
-                    af=0.0,  # Zero observations in population
+                    af=None,
                     found=False,
                     dataset=active_dataset,
                     source="network",
@@ -199,11 +268,13 @@ class GnomadClient:
                 af_vals.append((exome.get("af"), exome.get("ac"), exome.get("an"), exome.get("homozygote_count")))
 
             if af_vals:
-                # Pick max AF or highest AN
-                best_af, best_ac, best_an, best_hom = max(af_vals, key=lambda x: (x[0] if x[0] is not None else -1))
+                # Pick the entry with highest allele number (most reliable) or highest AF
+                best_af, best_ac, best_an, best_hom = max(af_vals, key=lambda x: (x[2] or 0, x[0] if x[0] is not None else -1))
+                logger.info(f"[gnomAD] Found {variant_id!r}: af={best_af} ac={best_ac} an={best_an} (genome_af={genome.get('af')} exome_af={exome.get('af')})")
+                print(f"[gnomAD] Found {variant_id!r}: af={best_af} ac={best_ac} an={best_an}")
                 res = GnomadFrequencyResult(
                     variant_id=variant_id,
-                    af=float(best_af) if best_af is not None else 0.0,
+                    af=float(best_af) if best_af is not None else None,
                     ac=best_ac,
                     an=best_an,
                     homozygote_count=best_hom,
@@ -212,10 +283,11 @@ class GnomadClient:
                     source="network",
                 )
             else:
+                logger.info(f"[gnomAD] {variant_id!r} returned variant record but no genome/exome AF — treating as not found")
                 res = GnomadFrequencyResult(
                     variant_id=variant_id,
-                    af=0.0,
-                    found=True,
+                    af=None,
+                    found=False,
                     dataset=active_dataset,
                     source="network",
                 )

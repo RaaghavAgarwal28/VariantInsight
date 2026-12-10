@@ -1,9 +1,12 @@
 """Rule-based, ACMG/AMP-inspired triage and priority classification engine."""
 
 from __future__ import annotations
+import logging
 import math
 from typing import List, Optional, Tuple
 from variant_insight.models import Annotation, Variant
+
+logger = logging.getLogger(__name__)
 
 # ACMG allele frequency threshold for rare variant consideration
 POPULATION_FREQUENCY_THRESHOLD = 0.001  # 0.1%
@@ -36,13 +39,45 @@ def classify(variant: Variant, annotation: Annotation) -> Tuple[str, float, List
     csq_term = (annotation.consequence or "unannotated_variant").lower().replace(" ", "_")
     impact = (annotation.consequence_impact or "MODIFIER").upper()
 
+    logger.info(
+        f"[TriageEngine] Classify inputs for {variant.display_coord} (rsID: {variant.id or 'None'}, Gene: {gene_name}): "
+        f"ClinVar='{annotation.clinvar_status}', gnomAD_AF={af_str}, Consequence='{annotation.consequence}', Impact='{impact}'"
+    )
+    print(
+        f"[TriageEngine] Classify inputs for {variant.display_coord} (rsID: {variant.id or 'None'}, Gene: {gene_name}): "
+        f"ClinVar='{annotation.clinvar_status}', gnomAD_AF={af_str}, Consequence='{annotation.consequence}', Impact='{impact}'"
+    )
+
     # -------------------------------------------------------------
     # 1. ClinVar Status Analysis
     # -------------------------------------------------------------
     clinvar_status = annotation.clinvar_status
     if clinvar_status:
-        # Check for Conflicting interpretations
-        if annotation.clinvar_conflicting_details or "conflict" in clinvar_status.lower():
+        is_explicit_conflict = "conflict" in clinvar_status.lower()
+        is_pathogenic = "pathogenic" in clinvar_status.lower() and "benign" not in clinvar_status.lower() and not is_explicit_conflict
+        is_benign = "benign" in clinvar_status.lower() and "pathogenic" not in clinvar_status.lower() and not is_explicit_conflict
+
+        # 1A. ClinVar Resolved: Pathogenic or Likely Pathogenic
+        if is_pathogenic:
+            review = annotation.clinvar_review_status or "criteria provided"
+            disease = f" associated with {annotation.clinvar_disease}" if annotation.clinvar_disease else ""
+            evidence.append(
+                f"ClinVar Resolved: Classified as '{clinvar_status}' ({review}){disease}. "
+                "Clinically resolved in public consensus (Priority 0: no triage review needed)."
+            )
+            return "Pathogenic", 0.0, evidence
+
+        # 1B. ClinVar Resolved: Benign or Likely Benign
+        if is_benign:
+            review = annotation.clinvar_review_status or "criteria provided"
+            evidence.append(
+                f"ClinVar Resolved: Classified as '{clinvar_status}' ({review}). "
+                "Established benign variation (Priority 0: no triage review needed)."
+            )
+            return "Benign", 0.0, evidence
+
+        # 1C. Check for genuine Conflicting interpretations
+        if is_explicit_conflict or (annotation.clinvar_conflicting_details and not is_pathogenic and not is_benign):
             conflict_msg = annotation.clinvar_conflicting_details or clinvar_status
             evidence.append(
                 f"ClinVar Discordance: Multiple conflicting submissions recorded ({conflict_msg}). "
@@ -73,27 +108,6 @@ def classify(variant: Variant, annotation: Annotation) -> Tuple[str, float, List
                 f"Rarity: gnomAD population allele frequency is {af_str}"
             )
             return "VUS (Conflicting)", round(priority_score, 2), evidence
-
-        # ClinVar Resolved: Pathogenic or Likely Pathogenic
-        is_pathogenic = "pathogenic" in clinvar_status.lower() and "benign" not in clinvar_status.lower()
-        if is_pathogenic:
-            review = annotation.clinvar_review_status or "criteria provided"
-            disease = f" associated with {annotation.clinvar_disease}" if annotation.clinvar_disease else ""
-            evidence.append(
-                f"ClinVar Resolved: Classified as '{clinvar_status}' ({review}){disease}. "
-                "Clinically resolved in public consensus (Priority 0: no triage review needed)."
-            )
-            return "Pathogenic", 0.0, evidence
-
-        # ClinVar Resolved: Benign or Likely Benign
-        is_benign = "benign" in clinvar_status.lower() and "pathogenic" not in clinvar_status.lower()
-        if is_benign:
-            review = annotation.clinvar_review_status or "criteria provided"
-            evidence.append(
-                f"ClinVar Resolved: Classified as '{clinvar_status}' ({review}). "
-                "Established benign variation (Priority 0: no triage review needed)."
-            )
-            return "Benign", 0.0, evidence
 
     # -------------------------------------------------------------
     # 2. Population Frequency Check (ACMG Standalone Benign Criterion)

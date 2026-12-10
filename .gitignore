@@ -63,3 +63,15 @@ venv.bak/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Project Database & Cache (avoid binary merge conflicts)
+*.db
+*.sqlite
+*.sqlite3
+cache/
+.cache/
+
+# Output reports
+results.csv
+results.json
+

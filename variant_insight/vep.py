@@ -140,17 +140,65 @@ class ConsequenceAnnotator:
 
     def annotate(self, variant: Variant) -> ConsequenceResult:
         """Annotate functional consequence prioritizing VCF ANN/CSQ, falling back to VEP REST."""
+        raw_ann = variant.info.get("ANN")
+        raw_csq = variant.info.get("CSQ")
+        
+        logger.info(f"[ConsequenceAnnotator.annotate INPUT] Variant={variant.display_coord} (id={variant.id}, gene={variant.gene}) | Raw ANN={raw_ann!r} | Raw CSQ={raw_csq!r}")
+        print(f"[ConsequenceAnnotator.annotate INPUT] Variant={variant.display_coord} (id={variant.id}, gene={variant.gene}) | Raw ANN={raw_ann!r} | Raw CSQ={raw_csq!r}")
+
+        result: Optional[ConsequenceResult] = None
+
         # 1. Try VCF ANN annotations (SnpEff)
         if variant.ann:
             best_ann = self._pick_best_ann(variant.ann)
             if best_ann:
-                csq_term = best_ann.get("Annotation") or "unknown"
-                impact = best_ann.get("Annotation_Impact") or classify_impact(csq_term)
-                gene = best_ann.get("Gene_Name") or best_ann.get("Gene_ID") or variant.gene
-                hgvs_p = best_ann.get("HGVS.p")
-                hgvs_c = best_ann.get("HGVS.c")
-                tx = best_ann.get("Feature_ID")
-                return ConsequenceResult(
+                # Robust extraction across known key names and index positions
+                values = list(best_ann.values())
+                csq_term = (
+                    best_ann.get("Annotation") or
+                    best_ann.get("Consequence") or
+                    best_ann.get("effect") or
+                    best_ann.get("field_1") or
+                    (values[1] if len(values) > 1 and values[1] else None) or
+                    "unknown"
+                )
+                # Check known consequence dictionary if term is still unknown
+                KNOWN_TERMS = {
+                    "missense", "missense_variant", "nonsense", "stop_gained", "frameshift",
+                    "frameshift_variant", "synonymous", "synonymous_variant", "splice_donor",
+                    "splice_acceptor", "splice_region", "splice_donor_variant", "splice_acceptor_variant",
+                    "start_lost", "stop_lost", "inframe_insertion", "inframe_deletion", "protein_altering_variant"
+                }
+                if csq_term == "unknown":
+                    for v in values:
+                        if isinstance(v, str) and v.lower().strip() in KNOWN_TERMS:
+                            csq_term = v.strip()
+                            break
+                if csq_term == "unknown" and raw_ann and isinstance(raw_ann, str) and raw_ann.lower().strip() in KNOWN_TERMS:
+                    csq_term = raw_ann.strip()
+
+                impact = (
+                    best_ann.get("Annotation_Impact") or
+                    best_ann.get("IMPACT") or
+                    best_ann.get("impact") or
+                    best_ann.get("field_2") or
+                    (values[2] if len(values) > 2 and values[2] else None) or
+                    classify_impact(csq_term)
+                )
+                gene = (
+                    best_ann.get("Gene_Name") or
+                    best_ann.get("SYMBOL") or
+                    best_ann.get("Gene") or
+                    best_ann.get("Gene_ID") or
+                    best_ann.get("field_3") or
+                    (values[3] if len(values) > 3 and values[3] else None) or
+                    variant.gene
+                )
+                hgvs_p = best_ann.get("HGVS.p") or best_ann.get("HGVSp") or (values[10] if len(values) > 10 else None)
+                hgvs_c = best_ann.get("HGVS.c") or best_ann.get("HGVSc") or (values[9] if len(values) > 9 else None)
+                tx = best_ann.get("Feature_ID") or best_ann.get("Feature") or (values[6] if len(values) > 6 else None)
+                
+                result = ConsequenceResult(
                     consequence=csq_term,
                     impact=impact.upper(),
                     gene=gene,
@@ -161,16 +209,37 @@ class ConsequenceAnnotator:
                 )
 
         # 2. Try VCF CSQ annotations (VEP)
-        if variant.csq:
+        if not result and variant.csq:
             best_csq = self._pick_best_csq(variant.csq)
             if best_csq:
-                csq_term = best_csq.get("Consequence") or "unknown"
-                impact = best_csq.get("IMPACT") or classify_impact(csq_term)
-                gene = best_csq.get("SYMBOL") or best_csq.get("Gene") or variant.gene
-                hgvs_p = best_csq.get("HGVSp")
-                hgvs_c = best_csq.get("HGVSc")
-                tx = best_csq.get("Feature")
-                return ConsequenceResult(
+                values = list(best_csq.values())
+                csq_term = (
+                    best_csq.get("Consequence") or
+                    best_csq.get("Annotation") or
+                    best_csq.get("field_1") or
+                    (values[1] if len(values) > 1 and values[1] else None) or
+                    "unknown"
+                )
+                impact = (
+                    best_csq.get("IMPACT") or
+                    best_csq.get("Annotation_Impact") or
+                    best_csq.get("field_2") or
+                    (values[2] if len(values) > 2 and values[2] else None) or
+                    classify_impact(csq_term)
+                )
+                gene = (
+                    best_csq.get("SYMBOL") or
+                    best_csq.get("Gene_Name") or
+                    best_csq.get("Gene") or
+                    best_csq.get("field_3") or
+                    (values[3] if len(values) > 3 and values[3] else None) or
+                    variant.gene
+                )
+                hgvs_p = best_csq.get("HGVSp") or best_csq.get("HGVS.p")
+                hgvs_c = best_csq.get("HGVSc") or best_csq.get("HGVS.c")
+                tx = best_csq.get("Feature") or best_csq.get("Feature_ID")
+                
+                result = ConsequenceResult(
                     consequence=csq_term,
                     impact=impact.upper(),
                     gene=gene,
@@ -181,7 +250,12 @@ class ConsequenceAnnotator:
                 )
 
         # 3. Fallback: Query Ensembl VEP REST API with caching
-        return self._query_ensembl_vep(variant)
+        if not result:
+            result = self._query_ensembl_vep(variant)
+
+        logger.info(f"[ConsequenceAnnotator.annotate OUTPUT] Variant={variant.display_coord} -> Consequence={result.consequence!r}, Impact={result.impact!r}, Gene={result.gene!r}, Source={result.source}")
+        print(f"[ConsequenceAnnotator.annotate OUTPUT] Variant={variant.display_coord} -> Consequence={result.consequence!r}, Impact={result.impact!r}, Gene={result.gene!r}, Source={result.source}")
+        return result
 
     def _pick_best_ann(self, ann_list: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
         """Pick the most severe / informative ANN record."""
@@ -189,14 +263,24 @@ class ConsequenceAnnotator:
             return None
         # Priority: HIGH > MODERATE > LOW > MODIFIER
         order = {"HIGH": 4, "MODERATE": 3, "LOW": 2, "MODIFIER": 1}
-        return max(ann_list, key=lambda a: order.get((a.get("Annotation_Impact") or "").upper(), 0))
+        def get_impact(a: Dict[str, Any]) -> str:
+            imp = a.get("Annotation_Impact") or a.get("IMPACT") or a.get("impact") or ""
+            if not imp and len(a) > 2:
+                imp = list(a.values())[2] or ""
+            return str(imp).upper()
+        return max(ann_list, key=lambda a: order.get(get_impact(a), 0))
 
     def _pick_best_csq(self, csq_list: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
         """Pick the most severe / informative CSQ record."""
         if not csq_list:
             return None
         order = {"HIGH": 4, "MODERATE": 3, "LOW": 2, "MODIFIER": 1}
-        return max(csq_list, key=lambda c: order.get((c.get("IMPACT") or "").upper(), 0))
+        def get_impact(c: Dict[str, Any]) -> str:
+            imp = c.get("IMPACT") or c.get("Annotation_Impact") or c.get("impact") or ""
+            if not imp and len(c) > 2:
+                imp = list(c.values())[2] or ""
+            return str(imp).upper()
+        return max(csq_list, key=lambda c: order.get(get_impact(c), 0))
 
     def _query_ensembl_vep(self, variant: Variant) -> ConsequenceResult:
         """Fetch variant consequences from Ensembl VEP REST."""
@@ -205,6 +289,7 @@ class ConsequenceAnnotator:
         # Check local cache
         cached = self._get_from_cache(variant_id)
         if cached is not None:
+            logger.info(f"[VEP REST] Cached result found for {variant_id}: {cached.consequence} ({cached.impact})")
             return cached
 
         # Construct region query
@@ -216,12 +301,16 @@ class ConsequenceAnnotator:
         params = {"content-type": "application/json", "hgvs": 1}
 
         try:
+            logger.info(f"[VEP REST] Requesting {url}")
+            print(f"[VEP REST] Requesting {url}")
             resp = requests.get(
                 url,
                 params=params,
                 headers={"User-Agent": "VariantInsight/1.0 (Ensembl VEP Client)"},
                 timeout=self.timeout
             )
+            logger.info(f"[VEP REST] Raw Response for {variant_id} [Status {resp.status_code}]: {resp.text[:300]}")
+            print(f"[VEP REST] Raw Response for {variant_id} [Status {resp.status_code}]: {resp.text[:300]}")
             
             if resp.status_code != 200:
                 logger.warning(f"Ensembl VEP REST HTTP {resp.status_code} for {variant_id}")
@@ -276,6 +365,7 @@ class ConsequenceAnnotator:
 
         except Exception as e:
             logger.warning(f"Ensembl VEP lookup error for {variant_id}: {e}")
+            print(f"[VEP REST] Error for {variant_id}: {e}")
             return ConsequenceResult(
                 consequence="unknown_consequence",
                 impact="MODIFIER",

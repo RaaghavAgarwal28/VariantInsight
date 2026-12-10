@@ -54,45 +54,73 @@ def _parse_ann_csq_format(header_lines: List[str]) -> Tuple[List[str], List[str]
     ]
 
     for line in header_lines:
-        if line.startswith("##INFO=<ID=ANN,"):
-            m = re.search(r"Format:\s*([^>\"]+)", line)
+        if "ID=ANN" in line:
+            m = re.search(r"Format:\s*['\"]?([^>\"]+?)['\"]?$", line, re.IGNORECASE)
+            if not m:
+                m = re.search(r"['\"]([^'\"]*Allele\s*\|[^'\"]*)['\"]", line, re.IGNORECASE)
+            if not m:
+                m = re.search(r"Description=[\"']?(?:Functional annotations:\s*)?['\"]?([^>\"']+\|[^>\"']+)[\"']?", line)
             if m:
-                ann_format = [f.strip() for f in m.group(1).split("|")]
-        elif line.startswith("##INFO=<ID=CSQ,"):
-            m = re.search(r"Format:\s*([^>\"]+)", line)
+                ann_format = [f.strip(" '\"") for f in m.group(1).split("|")]
+        elif "ID=CSQ" in line:
+            m = re.search(r"Format:\s*['\"]?([^>\"]+?)['\"]?$", line, re.IGNORECASE)
+            if not m:
+                m = re.search(r"['\"]([^'\"]*Allele\s*\|[^'\"]*)['\"]", line, re.IGNORECASE)
+            if not m:
+                m = re.search(r"Description=[\"']?(?:Consequence annotations:\s*)?['\"]?([^>\"']+\|[^>\"']+)[\"']?", line)
             if m:
-                csq_format = [f.strip() for f in m.group(1).split("|")]
+                csq_format = [f.strip(" '\"") for f in m.group(1).split("|")]
 
     return ann_format, csq_format
 
 
 def _extract_ann_records(ann_raw: str, format_fields: List[str]) -> List[Dict[str, Any]]:
-    """Parse SnpEff ANN field into structured records."""
+    """Parse SnpEff ANN field into structured records, supporting piped and single-token formats."""
     if not ann_raw or ann_raw == ".":
         return []
     records = []
     for entry in ann_raw.split(","):
-        parts = entry.split("|")
-        record = {}
-        for i, val in enumerate(parts):
-            field_name = format_fields[i] if i < len(format_fields) else f"field_{i}"
-            record[field_name] = val.strip() if val else None
-        records.append(record)
+        entry = entry.strip()
+        if not entry:
+            continue
+        if "|" in entry:
+            parts = entry.split("|")
+            record = {}
+            for i, val in enumerate(parts):
+                field_name = format_fields[i] if i < len(format_fields) else f"field_{i}"
+                record[field_name] = val.strip() if val else None
+            records.append(record)
+        else:
+            # Single consequence token (e.g. ANN=nonsense or ANN=missense)
+            records.append({
+                "Annotation": entry,
+                "Allele": None,
+            })
     return records
 
 
 def _extract_csq_records(csq_raw: str, format_fields: List[str]) -> List[Dict[str, Any]]:
-    """Parse VEP CSQ field into structured records."""
+    """Parse VEP CSQ field into structured records, supporting piped and single-token formats."""
     if not csq_raw or csq_raw == ".":
         return []
     records = []
     for entry in csq_raw.split(","):
-        parts = entry.split("|")
-        record = {}
-        for i, val in enumerate(parts):
-            field_name = format_fields[i] if i < len(format_fields) else f"field_{i}"
-            record[field_name] = val.strip() if val else None
-        records.append(record)
+        entry = entry.strip()
+        if not entry:
+            continue
+        if "|" in entry:
+            parts = entry.split("|")
+            record = {}
+            for i, val in enumerate(parts):
+                field_name = format_fields[i] if i < len(format_fields) else f"field_{i}"
+                record[field_name] = val.strip() if val else None
+            records.append(record)
+        else:
+            # Single consequence token (e.g. CSQ=missense_variant)
+            records.append({
+                "Consequence": entry,
+                "Allele": None,
+            })
     return records
 
 
